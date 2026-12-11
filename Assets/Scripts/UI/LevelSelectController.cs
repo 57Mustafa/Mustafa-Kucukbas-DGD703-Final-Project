@@ -44,8 +44,13 @@ public class LevelSelectController : MonoBehaviour
 
         summaryText.text = "STARS " + d.totalStars + "      LEVEL " + d.level;
         Canvas.ForceUpdateCanvases();
-        // scroll so the current level is in view
-        float t = count <= 1 ? 1f : 1f - (float)(Mathf.Max(0, d.level - 1)) / (count - 1);
-        scroll.verticalNormalizedPosition = Mathf.Clamp01(t);
+        // scroll so the row of the current level is near the top of the list
+        const int columns = 4; const float rowHeight = 226f; const float padding = 28f;
+        int rows = Mathf.CeilToInt(count / (float)columns);
+        float contentHeight = rows * rowHeight + padding;
+        float viewHeight = ((RectTransform)scroll.transform).rect.height;
+        float y = Mathf.Max(0f, ((d.level - 1) / columns - 1) * rowHeight);
+        float range = Mathf.Max(1f, contentHeight - viewHeight);
+        scroll.verticalNormalizedPosition = Mathf.Clamp01(1f - y / range);
     }
 }
