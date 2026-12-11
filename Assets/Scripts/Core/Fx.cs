@@ -27,14 +27,14 @@ namespace ScrollMatching
         float shakeAmt, shakeTime;
         Image flash;
 
-        public static Fx Create(Transform parent, Camera cam, Canvas canvas, Sprite sparkle, Sprite dot)
+        public static Fx Create(Transform parent, Camera cam, Canvas canvas, Sprite sparkle, Sprite dot, Font font = null)
         {
             var go = new GameObject("Fx");
             go.transform.SetParent(parent);
             var f = go.AddComponent<Fx>();
             f.cam = cam; f.canvas = canvas; f.sparkle = sparkle; f.dot = dot;
             // one font for both languages: Lilita One with ş Ş ğ Ğ İ added (Tools/patch_font_turkish.py)
-            f.fontEn = Resources.Load<Font>("Fonts/ScrollDisplay");
+            f.fontEn = font != null ? font : Resources.Load<Font>("Fonts/ScrollDisplay");
             f.fontTr = f.fontEn;
             var builtin = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             if (f.fontEn == null) f.fontEn = builtin;
