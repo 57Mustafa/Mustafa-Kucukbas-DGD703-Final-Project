@@ -2,15 +2,19 @@ using DG.Tweening;
 using UnityEngine;
 
 /// <summary>
-/// Pops a panel in when it is shown: the dark overlay fades in (DOFade) and the window grows
-/// from small to full size with a little overshoot (DOScale + OutBack). Plays an open sound.
+/// Opens and closes a panel with an animation.
+/// Open (automatic on enable): the dark overlay fades in (DOFade) and the window grows from small to full
+/// size with a little overshoot (DOScale + OutBack). Plays an open sound.
+/// Close (call Close()): faster than opening, the window shrinks (InBack) and the overlay fades out,
+/// then the panel switches itself off.
 /// Put it on the panel root (the dark overlay); "window" is the box inside it.
 /// </summary>
 [RequireComponent(typeof(CanvasGroup))]
 public class PanelPop : MonoBehaviour
 {
     [SerializeField] RectTransform window;
-    [SerializeField] float duration = 0.35f;
+    [SerializeField] float openDuration = 0.35f;
+    [SerializeField] float closeDuration = 0.15f;
     [SerializeField] float startScale = 0.6f;
 
     [Header("Sound")]
@@ -19,20 +23,36 @@ public class PanelPop : MonoBehaviour
 
     CanvasGroup group;
     Sequence sequence;
+    bool closing;
 
     void Awake() => group = GetComponent<CanvasGroup>();
 
     void OnEnable()
     {
+        closing = false;
         group.alpha = 0f;
+        group.interactable = true;
         if (window != null) window.localScale = Vector3.one * startScale;
 
         sequence?.Kill();
         sequence = DOTween.Sequence().SetUpdate(true);
-        sequence.Join(group.DOFade(1f, duration * 0.5f));
-        if (window != null) sequence.Join(window.DOScale(1f, duration).SetEase(Ease.OutBack));
+        sequence.Join(group.DOFade(1f, openDuration * 0.5f));
+        if (window != null) sequence.Join(window.DOScale(1f, openDuration).SetEase(Ease.OutBack));
 
         if (audioSource != null && openSound != null) audioSource.PlayOneShot(openSound);
+    }
+
+    public void Close()
+    {
+        if (closing || !gameObject.activeSelf) return;
+        closing = true;
+        group.interactable = false;
+
+        sequence?.Kill();
+        sequence = DOTween.Sequence().SetUpdate(true);
+        sequence.Join(group.DOFade(0f, closeDuration));
+        if (window != null) sequence.Join(window.DOScale(startScale, closeDuration).SetEase(Ease.InBack));
+        sequence.OnComplete(() => gameObject.SetActive(false));
     }
 
     void OnDisable()

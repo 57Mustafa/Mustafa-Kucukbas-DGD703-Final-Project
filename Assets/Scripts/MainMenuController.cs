@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 public class MainMenuController : MonoBehaviour
 {
     [SerializeField] GameObject settingsPanel;
+    [SerializeField] PanelPop settingsPop;
     [SerializeField] string gameScene = "Game";
 
     void Start()
@@ -27,12 +28,7 @@ public class MainMenuController : MonoBehaviour
 
     public void CloseSettings()
     {
-        settingsPanel.SetActive(false);
-    }
-
-    public void SetVolume(float value)
-    {
-        AudioListener.volume = value;
+        settingsPop.Close();
     }
 
     public void Quit()
