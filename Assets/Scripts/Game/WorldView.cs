@@ -67,7 +67,7 @@ namespace ScrollMatching
         public void Layout(Board board, LevelDefinition def, RectTransform hudBottom, float uiScale)
         {
             int cols = def.columns;
-            float aspect = (float)Screen.width / Screen.height;
+            float aspect = cam.aspect;
             float size = Mathf.Max((cols + 0.8f) / (2f * aspect), 6.3f);
             cam.orthographicSize = size;
 
