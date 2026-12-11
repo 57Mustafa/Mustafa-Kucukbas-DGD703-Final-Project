@@ -25,6 +25,9 @@ public class GameController : MonoBehaviour
     [SerializeField] PanelPop pausePanel;
     [SerializeField] PanelPop settingsPanel;
     [SerializeField] GameOverPanel gameOverPanel;
+    [SerializeField] GuidePanel guidePanel;
+    [SerializeField] PowerTipPanel tipPanel;
+    [SerializeField] HintBanner hintBanner;
 
     [Header("Scenes")]
     [SerializeField] string menuScene = "MainMenu";
@@ -52,6 +55,7 @@ public class GameController : MonoBehaviour
         board.OnChain += HandleChain;
         board.OnPower += HandlePower;
         board.OnObstacleCleared += HandleObstacle;
+        board.OnPowerCreated += HandlePowerCreated;
 
         BeginLevel();
     }
@@ -65,6 +69,7 @@ public class GameController : MonoBehaviour
             board.OnChain -= HandleChain;
             board.OnPower -= HandlePower;
             board.OnObstacleCleared -= HandleObstacle;
+            board.OnPowerCreated -= HandlePowerCreated;
         }
     }
 
@@ -88,12 +93,29 @@ public class GameController : MonoBehaviour
         board.hintDelay = def.number <= 2 ? 1.5f : 5f;
         board.inputLocked = false;
         board.running = true;
+
+        hintBanner.Show(PowerInfo.HintFor(def.number));
+        // the first ever level starts with the "how to play" screen
+        if (def.number == 1 && SaveSystem.Data.tutorialDone == 0)
+        {
+            SaveSystem.Data.tutorialDone = 1;
+            SaveSystem.MarkDirty();
+            guidePanel.Show();
+        }
     }
+
+    /// <summary>The board stands still while a guide or tip is open.</summary>
+    bool Blocking => guidePanel.IsOpen || tipPanel.IsOpen;
 
     void Update()
     {
         world?.Tick();
         SaveSystem.Tick();
+        if (board != null && !over)
+        {
+            board.running = !paused && !Blocking;
+            board.inputLocked = paused || Blocking;
+        }
 
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && !over)
         {
@@ -115,6 +137,7 @@ public class GameController : MonoBehaviour
     void HandleChain(int type, int length, int combo)
     {
         session.RegisterChain(type, length, combo);
+        hintBanner.Hide();
         string praise = length >= 9 ? "INCREDIBLE!" : length >= 7 ? "AWESOME!" : length >= 5 ? "GREAT!" : length == 4 ? "NICE!" : null;
         if (praise != null && Fx.I != null)
         {
@@ -124,6 +147,8 @@ public class GameController : MonoBehaviour
         }
         if (length >= 7 && Fx.I != null) Fx.I.Confetti(40);
         hud.Refresh(true);
+        if (!session.Timed && session.MovesLeft == 5 && session.Def.moves > 8 && Fx.I != null)
+            Fx.I.FloatText(cam.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 10)), Loc.T("5 MOVES LEFT!"), new Color(1f, 0.55f, 0.45f), 96);
         CheckEnd();
     }
 
@@ -132,6 +157,18 @@ public class GameController : MonoBehaviour
         session.RegisterPower(counts, total, board.combo);
         hud.Refresh(true);
         CheckEnd();
+    }
+
+    /// <summary>The first time each power-up is made, a small tip explains it.</summary>
+    void HandlePowerCreated(int kind)
+    {
+        if (over) return;
+        var d = SaveSystem.Data;
+        int bit = 1 << kind;
+        if ((d.tipsSeen & bit) != 0) return;
+        d.tipsSeen |= bit;
+        SaveSystem.MarkDirty();
+        tipPanel.Show(kind);
     }
 
     void HandleObstacle(int kind, Vector3 position)
@@ -220,6 +257,8 @@ public class GameController : MonoBehaviour
         board.inputLocked = false;
         pausePanel.Close();
     }
+
+    public void OpenGuide() => guidePanel.Show();
 
     public void OpenSettings() => settingsPanel.gameObject.SetActive(true);
 
