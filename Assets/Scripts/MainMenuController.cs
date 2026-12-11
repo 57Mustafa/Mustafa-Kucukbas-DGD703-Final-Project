@@ -3,11 +3,11 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Main Menu buttons. Each public method is linked to a Button's OnClick() event in the Inspector.
+/// The Settings panel closes itself (its Back button calls PanelPop.Close).
 /// </summary>
 public class MainMenuController : MonoBehaviour
 {
     [SerializeField] GameObject settingsPanel;
-    [SerializeField] PanelPop settingsPop;
     [SerializeField] string gameScene = "Game";
 
     void Start()
@@ -24,11 +24,6 @@ public class MainMenuController : MonoBehaviour
     public void OpenSettings()
     {
         settingsPanel.SetActive(true);
-    }
-
-    public void CloseSettings()
-    {
-        settingsPop.Close();
     }
 
     public void Quit()
