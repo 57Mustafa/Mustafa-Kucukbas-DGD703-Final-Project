@@ -75,11 +75,14 @@ Assets/
 | # | Screen | What's on it | Goes to | Status |
 |---|------------------|------------|----------|----------|
 | 1 | Splash | Logo, title, loading bar | Main Menu (auto) | Done |
-| 2 | Main Menu | Title, Play, Settings, Quit | Game, Settings | Done |
+| 2 | Main Menu | Title, progress line (level, stars, coins), Play, Levels, Settings, Quit | Game, Level Map, Settings | Done |
 | 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
 | 4 | Game HUD | Moves, goals, score, progress bar, Pause button | Pause, Game Over | Done |
-| 5 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Done |
-| 6 | Game Over / Win | Result, stars, score, Next, Retry, Main Menu | Game, Main Menu | Done |
+| 5 | Pause | Resume, How to Play, Settings, Main Menu | Game, How to Play, Settings, Main Menu | Done |
+| 6 | Game Over / Win | Result, stars, score, NEW BEST, coins, Next, Retry, Main Menu | Game, Main Menu | Done |
+| 7 | Level Map | Every level with stars and best score, locked levels, Back | Game, Main Menu | Done |
+| 8 | How to Play | Basic rule and the four power-ups, Got it | Game / Pause | Done |
+| 9 | Power-up Tip | Shown once when a power-up is made for the first time | Game | Done |
 
 Status: Planned / Wireframed / In Unity / Done
 
@@ -99,6 +102,8 @@ Status: Planned / Wireframed / In Unity / Done
 | 10 | Result stars | Pop in one by one, score counts up | Level complete | DOScale (OutBack), DOTween.To | Done |
 | 11 | Pause / Game Over panels | Scale in + fade, faster close | Panel opens / closes | DOScale (OutBack / InBack), DOFade | Done |
 | 12 | Board frame and lanes | Fade in + grow | Level starts | DOColor, DOScale (OutBack) | Done |
+| 13 | Level hint banner | Pops in, shrinks away after the first chain | Level starts / first chain | DOScale (OutBack / InBack) | Done |
+| 14 | Power-up tip icon | Pulses while the tip is open | Tip opens | DOScale + Yoyo | Done |
 
 ## 9. Playtest
 
