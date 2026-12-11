@@ -57,11 +57,11 @@ The full style guide, tokens, components and contrast audit are in the Figma boa
 ```
 Assets/
   Scenes/    Splash, MainMenu, Game
-  Scripts/   ButtonPunch, TitleBreathe, PanelPop, BackgroundFitter, MainMenuController, SplashLoader
+  Scripts/   ButtonPunch, TitleBreathe, PanelPop, BackgroundFitter, MainMenuController, SettingsController, SplashLoader
   Art/UI/    UI_Button_*, UI_Panel_Popup, UI_Logo_Crown, UI_Background_*, UI_Bar_*, UI_Frame_*, UI_Pattern_Side
   Fonts/     ScrollDisplay.ttf, ScrollDisplaySDF (TMP font asset), ScrollDisplayOutline (material)
   Prefabs/   MenuButtonGreen, MenuButtonBlue, MenuButtonRed
-  Audio/     SFX_Click, SFX_Open
+  Audio/     SFX_Click, SFX_Open, Music_MenuLoop
   Plugins/   Demigiant/DOTween (installed by DOTween, not moved)
 ```
 
@@ -74,7 +74,7 @@ Assets/
 |---|------------------|------------|----------|----------|
 | 1 | Splash | Logo, title, loading bar | Main Menu (auto) | Done |
 | 2 | Main Menu | Title, Play, Settings, Quit | Game, Settings | Done |
-| 3 | Settings | Volume slider, music toggle, vibration toggle, Back | Main Menu / Pause | In Unity (volume slider) |
+| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
 | 4 | Game HUD | Moves, goals, score, boosters, Pause button | Pause, Game Over | Wireframed |
 | 5 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Wireframed |
 | 6 | Game Over / Win | Result, stars, score, Restart, Main Menu | Game, Main Menu | Wireframed |
@@ -88,10 +88,13 @@ Status: Planned / Wireframed / In Unity / Done
 | 1 | All menu buttons | Sink + punch scale + click sound | Click | DOScale, DOPunchScale | Done |
 | 2 | Title | Breathing | Always (loop) | DOScale + Yoyo | Done |
 | 3 | PLAY button | Idle pulse | Always (loop) | DOScale + Yoyo | Done |
-| 4 | Settings popup | Scale in + fade + open sound | Panel opens | DOScale (OutBack), DOFade | Done |
-| 5 | Splash bar | Fill, then punch | Scene start | DOFillAmount, DOPunchScale | Done |
-| 6 | Score text | Pop | Score changes | DOPunchScale | Planned |
-| 7 | Result stars | Pop in one by one | Level complete | DOScale (OutBack) | Planned |
+| 4 | Settings popup (open) | Scale in + fade + open sound | Panel opens | DOScale (OutBack), DOFade | Done |
+| 5 | Splash logo | Scale up + fade in | Scene start | DOScale (OutBack), DOFade | Done |
+| 6 | Splash bar | Fill, then bar and logo punch | After logo | DOFillAmount, DOPunchScale | Done |
+| 7 | Splash screen | Fade out, then Main Menu opens | Bar is full | DOFade (CanvasGroup) | Done |
+| 8 | Settings popup (close) | Shrink + fade, faster than opening | Back pressed | DOScale (InBack), DOFade | Done |
+| 9 | Score text | Pop | Score changes | DOPunchScale | Planned |
+| 10 | Result stars | Pop in one by one | Level complete | DOScale (OutBack) | Planned |
 
 ## 9. Playtest
 
@@ -113,5 +116,5 @@ Claude Code was used for help with the general project, and ComfyUI was used to 
 | Nunito (font, Figma board only) | Vernon Adams, https://fonts.google.com/specimen/Nunito | SIL Open Font License 1.1 |
 | DOTween | Demigiant, https://dotween.demigiant.com | Free to use (DOTween licence) |
 | UI art, background, logo, icons | Generated with ComfyUI + SDXL (Stability AI) | Own work, generated |
-| Click / open sounds | Generated with a small Python script written for this project | Own work |
+| Click / open sounds, menu music loop | Generated with a small Python script written for this project | Own work |
 | Moodboard screenshots (Figma only, not in the game) | Official Google Play store screenshots of Royal Match, Candy Crush Saga, Candy Crush Soda Saga, Homescapes, Toon Blast, Two Dots | Property of their owners, used only as design references |
