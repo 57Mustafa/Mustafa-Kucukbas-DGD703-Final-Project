@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Main Menu buttons. Each public method is linked to a Button's OnClick() event in the Inspector.
@@ -6,6 +7,7 @@ using UnityEngine;
 public class MainMenuController : MonoBehaviour
 {
     [SerializeField] GameObject settingsPanel;
+    [SerializeField] string gameScene = "Game";
 
     void Start()
     {
@@ -15,8 +17,7 @@ public class MainMenuController : MonoBehaviour
 
     public void Play()
     {
-        // the game scene comes in a later week; for now we only log the click
-        Debug.Log("Play clicked");
+        SceneManager.LoadScene(gameScene);
     }
 
     public void OpenSettings()
@@ -36,7 +37,6 @@ public class MainMenuController : MonoBehaviour
 
     public void Quit()
     {
-        Debug.Log("Quit clicked");
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
