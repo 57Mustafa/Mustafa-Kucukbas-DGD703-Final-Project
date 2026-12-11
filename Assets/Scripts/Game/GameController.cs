@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using ScrollMatching;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -11,7 +12,8 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class GameController : MonoBehaviour
 {
-    const string LevelKey = "Game.Level";
+    /// <summary>Set by the level select screen: the level to play next. 0 = the next level of the player.</summary>
+    public const string PickKey = "Game.Pick";
 
     [Header("Scene")]
     [SerializeField] Camera cam;
@@ -32,12 +34,15 @@ public class GameController : MonoBehaviour
     WorldView world;
     LevelSession session;
     int level;
-    bool over, paused;
+    bool over, paused, failCounted;
 
     void Start()
     {
         Time.timeScale = 1f;
-        level = Mathf.Max(1, PlayerPrefs.GetInt(LevelKey, 1));
+        if (SaveSystem.Data == null) SaveSystem.Load();
+        int pick = PlayerPrefs.GetInt(PickKey, 0);
+        PlayerPrefs.DeleteKey(PickKey);
+        level = pick > 0 ? Mathf.Min(pick, SaveSystem.Data.level) : SaveSystem.Data.level;
 
         Sfx.Create(transform);
         Fx.Create(transform, cam, canvas, Art.Sparkle, Art.Dot, font);
@@ -54,6 +59,7 @@ public class GameController : MonoBehaviour
     void OnDestroy()
     {
         Time.timeScale = 1f;
+        if (SaveSystem.Data != null) SaveSystem.Flush(true);
         if (board != null)
         {
             board.OnChain -= HandleChain;
@@ -87,6 +93,7 @@ public class GameController : MonoBehaviour
     void Update()
     {
         world?.Tick();
+        SaveSystem.Tick();
 
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && !over)
         {
@@ -154,10 +161,44 @@ public class GameController : MonoBehaviour
         while (board.Busy > 0 && waited < 3f) { waited += Time.unscaledDeltaTime; yield return null; }
         yield return new WaitForSecondsRealtime(0.6f);
 
-        bool win = session.GoalsMet;
         board.running = false;
-        if (win) PlayerPrefs.SetInt(LevelKey, level + 1);
-        gameOverPanel.Show(win, level, session.Score, win ? session.Stars() : 0);
+        if (session.GoalsMet) RecordWin(); else RecordFail();
+    }
+
+    void RecordWin()
+    {
+        var d = SaveSystem.Data;
+        int stars = session.Stars();
+        while (d.stars.Count < level) d.stars.Add(0);
+        while (d.best.Count < level) d.best.Add(0);
+        int previousBest = d.best[level - 1];
+        bool newBest = previousBest > 0 && session.Score > previousBest;
+        if (session.Score > previousBest) d.best[level - 1] = session.Score;
+        if (stars > d.stars[level - 1]) { d.totalStars += stars - d.stars[level - 1]; d.stars[level - 1] = stars; }
+        if (level == d.level) d.level = level + 1;
+        d.totalWins++;
+        d.winStreak++;
+        if (d.failLevel == level) d.failsInRow = 0;
+
+        int reward = EconomyConfig.WinCoins(stars, session.Def.IsBoss) * (session.Def.IsBonus ? 2 : 1);
+        Economy.AddCoins(reward, "level_win");
+        SaveSystem.Flush(true);
+
+        if (Fx.I != null) { Fx.I.Confetti(140); Fx.I.Flash(new Color(1f, 0.95f, 0.5f, 0.5f), 0.5f); }
+        gameOverPanel.Show(true, level, session.Score, stars, newBest, reward);
+    }
+
+    void RecordFail()
+    {
+        if (failCounted) return;
+        failCounted = true;
+        var d = SaveSystem.Data;
+        if (d.failLevel == level) d.failsInRow++; else { d.failLevel = level; d.failsInRow = 1; }
+        d.totalFails++;
+        d.winStreak = 0;
+        Economy.UseLife();
+        SaveSystem.Flush(true);
+        gameOverPanel.Show(false, level, session.Score, 0, false, 0);
     }
 
     // ---------- buttons ----------
@@ -184,11 +225,21 @@ public class GameController : MonoBehaviour
 
     public void Restart()
     {
+        PlayerPrefs.SetInt(PickKey, level);   // retry plays the same level again
+        Reload();
+    }
+
+    public void NextLevel()
+    {
+        PlayerPrefs.SetInt(PickKey, SaveSystem.Data.level);
+        Reload();
+    }
+
+    void Reload()
+    {
         Time.timeScale = 1f;
         SceneManager.LoadScene(gameScene);
     }
-
-    public void NextLevel() => Restart();   // the level number was already saved when the level was won
 
     public void GoToMenu()
     {

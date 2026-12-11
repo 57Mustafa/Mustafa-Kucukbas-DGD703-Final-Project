@@ -18,10 +18,12 @@ public class GameOverPanel : MonoBehaviour
     [SerializeField] Sprite loseIcon;
     [SerializeField] Image[] stars;
     [SerializeField] GameObject nextButton;
+    [SerializeField] TMP_Text bestText;      // "NEW BEST!" when the old record was beaten
+    [SerializeField] TMP_Text rewardText;    // coins earned
 
     Sequence sequence;
 
-    public void Show(bool win, int level, int score, int earnedStars)
+    public void Show(bool win, int level, int score, int earnedStars, bool newBest, int coins)
     {
         gameObject.SetActive(true);
         titleText.text = win ? "LEVEL COMPLETE!" : "OUT OF MOVES";
@@ -29,6 +31,8 @@ public class GameOverPanel : MonoBehaviour
         scoreText.text = "0";
         resultIcon.sprite = win ? winIcon : loseIcon;
         nextButton.SetActive(win);
+        if (bestText != null) bestText.gameObject.SetActive(newBest);
+        if (rewardText != null) { rewardText.gameObject.SetActive(coins > 0); rewardText.text = "+" + coins + " COINS"; }
 
         resultIcon.transform.localScale = Vector3.zero;
         foreach (var s in stars) { s.transform.localScale = Vector3.zero; s.color = Color.white; }
