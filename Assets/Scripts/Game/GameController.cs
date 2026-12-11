@@ -76,6 +76,7 @@ public class GameController : MonoBehaviour
         board.preferType = preferred;
         board.preferCrates = preferred < 0 && def.goals.Exists(g => g.kind == (int)GoalKind.Crates);
 
+        Canvas.ForceUpdateCanvases();
         world.Layout(board, def, hud.TopBar, canvas.scaleFactor);
         world.PlayIntro();
         board.hintDelay = def.number <= 2 ? 1.5f : 5f;

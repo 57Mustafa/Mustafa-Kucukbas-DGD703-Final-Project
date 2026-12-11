@@ -72,14 +72,18 @@ namespace ScrollMatching
             cam.orthographicSize = size;
 
             Rect sa = Screen.safeArea;
-            float vb = sa.yMin / Screen.height + 0.1f;       // bottom strip: pause, booster bar, score
+            float vb = sa.yMin / Screen.height + 0.04f;      // small margin at the bottom
             float vt = sa.yMax / Screen.height - 0.2f;
             if (hudBottom != null)
             {
                 Canvas.ForceUpdateCanvases();
                 var corners = new Vector3[4];
                 hudBottom.GetWorldCorners(corners);
-                vt = Mathf.Min(vt, (corners[0].y - 30f * uiScale) / Screen.height);
+                // the canvas is rendered through a camera, so turn the world corner into a screen pixel first
+                var canvas = hudBottom.GetComponentInParent<Canvas>().rootCanvas;
+                var uiCam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+                float cornerY = RectTransformUtility.WorldToScreenPoint(uiCam, corners[0]).y;
+                vt = Mathf.Min(vt, (cornerY - 30f * uiScale) / Screen.height);
             }
             vt = Mathf.Max(vt, vb + 0.3f);
             float bottom = (2f * vb - 1f) * size;
