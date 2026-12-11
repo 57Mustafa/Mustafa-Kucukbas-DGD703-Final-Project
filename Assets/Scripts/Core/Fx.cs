@@ -171,7 +171,7 @@ namespace ScrollMatching
         {
             Sprite[] f;
             if (books.TryGetValue(name, out f) && f != null && f.Length > 0 && f[0] != null) return f;
-            f = Resources.LoadAll<Sprite>("Fx/" + name);
+            f = Resources.LoadAll<Sprite>("Fx/" + Util.Pascal(name));
             System.Array.Sort(f, (a, b) => string.CompareOrdinal(a.name, b.name));
             books[name] = f;
             return f;

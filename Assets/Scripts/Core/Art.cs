@@ -13,7 +13,7 @@ namespace ScrollMatching
         {
             Sprite s;
             if (cache.TryGetValue(name, out s) && s != null) return s;
-            s = Resources.Load<Sprite>("Sprites/" + name);
+            s = Resources.Load<Sprite>("Sprites/" + Util.Pascal(name));
             cache[name] = s;
             return s;
         }
