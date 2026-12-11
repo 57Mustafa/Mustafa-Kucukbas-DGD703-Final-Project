@@ -25,7 +25,7 @@ strawberries") and a limited number of moves.
 |---------------|----------|
 | Touch: hold + drag | Chain matching items |
 | Tap booster slot | Use a booster (extra moves, rocket, bomb, light ball) |
-| Tap pause button | Pause the game |
+| Tap pause button or press ESC | Pause the game |
 | Mouse (editor) | Same as touch |
 
 ## 4. UI Vision
@@ -57,15 +57,17 @@ The full style guide, tokens, components and contrast audit are in the Figma boa
 ```
 Assets/
   Scenes/    Splash, MainMenu, Game
-  Scripts/   ButtonPunch, TitleBreathe, PanelPop, BackgroundFitter, MainMenuController, SettingsController, SplashLoader
+  Scripts/   UI scripts (ButtonPunch, TitleBreathe, PanelPop, BackgroundFitter, MainMenuController, SettingsController, MusicPlayer, SplashLoader)
+             Core/ (helpers), Gameplay/ (board, items), Data/ (levels), Game/ (GameController, WorldView), UI/ (HudView, GameOverPanel)
   Art/UI/    UI_Button_*, UI_Panel_Popup, UI_Logo_Crown, UI_Background_*, UI_Bar_*, UI_Frame_*, UI_Pattern_Side
   Fonts/     ScrollDisplay.ttf, ScrollDisplaySDF (TMP font asset), ScrollDisplayOutline (material)
-  Prefabs/   MenuButtonGreen, MenuButtonBlue, MenuButtonRed
+  Prefabs/   MenuButtonGreen, MenuButtonBlue, MenuButtonRed, SettingsPanel
+  Resources/ Levels, Sprites (gems, boosters), Audio (game sounds), Fx (effect frames) - loaded by name from code
   Audio/     SFX_Click, SFX_Open, Music_MenuLoop
   Plugins/   Demigiant/DOTween (installed by DOTween, not moved)
 ```
 
-- Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game (Game is an empty placeholder until the gameplay week)
+- Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game (Game runs the real match game with the HUD, Pause and Game Over screens)
 - Naming: PascalCase, no spaces, no Turkish characters (e.g. `UI_Button_Green.png`, `ButtonPunch.cs`)
 
 ## 7. Screen List
@@ -75,9 +77,9 @@ Assets/
 | 1 | Splash | Logo, title, loading bar | Main Menu (auto) | Done |
 | 2 | Main Menu | Title, Play, Settings, Quit | Game, Settings | Done |
 | 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
-| 4 | Game HUD | Moves, goals, score, boosters, Pause button | Pause, Game Over | Wireframed |
-| 5 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Wireframed |
-| 6 | Game Over / Win | Result, stars, score, Restart, Main Menu | Game, Main Menu | Wireframed |
+| 4 | Game HUD | Moves, goals, score, progress bar, Pause button | Pause, Game Over | Done |
+| 5 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Done |
+| 6 | Game Over / Win | Result, stars, score, Next, Retry, Main Menu | Game, Main Menu | Done |
 
 Status: Planned / Wireframed / In Unity / Done
 
@@ -93,8 +95,10 @@ Status: Planned / Wireframed / In Unity / Done
 | 6 | Splash bar | Fill, then bar and logo punch | After logo | DOFillAmount, DOPunchScale | Done |
 | 7 | Splash screen | Fade out, then Main Menu opens | Bar is full | DOFade (CanvasGroup) | Done |
 | 8 | Settings popup (close) | Shrink + fade, faster than opening | Back pressed | DOScale (InBack), DOFade | Done |
-| 9 | Score text | Pop | Score changes | DOPunchScale | Planned |
-| 10 | Result stars | Pop in one by one | Level complete | DOScale (OutBack) | Planned |
+| 9 | HUD numbers (moves, score, goal) | Punch, score counts up, bar fills | Items collected | DOPunchScale, DOTween.To, DOFillAmount | Done |
+| 10 | Result stars | Pop in one by one, score counts up | Level complete | DOScale (OutBack), DOTween.To | Done |
+| 11 | Pause / Game Over panels | Scale in + fade, faster close | Panel opens / closes | DOScale (OutBack / InBack), DOFade | Done |
+| 12 | Board frame and lanes | Fade in + grow | Level starts | DOColor, DOScale (OutBack) | Done |
 
 ## 9. Playtest
 
@@ -115,6 +119,7 @@ Claude Code was used for help with the general project, and ComfyUI was used to 
 | Lilita One (font) | Juan Montoreano, https://fonts.google.com/specimen/Lilita+One | SIL Open Font License 1.1 (`Assets/Fonts/OFL_LilitaOne.txt`) |
 | Nunito (font, Figma board only) | Vernon Adams, https://fonts.google.com/specimen/Nunito | SIL Open Font License 1.1 |
 | DOTween | Demigiant, https://dotween.demigiant.com | Free to use (DOTween licence) |
+| Match engine, gem and booster art, game sounds and effect frames | Own game ScrollMatching (my own code and ComfyUI generated art) | Own work |
 | UI art, background, logo, icons | Generated with ComfyUI + SDXL (Stability AI) | Own work, generated |
 | Click / open sounds, menu music loop | Generated with a small Python script written for this project | Own work |
 | Moodboard screenshots (Figma only, not in the game) | Official Google Play store screenshots of Royal Match, Candy Crush Saga, Candy Crush Soda Saga, Homescapes, Toon Blast, Two Dots | Property of their owners, used only as design references |
