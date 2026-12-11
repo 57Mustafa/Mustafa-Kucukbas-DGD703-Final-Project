@@ -13,7 +13,7 @@ namespace ScrollMatching
         public int count;
     }
 
-    /// <summary>One authored level (loaded from Resources/Levels/levels.json).</summary>
+    /// <summary>One authored level (loaded from Resources/Levels/LevelData.json).</summary>
     [Serializable]
     public class LevelDefinition
     {
