@@ -13,7 +13,6 @@ namespace ScrollMatching
         // identity
         public string playerId = "";
         public string playerName = "";
-        public string cloudKey = "";                // secret that protects this player's cloud save on the server
         public int avatar;                          // profile picture (index into Art.Avatar)
 
         // progression

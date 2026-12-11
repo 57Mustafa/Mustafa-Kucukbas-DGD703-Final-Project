@@ -26,7 +26,6 @@ namespace ScrollMatching
                 MigrateFromPlayerPrefs(Data);
             }
             if (string.IsNullOrEmpty(Data.playerId)) Data.playerId = Guid.NewGuid().ToString("N").Substring(0, 12);
-            if (string.IsNullOrEmpty(Data.cloudKey)) Data.cloudKey = Guid.NewGuid().ToString("N");
             if (string.IsNullOrEmpty(Data.playerName)) Data.playerName = "Player" + UnityEngine.Random.Range(100, 999);
             if (Data.boosters == null || Data.boosters.Length < 4) Data.boosters = new[] { 2, 2, 2, 2 };
             OnLoaded?.Invoke();
