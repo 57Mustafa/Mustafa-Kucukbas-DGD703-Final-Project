@@ -48,7 +48,7 @@ strawberries") and a limited number of moves.
 | Font(s) | Lilita One (titles, buttons, numbers) · Nunito (body text, Figma board) |
 | Colours | #6A45D5 (purple, panels) · #1C0B36 (ink, outlines) · #62D75B (green, Play) · #559EF6 (blue, Settings) · #F6804E (coral, Quit/Back) · #F3C255 (gold rims) |
 | Button style | rounded (56 px), 9-sliced, vertical gradient, white shine strip, 8 px dark outline, hard drop shadow. States: Default / Pressed / Disabled |
-| Reference resolution | 1080 × 1920 (portrait), Match = 1 (height) |
+| Reference resolution | 1080 × 1920 (portrait), Match = 1 (height) in Splash and Main Menu, 0.5 in Game |
 
 The full style guide, tokens, components and contrast audit are in the Figma board.
 
