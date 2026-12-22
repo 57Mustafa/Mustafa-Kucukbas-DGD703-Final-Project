@@ -1,0 +1,142 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace ScrollMatching
+{
+    /// <summary>Shown when a map node is tapped: goals, best stars and the pre-level booster picker.</summary>
+    public class LevelStartPopup
+    {
+        public readonly Popup P;
+        readonly Text title, tag, goal, moves, lives;
+        readonly Image[] stars = new Image[3];
+        readonly Image[] cardBg = new Image[Boosters.Count_];
+        readonly Text[] cardInfo = new Text[Boosters.Count_];
+        readonly bool[] selected = new bool[Boosters.Count_];
+        readonly Action<int, List<BoosterType>> onPlay;
+        readonly Action onNoLives;
+        int level;
+        RectTransform goalRow;
+
+        public LevelStartPopup(Action<int, List<BoosterType>> onPlay, Action onNoLives)
+        {
+            this.onPlay = onPlay; this.onNoLives = onNoLives;
+            P = new Popup("LevelStart", new Vector2(980, 1500));
+            var c = P.Card;
+            tag = Ui.Label(c, "", 42, new Color(1f, 0.5f, 0.4f), Ui.C, new Vector2(0, 690), new Vector2(880, 60));
+            title = Ui.Label(c, "", 100, Color.white, Ui.C, new Vector2(0, 600), new Vector2(880, 140));
+            for (int i = 0; i < 3; i++)
+                stars[i] = Ui.Img(c, "Star" + i, Art.Star, Color.white, Ui.C, new Vector2((i - 1) * 150f, 440 + (i == 1 ? 18 : 0)), new Vector2(130, 130));
+            goal = Ui.Label(c, "", 46, Ui.Gold, Ui.C, new Vector2(0, 290), new Vector2(880, 130));
+            goal.gameObject.SetActive(false);               // goals are shown as icons now (easier to understand)
+            var tray = Ui.Img(c, "GoalTray", Art.Hud ?? Util.Rounded(), Art.Hud != null ? Color.white : Ui.Purple, Ui.C, new Vector2(0, 290), new Vector2(760, 170), true);
+            goalRow = tray.rectTransform;
+            moves = Ui.Label(c, "", 42, new Color(0.8f, 0.9f, 1f), Ui.C, new Vector2(0, 190), new Vector2(880, 60));
+            Ui.Label(c, "BOOSTERS", 46, Color.white, Ui.C, new Vector2(0, 110), new Vector2(880, 60));
+            for (int i = 0; i < Boosters.Count_; i++) BuildCard(c, i, new Vector2(-342f + i * 228f, -80));
+            Ui.GreenBtn(c, "PLAY", Ui.C, new Vector2(0, -400), new Vector2(660, 210), 96, Play, true);
+            lives = Ui.Label(c, "", 36, new Color(1f, 0.8f, 0.7f), Ui.C, new Vector2(0, -560), new Vector2(880, 100));
+            Ui.Btn(c, "X", Art.BtnRed, Ui.Red, Ui.TopR, new Vector2(-40, -60), new Vector2(110, 100), 56, P.Hide);
+            Ui.Bind(() => { if (P.IsOpen) Fill(); });
+        }
+
+        void BuildCard(Transform parent, int i, Vector2 pos)
+        {
+            var type = (BoosterType)i;
+            var bg = Ui.Card(parent, Ui.C, pos, new Vector2(212, 300), Color.white);
+            cardBg[i] = bg;
+            bg.raycastTarget = true;
+            var b = bg.gameObject.AddComponent<Button>(); b.targetGraphic = bg; b.transition = Selectable.Transition.None;
+            b.onClick.AddListener(() => Toggle(i));
+            bg.gameObject.AddComponent<PressScale>();
+            Ui.BoosterIcon(bg.transform, type, Ui.C, new Vector2(0, 40), 120);
+            var nm = Ui.Label(bg.transform, Boosters.NameKey(type), 28, Color.white, Ui.C, new Vector2(0, -50), new Vector2(200, 40));
+            cardInfo[i] = Ui.Label(bg.transform, "", 38, Ui.Gold, Ui.C, new Vector2(0, -100), new Vector2(200, 50));
+        }
+
+        void Toggle(int i)
+        {
+            var t = (BoosterType)i;
+            if (!selected[i])
+            {
+                if (Boosters.Owned(t) <= 0)
+                {
+                    // out of stock: buy one with coins
+                    if (!Economy.SpendCoins(Boosters.Price(t), "booster_prelevel"))
+                    {
+                        Sfx.I.Play(Sfx.I.leak, 1.3f, 0.5f);
+                        Ui.Toast(Loc.T("Not enough coins!"), new Color(1f, 0.5f, 0.45f));
+                        return;
+                    }
+                    Boosters.Add(t, 1);
+                }
+                selected[i] = true;
+                Sfx.I.Play(Sfx.I.pickUp, 1.3f);
+            }
+            else { selected[i] = false; Sfx.I.Play(Sfx.I.click, 0.8f); }
+            Haptic.Light();
+            RefreshCards();
+        }
+
+        void RefreshCards()
+        {
+            for (int i = 0; i < Boosters.Count_; i++)
+            {
+                var t = (BoosterType)i;
+                int owned = Boosters.Owned(t);
+                cardBg[i].color = selected[i] ? new Color(0.6f, 1f, 0.7f) : Color.white;
+                cardInfo[i].text = selected[i] ? Loc.T("READY") : owned > 0 ? "x" + owned : Boosters.Price(t) + " c";
+            }
+        }
+
+        void Fill()
+        {
+            var def = LevelDatabase.Get(level);
+            title.text = Loc.F("LEVEL {0}", level);
+            tag.text = def.IsBoss ? Loc.T("BOSS LEVEL") : def.IsBonus ? Loc.T("BONUS LEVEL") : def.IsTimed ? Loc.T("RACE THE CLOCK") : "";
+            goal.text = def.Describe();
+            for (int i = goalRow.childCount - 1; i >= 0; i--) UnityEngine.Object.Destroy(goalRow.GetChild(i).gameObject);
+            int gn = def.goals.Count;
+            for (int i = 0; i < gn; i++)
+            {
+                var g = def.goals[i];
+                float x = (i - (gn - 1) / 2f) * 260f;
+                Sprite icon = Art.Goal(g);
+                Ui.Img(goalRow, "Icon", icon, Color.white, Ui.C, new Vector2(x - 50, 0), new Vector2(120, 120));
+                Ui.Label(goalRow, (g.kind == (int)GoalKind.Score ? "" : "x") + g.count, 56, Color.white, Ui.C, new Vector2(x + 95, 0), new Vector2(160, 80), TextAnchor.MiddleLeft);
+            }
+            moves.text = def.IsTimed ? Loc.F("{0} sec", def.timeLimit) : Loc.F("{0} moves", def.moves);
+            int bestScore = SaveSystem.Data.BestFor(level);
+            if (bestScore > 0) moves.text += "   " + Loc.F("Best: {0}", bestScore);
+            if (def.crateChance > 0f && def.iceChance > 0f) moves.text += "   " + Loc.T("Watch out: ice & crates!");
+            else if (def.iceChance > 0f) moves.text += "   " + Loc.T("Watch out: ice!");
+            else if (def.crateChance > 0f) moves.text += "   " + Loc.T("Watch out: crates!");
+            if (def.inkChance > 0f) moves.text += "   " + Loc.T("Watch out: ink!");
+            int st = SaveSystem.Data.StarsFor(level);
+            for (int i = 0; i < 3; i++) stars[i].color = i < st ? Color.white : new Color(0.25f, 0.2f, 0.35f, 0.8f);
+            lives.text = level <= EconomyConfig.FreeLevels ? Loc.T("Early levels are free: no life is lost!") : Loc.F("Lives: {0}/{1}  -  failing costs 1 life", Economy.Lives, Economy.MaxLives);
+            int streak = SaveSystem.Data.winStreak;
+            if (streak >= 3) lives.text += "\n" + Loc.F("Win streak {0}: free Rocket + Bomb!", streak);
+            else if (streak == 2) lives.text += "\n" + Loc.F("Win streak {0}: free Rocket!", streak);
+            RefreshCards();
+        }
+
+        public void Show(int levelNumber)
+        {
+            level = levelNumber;
+            for (int i = 0; i < selected.Length; i++) selected[i] = false;
+            Fill();
+            P.Show();
+        }
+
+        void Play()
+        {
+            if (Economy.Lives <= 0 && level > EconomyConfig.FreeLevels) { P.Hide(); onNoLives(); return; }
+            var list = new List<BoosterType>();
+            for (int i = 0; i < selected.Length; i++) if (selected[i]) list.Add((BoosterType)i);
+            P.Hide();
+            onPlay(level, list);
+        }
+    }
+}
