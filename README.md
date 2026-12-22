@@ -16,16 +16,18 @@ strawberries") and a limited number of moves.
 ## 2. Core Mechanic
 
 - The player: holds and drags across 3+ matching items to chain and clear them, and taps boosters.
-- Win when: all goals of the level are collected before the moves run out.
-- Lose when: the moves reach 0 and the goals are not complete.
+- Win when: all goals of the level are complete before the moves (or the seconds, on timed levels) run out.
+- Lose when: the moves or the time reach 0 and the goals are not complete. The player can pay coins for 5 more moves, or lose a life.
 
 ## 3. Controls
 
 | Key / Input | Action |
 |---------------|----------|
 | Touch: hold + drag | Chain matching items |
-| Tap booster slot | Use a booster (extra moves, rocket, bomb, light ball) |
-| Tap pause button or press ESC | Pause the game |
+| Tap a booster on the level card | Start the level with +5 moves, a rocket, a bomb or a light ball |
+| Tap a booster under the board | Hammer, cannon, freeze, slot spin or rewind (hammer and cannon: then tap the board) |
+| Tap a power-up on the board | Set it off |
+| Tap the gear or press ESC | Pause the game; ESC also closes the open card |
 | Mouse (editor) | Same as touch |
 
 ## 4. UI Vision
@@ -57,17 +59,19 @@ The full style guide, tokens, components and contrast audit are in the Figma boa
 ```
 Assets/
   Scenes/    Splash, MainMenu, Game
-  Scripts/   UI scripts (ButtonPunch, TitleBreathe, PanelPop, BackgroundFitter, MainMenuController, SettingsController, MusicPlayer, SplashLoader)
-             Core/ (helpers), Gameplay/ (board, items), Data/ (levels), Game/ (GameController, WorldView), UI/ (HudView, GameOverPanel)
-  Art/UI/    UI_Button_*, UI_Panel_Popup, UI_Logo_Crown, UI_Background_*, UI_Bar_*, UI_Frame_*, UI_Pattern_Side
+  Scripts/   Shared UI scripts (ButtonPunch, PanelPop, BackgroundFitter, PortraitViewport, SettingsController, MusicPlayer, SplashLoader)
+             Core/ (effects, sounds, texts), Data/ (levels, save file), Meta/ (coins, lives, quests, season, awards, gifts, boosters)
+             Gameplay/ (board, items, rewind), Game/ (GameController, WorldView, LevelRequest)
+             UI/ (LevelHud, ToolBar, TopBar, BottomNav, Popup), UI/Popups/ (one script per card), UI/Screens/ (MenuHub and the five menu pages)
+  Art/UI/    UI_Button_*, UI_Panel_Popup, UI_Logo_Crown, UI_Background_*, UI_Bar_*, UI_Frame_*, UI_Nav_*, UI_Icon_*, UI_Shape_*, UI_Pattern_Side
   Fonts/     ScrollDisplay.ttf, ScrollDisplaySDF (TMP font asset), ScrollDisplayOutline (material)
   Prefabs/   MenuButtonGreen, MenuButtonBlue, MenuButtonRed, SettingsPanel
-  Resources/ Levels, Sprites (gems, boosters), Audio (game sounds), Fx (effect frames) - loaded by name from code
+  Resources/ Levels, Sprites (gems, boosters, map regions, avatars, menu art), Audio (game sounds), Fx (effect frames) - loaded by name from code
   Audio/     SFX_Click, SFX_Open, Music_MenuLoop
   Plugins/   Demigiant/DOTween (installed by DOTween, not moved)
 ```
 
-- Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game (Game runs the real match game with the HUD, Pause and Game Over screens)
+- Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game (Main Menu has the five pages and their cards, Game has the board, the HUD and the pause, win and lose screens)
 - Naming: PascalCase, no spaces, no Turkish characters (e.g. `UI_Button_Green.png`, `ButtonPunch.cs`)
 
 ## 7. Screen List
@@ -75,14 +79,23 @@ Assets/
 | # | Screen | What's on it | Goes to | Status |
 |---|------------------|------------|----------|----------|
 | 1 | Splash | Logo, title, loading bar | Main Menu (auto) | Done |
-| 2 | Main Menu | Title, progress line (level, stars, coins), Play, Levels, Settings, Quit | Game, Level Map, Settings | Done |
-| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
-| 4 | Game HUD | Moves, goals, score, progress bar, Pause button | Pause, Game Over | Done |
-| 5 | Pause | Resume, How to Play, Settings, Main Menu | Game, How to Play, Settings, Main Menu | Done |
-| 6 | Game Over / Win | Result, stars, score, NEW BEST, coins, Next, Retry, Main Menu | Game, Main Menu | Done |
-| 7 | Level Map | Every level with stars and best score, locked levels, Back | Game, Main Menu | Done |
-| 8 | How to Play | Basic rule and the four power-ups, Got it | Game / Pause | Done |
-| 9 | Power-up Tip | Shown once when a power-up is made for the first time | Game | Done |
+| 2 | Main Menu: Home | Level map with ten regions, stars, coins and lives, Play, Daily, Lucky, bottom menu | Level Card, Daily Gift, Lucky Slot, Lives, Settings, other tabs | Done |
+| 3 | Main Menu: Shop | Start boosters, in-game boosters, lives, paid with game coins | Other tabs | Done |
+| 4 | Main Menu: Events | Daily quests and the season track | Other tabs | Done |
+| 5 | Main Menu: Profile | Picture, name, statistics | Other tabs | Done |
+| 6 | Main Menu: Awards | Achievements with coin rewards | Other tabs | Done |
+| 7 | Level Card | Goals, moves, best stars, start boosters, Play | Game, Main Menu | Done |
+| 8 | Daily Gift | Seven day calendar, chest | Main Menu | Done |
+| 9 | Lucky Slot | One free spin a day | Main Menu | Done |
+| 10 | Lives | Time to the next life, refill with coins | Main Menu | Done |
+| 11 | Settings | Volume slider, music toggle, quality dropdown, More Options, Back | Main Menu / Pause, Options | Done |
+| 12 | Options | Vibration, calm scroll, less shake and flash, low power, big text, language, credits | Settings, Credits | Done |
+| 13 | Game HUD | Level, moves or seconds, goal chips, score, five boosters, pause gear | Pause, Win, Lose | Done |
+| 14 | Pause | Resume, Restart, How to Play, Settings, Main Menu | Game, How to Play, Settings, Main Menu | Done |
+| 15 | Win | Stars, score, coins, bonus chest, Next, Home | Level Card, Main Menu | Done |
+| 16 | Lose | What is still needed, +5 moves for coins, Try Again, Home | Game, Main Menu | Done |
+| 17 | How to Play | Basic rule and the four power-ups, Got it | Game / Pause | Done |
+| 18 | Power-up Tip / Booster Help | Shown once for every new power-up and booster | Game | Done |
 
 Status: Planned / Wireframed / In Unity / Done
 
@@ -91,8 +104,8 @@ Status: Planned / Wireframed / In Unity / Done
 | # | Where | Effect | Trigger | DOTween | Status |
 |---|----------|---------|-----------|---------------|----------|
 | 1 | All menu buttons | Sink + punch scale + click sound | Click | DOScale, DOPunchScale | Done |
-| 2 | Title | Breathing | Always (loop) | DOScale + Yoyo | Done |
-| 3 | PLAY button | Idle pulse | Always (loop) | DOScale + Yoyo | Done |
+| 2 | Bottom menu | The chosen icon grows, its glow fades in, pages slide in | Tab changes | DOScale, DOFade, DOAnchorPos | Done |
+| 3 | PLAY button | Light streak sweeps over it | Always (every few seconds) | - (script) | Done |
 | 4 | Settings popup (open) | Scale in + fade + open sound | Panel opens | DOScale (OutBack), DOFade | Done |
 | 5 | Splash name card | My name on black, fast fade away | Scene start | DOFade, DOScale, DOSizeDelta | Done |
 | 5b | Splash logo | Flies in from the right, stretched, hits an invisible wall: squash, rebound, wobble, settle (squash and stretch) | After the name card | DOAnchorPos (InQuad), DOScale, DOLocalRotate | Done |
@@ -101,12 +114,19 @@ Status: Planned / Wireframed / In Unity / Done
 | 6 | Splash bar | Slides in, fills with Loading text, then bar and logo punch | After the title | DOFillAmount, DOPunchScale | Done |
 | 7 | Splash screen | Fade out, then Main Menu opens | Bar is full | DOFade (CanvasGroup) | Done |
 | 8 | Settings popup (close) | Shrink + fade, faster than opening | Back pressed | DOScale (InBack), DOFade | Done |
-| 9 | HUD numbers (moves, score, goal) | Punch, score counts up, bar fills | Items collected | DOPunchScale, DOTween.To, DOFillAmount | Done |
-| 10 | Result stars | Pop in one by one, score counts up | Level complete | DOScale (OutBack), DOTween.To | Done |
-| 11 | Pause / Game Over panels | Scale in + fade, faster close | Panel opens / closes | DOScale (OutBack / InBack), DOFade | Done |
+| 9 | Goal chips | Collected items fly to the chip on a curve, the chip punches, a tick pops in | Items collected | DOTween.To, DOScale (OutElastic) | Done |
+| 10 | Win card | Stars land one by one, score counts up, coins fly to the wallet | Level complete | - (coroutine) | Done |
+| 11 | All cards | Pop in + fade, faster close | Card opens / closes | DOScale, DOAnchorPosY, DOFade | Done |
+| 11b | Pause panel | Scale in + fade, faster close | Panel opens / closes | DOScale (OutBack / InBack), DOFade | Done |
 | 12 | Board frame and lanes | Fade in + grow | Level starts | DOColor, DOScale (OutBack) | Done |
 | 13 | Level hint banner | Pops in, shrinks away after the first chain | Level starts / first chain | DOScale (OutBack / InBack) | Done |
 | 14 | Power-up tip icon | Pulses while the tip is open | Tip opens | DOScale + Yoyo | Done |
+| 15 | Combo text | Swings in, grows with the combo | Quick chains in a row | DOScale (OutBack), DOLocalRotate | Done |
+| 16 | Praise and points text | Pops in, floats up, fades | Long chain, power-up, bonus move | DOScale, DOAnchorPosY, DOFade | Done |
+| 17 | Rewind booster | Blue tint, clock spins backwards | Rewind used | DOFade, DOLocalRotate, DOScale | Done |
+| 18 | Level banner | Slides in with the goals and slides out | Level starts | DOAnchorPosX | Done |
+| 19 | Refused button | Shakes from side to side | Not enough coins | DOShakeAnchorPos | Done |
+| 20 | Daily and Lucky buttons | Rock from side to side | A free gift is waiting | - (script) | Done |
 
 ## 9. Playtest
 
