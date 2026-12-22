@@ -20,9 +20,8 @@ namespace ScrollMatching
         {
             get
             {
-                string saved = PlayerPrefs.GetString("lang", "");
-                if (saved == "tr" || saved == "en") return saved;
-                return Application.systemLanguage == SystemLanguage.Turkish ? "tr" : "en";
+                // English unless the player picks Turkish in the options
+                return PlayerPrefs.GetString("lang", "en") == "tr" ? "tr" : "en";
             }
         }
 
@@ -298,12 +297,17 @@ namespace ScrollMatching
             { "Tap it, or drag it into a chain!", "Dokun ya da zincirin içine sürükle!" },
             { "SWEET BONUS!", "TATLI BONUS!" },
             { "PLAY  {0}", "OYNA  {0}" },
+            { "OPTIONS", "SEÇENEKLER" },
+            { "MORE OPTIONS", "DİĞER SEÇENEKLER" },
+            { "VOLUME", "SES DÜZEYİ" },
+            { "QUALITY", "KALİTE" },
+            { "BACK", "GERİ" },
+            { "MAIN MENU", "ANA MENÜ" },
             { "BOSS LEVEL", "PATRON SEVİYE" },
             { "Locked! Finish the previous levels first.", "Kilitli! Önce önceki seviyeleri bitir." },
             { "BOOSTERS", "DESTEKLER" },
             { "BOOSTER PACKS (x3, 15% off)", "DESTEK PAKETLERİ (x3, %15 indirim)" },
             { "LIVES", "CANLAR" },
-            { "Real-money coin packs will appear here once the store is connected.", "Mağaza bağlandığında gerçek parayla jeton paketleri burada görünecek." },
             { "+5 Moves", "+5 Hamle" },
             { "Rocket", "Roket" },
             { "Bomb", "Bomba" },

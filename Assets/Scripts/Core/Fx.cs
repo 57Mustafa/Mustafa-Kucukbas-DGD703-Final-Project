@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -357,6 +358,12 @@ namespace ScrollMatching
             t.fontStyle = FontStyle.Normal;
         }
 
+        void OnDestroy()
+        {
+            Loc.OnChanged -= RefreshFonts;
+            if (I == this) I = null;
+        }
+
         void RefreshFonts()
         {
             font = Loc.Tr ? fontTr : fontEn;
@@ -383,29 +390,26 @@ namespace ScrollMatching
             return t;
         }
 
+        /// <summary>A word pops up over the board, rises and fades (DOTween).</summary>
         public void FloatText(Vector3 worldPos, string s, Color c, int size = 64)
-        {
-            StartCoroutine(FloatCo(worldPos, s, c, size));
-        }
-        IEnumerator FloatCo(Vector3 wp, string s, Color c, int size)
         {
             var t = MakeText(canvas.transform, s, size, c);
             var rt = t.rectTransform;
-            Vector2 sp = cam.WorldToScreenPoint(wp);
+            // the canvas is drawn by the camera, so a board point only has to be turned into UI units
+            var area = (RectTransform)canvas.transform;
+            Vector2 p = area.InverseTransformPoint(new Vector3(worldPos.x, worldPos.y, area.position.z));
             // keep the whole word on screen (long words near the edge used to be cut off)
-            float half = Mathf.Min(Screen.width * 0.45f, s.Length * size * 0.32f * canvas.scaleFactor);
-            sp.x = Mathf.Clamp(sp.x, half, Screen.width - half);
-            float life = 0.9f;
-            for (float x = 0; x < life; x += Time.unscaledDeltaTime)
-            {
-                float k = x / life;
-                float sc = k < 0.15f ? Mathf.Lerp(0.3f, 1.35f, k / 0.15f) : Mathf.Lerp(1.35f, 1f, Mathf.Min(1f, (k - 0.15f) * 4f));
-                rt.position = sp + Vector2.up * (k * 140f * canvas.scaleFactor / 2f);
-                rt.localScale = Vector3.one * sc;
-                var cc = t.color; cc.a = k > 0.6f ? 1f - (k - 0.6f) / 0.4f : 1f; t.color = cc;
-                yield return null;
-            }
-            Destroy(t.gameObject);
+            float width = area.rect.width;
+            float half = Mathf.Min(width * 0.45f, s.Length * size * 0.32f);
+            p.x = Mathf.Clamp(p.x, half - width * 0.5f, width * 0.5f - half);
+            rt.anchoredPosition = p;
+            rt.localScale = Vector3.one * 0.3f;
+            DOTween.Sequence().SetUpdate(true).SetLink(t.gameObject)
+                .Append(rt.DOScale(1.35f, 0.14f).SetEase(Ease.OutQuad))
+                .Append(rt.DOScale(1f, 0.2f).SetEase(Ease.InOutQuad))
+                .Insert(0f, rt.DOAnchorPosY(p.y + 70f, 0.9f).SetEase(Ease.Linear))
+                .Insert(0.54f, t.DOFade(0f, 0.36f))
+                .OnComplete(() => Destroy(t.gameObject));
         }
 
         // ---------- tween helpers ----------

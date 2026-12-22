@@ -18,10 +18,12 @@ namespace ScrollMatching
 
         const int Rate = 44100;
 
-        public static Sfx Create(Transform parent)
+        /// <summary>Makes the sounds once; they stay alive when the scene changes.</summary>
+        public static Sfx Create()
         {
+            if (I != null) return I;
             var go = new GameObject("Sfx");
-            go.transform.SetParent(parent);
+            DontDestroyOnLoad(go);
             var s = go.AddComponent<Sfx>();
             s.pool = new AudioSource[10];
             for (int i = 0; i < s.pool.Length; i++) { s.pool[i] = go.AddComponent<AudioSource>(); s.pool[i].playOnAwake = false; }

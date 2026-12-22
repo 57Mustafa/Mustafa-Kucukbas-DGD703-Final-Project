@@ -68,6 +68,19 @@ namespace ScrollMatching
             return Get(avatarNames[i]) ?? Items[i % 6];
         }
 
+        /// <summary>Icon of a level goal (HUD, banner, level card, "still needed" row).</summary>
+        public static Sprite Goal(GoalDef g)
+        {
+            switch ((GoalKind)g.kind)
+            {
+                case GoalKind.CollectType: return Items[g.type];
+                case GoalKind.Crates: return Get("crate") ?? Star;
+                case GoalKind.Ice: return Get("ice_block") ?? Star;
+                case GoalKind.BigChains: return Get("ui_chain") ?? Star;
+                default: return Star;
+            }
+        }
+
         public static Sprite Dot { get { return Get("dot") ?? Util.Circle(Color.white); } }
     }
 }
