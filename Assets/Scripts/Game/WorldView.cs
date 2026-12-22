@@ -64,7 +64,7 @@ namespace ScrollMatching
         }
 
         /// <summary>Sizes the camera and builds the board between the safe-area bottom and the HUD.</summary>
-        public void Layout(Board board, LevelDefinition def, RectTransform hudBottom, float uiScale)
+        public void Layout(Board board, LevelDefinition def, RectTransform hudBottom)
         {
             int cols = def.columns;
             float aspect = cam.aspect;
@@ -72,18 +72,17 @@ namespace ScrollMatching
             cam.orthographicSize = size;
 
             Rect sa = Screen.safeArea;
-            float vb = sa.yMin / Screen.height + 0.04f;      // small margin at the bottom
+            float vb = sa.yMin / Screen.height + 0.1f;       // bottom strip: pause, booster bar, score
             float vt = sa.yMax / Screen.height - 0.2f;
             if (hudBottom != null)
             {
                 Canvas.ForceUpdateCanvases();
                 var corners = new Vector3[4];
                 hudBottom.GetWorldCorners(corners);
-                // the canvas is rendered through a camera, so turn the world corner into a screen pixel first
-                var canvas = hudBottom.GetComponentInParent<Canvas>().rootCanvas;
-                var uiCam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-                float cornerY = RectTransformUtility.WorldToScreenPoint(uiCam, corners[0]).y;
-                vt = Mathf.Min(vt, (cornerY - 30f * uiScale) / Screen.height);
+                // measured in canvas units: the canvas follows the camera only on the next frame
+                var root = (RectTransform)hudBottom.GetComponentInParent<Canvas>().rootCanvas.transform;
+                float y = root.InverseTransformPoint(corners[0]).y - root.rect.yMin - 30f;
+                vt = Mathf.Min(vt, y / root.rect.height);
             }
             vt = Mathf.Max(vt, vb + 0.3f);
             float bottom = (2f * vb - 1f) * size;
