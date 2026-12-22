@@ -16,7 +16,7 @@ namespace ScrollMatching
         static long RegenTicks { get { return TimeSpan.FromSeconds(RegenSeconds).Ticks; } }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Reset() { Changed = null; }
+        public static void ClearListeners() { Changed = null; }
 
         static void Touch()
         {
