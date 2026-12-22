@@ -94,8 +94,11 @@ Status: Planned / Wireframed / In Unity / Done
 | 2 | Title | Breathing | Always (loop) | DOScale + Yoyo | Done |
 | 3 | PLAY button | Idle pulse | Always (loop) | DOScale + Yoyo | Done |
 | 4 | Settings popup (open) | Scale in + fade + open sound | Panel opens | DOScale (OutBack), DOFade | Done |
-| 5 | Splash logo | Scale up + fade in | Scene start | DOScale (OutBack), DOFade | Done |
-| 6 | Splash bar | Fill, then bar and logo punch | After logo | DOFillAmount, DOPunchScale | Done |
+| 5 | Splash name card | My name on black, fast fade away | Scene start | DOFade, DOScale, DOSizeDelta | Done |
+| 5b | Splash logo | Flies in from the right, stretched, hits an invisible wall: squash, rebound, wobble, settle (squash and stretch) | After the name card | DOAnchorPos (InQuad), DOScale, DOLocalRotate | Done |
+| 5c | Splash hit | Shock rings, dust, sparkles, glow and rays, screen shake, white flash, thud | Logo hits the wall | DOShakeAnchorPos, DOSizeDelta, DOFade, DOScale | Done |
+| 5d | Splash logo and title | Logo grows, dips (anticipation), slides up; title pops in with squash and stretch | After the hit | DOScale (OutBack), DOAnchorPosY (InOutCubic) | Done |
+| 6 | Splash bar | Slides in, fills with Loading text, then bar and logo punch | After the title | DOFillAmount, DOPunchScale | Done |
 | 7 | Splash screen | Fade out, then Main Menu opens | Bar is full | DOFade (CanvasGroup) | Done |
 | 8 | Settings popup (close) | Shrink + fade, faster than opening | Back pressed | DOScale (InBack), DOFade | Done |
 | 9 | HUD numbers (moves, score, goal) | Punch, score counts up, bar fills | Items collected | DOPunchScale, DOTween.To, DOFillAmount | Done |
