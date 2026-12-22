@@ -18,6 +18,10 @@ public class SettingsController : MonoBehaviour
     [SerializeField] Toggle musicToggle;
     [SerializeField] TMP_Dropdown qualityDropdown;
 
+    /// <summary>The MORE OPTIONS button: the open scene shows its options card (vibration, calm scroll, language...).</summary>
+    public static event System.Action MoreRequested;
+    public void OpenMore() => MoreRequested?.Invoke();
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void ApplySaved()
     {
