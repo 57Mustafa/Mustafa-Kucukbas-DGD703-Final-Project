@@ -6,7 +6,7 @@ namespace ScrollMatching
     public class LevelSession
     {
         public readonly LevelDefinition Def;
-        public int Score, MovesUsed, ExtraMoves, ItemsCleared, BigChains;
+        public int Score, MovesUsed, ExtraMoves, ContinueCount, ItemsCleared, BigChains;
         public readonly int[] Progress;
         public readonly float StartTime;
         public float TimeLeft;
@@ -24,6 +24,7 @@ namespace ScrollMatching
         public int MaxMoves { get { return Def.moves + ExtraMoves; } }
         public int MovesLeft { get { return Mathf.Max(0, MaxMoves - MovesUsed); } }
         public float TimePlayed { get { return Time.realtimeSinceStartup - StartTime; } }
+        public int ContinueCost { get { return EconomyConfig.ContinueCost(ContinueCount); } }
 
         /// <summary>0..1 combined progress over all goals.</summary>
         public float Fraction
