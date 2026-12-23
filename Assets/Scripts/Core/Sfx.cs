@@ -53,7 +53,7 @@ namespace ScrollMatching
             LoadRecorded();
         }
 
-        static AudioClip Rec(string name) { return Resources.Load<AudioClip>("Audio/" + Util.Pascal(name)); }
+        static AudioClip Rec(string name) { return Resources.Load<AudioClip>("Audio/SFX_" + Util.Pascal(name.Substring(4))); }
 
         /// <summary>
         /// Recorded sounds (Kenney, CC0 - see Credits) replace the synthesized UI sounds when present.

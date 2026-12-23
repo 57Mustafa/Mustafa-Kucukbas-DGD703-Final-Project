@@ -95,7 +95,7 @@ namespace ScrollMatching
             Busy++;
             var go = new GameObject("Hammer");
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = Art.Get("bst_hammer") ?? Art.Star;
+            sr.sprite = Art.Get("UI_Booster_Hammer") ?? Art.Star;
             Item.OwnMaterial(sr);
             sr.sortingOrder = 80;
             float scale = 1.7f / Mathf.Max(0.01f, sr.sprite.bounds.size.x);
@@ -163,7 +163,7 @@ namespace ScrollMatching
             float x = ColX(col);
             var go = new GameObject("Cannon");
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = Art.Get("bst_cannon") ?? Art.Star;
+            sr.sprite = Art.Get("UI_Booster_Cannon") ?? Art.Star;
             Item.OwnMaterial(sr);
             sr.sortingOrder = 80;
             float scale = 1.5f / Mathf.Max(0.01f, sr.sprite.bounds.size.x);

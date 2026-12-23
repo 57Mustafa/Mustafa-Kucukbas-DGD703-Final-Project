@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ScrollMatching
 {
-    /// <summary>Central sprite lookup (Resources/Sprites) with procedural fallbacks so a missing file never crashes a screen.</summary>
+    /// <summary>Central sprite lookup (Art/UI and Art/Game, folder Resources/Sprites) with procedural fallbacks so a missing file never crashes a screen.</summary>
     public static class Art
     {
         static readonly Dictionary<string, Sprite> cache = new Dictionary<string, Sprite>();
@@ -13,7 +13,7 @@ namespace ScrollMatching
         {
             Sprite s;
             if (cache.TryGetValue(name, out s) && s != null) return s;
-            s = Resources.Load<Sprite>("Sprites/" + Util.Pascal(name));
+            s = Resources.Load<Sprite>("Sprites/" + name);
             cache[name] = s;
             return s;
         }
@@ -26,7 +26,7 @@ namespace ScrollMatching
             get
             {
                 if (items != null && items[0] != null) return items;
-                string[] n = { "red", "blue", "green", "yellow", "purple", "orange" };
+                string[] n = { "ItemRed", "ItemBlue", "ItemGreen", "ItemYellow", "ItemPurple", "ItemOrange" };
                 items = new Sprite[6];
                 for (int i = 0; i < 6; i++) items[i] = Get(n[i]) ?? Util.Circle(Board.TypeColors[i]);
                 return items;
@@ -39,26 +39,26 @@ namespace ScrollMatching
             get
             {
                 if (powers != null && powers[1] != null) return powers;
-                string[] n = { "", "pu_rocket", "pu_bomb", "pu_prop", "pu_light" };
+                string[] n = { "", "PowerRocket", "PowerBomb", "PowerPropeller", "PowerLightBall" };
                 powers = new Sprite[5];
                 for (int i = 1; i < 5; i++) powers[i] = Get(n[i]) ?? Util.Circle(Item.PowerColors[i]);
                 return powers;
             }
         }
 
-        public static Sprite BtnGreen { get { return Get("btn_green"); } }
-        public static Sprite BtnBlue { get { return Get("btn_blue"); } }
-        public static Sprite BtnRed { get { return Get("btn_red"); } }
-        public static Sprite Panel { get { return Get("panel"); } }
-        public static Sprite Hud { get { return Get("hud"); } }
-        public static Sprite Coin { get { return Get("coin") ?? Util.Circle(new Color(1f, 0.85f, 0.2f)); } }
-        public static Sprite Star { get { return Get("star") ?? Util.Circle(new Color(1f, 0.85f, 0.2f)); } }
-        public static Sprite Heart { get { return Get("heart") ?? Util.Circle(new Color(1f, 0.3f, 0.4f)); } }
-        public static Sprite Gear { get { return Get("gear") ?? Util.Circle(Color.white); } }
-        public static Sprite ChestClosed { get { return Get("chest_closed") ?? Get("nav_event") ?? Util.Circle(new Color(1f, 0.8f, 0.2f)); } }
-        public static Sprite ChestOpen { get { return Get("chest_open") ?? ChestClosed; } }
-        public static Sprite Sparkle { get { return Get("sparkle") ?? Util.Circle(Color.white); } }
-        static readonly string[] avatarNames = { "av_cat", "av_dog", "av_panda", "av_fox", "av_bunny", "av_bear", "av_owl", "av_frog" };
+        public static Sprite BtnGreen { get { return Get("UI_Button_Green"); } }
+        public static Sprite BtnBlue { get { return Get("UI_Button_Blue"); } }
+        public static Sprite BtnRed { get { return Get("UI_Button_Red"); } }
+        public static Sprite Panel { get { return Get("UI_Panel_Popup"); } }
+        public static Sprite Hud { get { return Get("UI_Hud"); } }
+        public static Sprite Coin { get { return Get("UI_Icon_Coin") ?? Util.Circle(new Color(1f, 0.85f, 0.2f)); } }
+        public static Sprite Star { get { return Get("UI_Icon_Star") ?? Util.Circle(new Color(1f, 0.85f, 0.2f)); } }
+        public static Sprite Heart { get { return Get("UI_Icon_Heart") ?? Util.Circle(new Color(1f, 0.3f, 0.4f)); } }
+        public static Sprite Gear { get { return Get("UI_Icon_Gear") ?? Util.Circle(Color.white); } }
+        public static Sprite ChestClosed { get { return Get("UI_Icon_Chest") ?? Get("UI_Nav_Events") ?? Util.Circle(new Color(1f, 0.8f, 0.2f)); } }
+        public static Sprite ChestOpen { get { return Get("UI_Icon_ChestOpen") ?? ChestClosed; } }
+        public static Sprite Sparkle { get { return Get("Sparkle") ?? Util.Circle(Color.white); } }
+        static readonly string[] avatarNames = { "UI_Avatar_Cat", "UI_Avatar_Dog", "UI_Avatar_Panda", "UI_Avatar_Fox", "UI_Avatar_Bunny", "UI_Avatar_Bear", "UI_Avatar_Owl", "UI_Avatar_Frog" };
         public const int AvatarCount = 8;
 
         /// <summary>Player avatar (animal face); falls back to a board item if the art is missing.</summary>
@@ -74,13 +74,13 @@ namespace ScrollMatching
             switch ((GoalKind)g.kind)
             {
                 case GoalKind.CollectType: return Items[g.type];
-                case GoalKind.Crates: return Get("crate") ?? Star;
-                case GoalKind.Ice: return Get("ice_block") ?? Star;
-                case GoalKind.BigChains: return Get("ui_chain") ?? Star;
+                case GoalKind.Crates: return Get("Crate") ?? Star;
+                case GoalKind.Ice: return Get("IceBlock") ?? Star;
+                case GoalKind.BigChains: return Get("UI_Icon_Chain") ?? Star;
                 default: return Star;
             }
         }
 
-        public static Sprite Dot { get { return Get("dot") ?? Util.Circle(Color.white); } }
+        public static Sprite Dot { get { return Get("UI_Shape_Dot") ?? Util.Circle(Color.white); } }
     }
 }

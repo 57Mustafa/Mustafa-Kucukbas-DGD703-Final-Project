@@ -30,7 +30,7 @@ namespace ScrollMatching
             cam.backgroundColor = new Color(0.16f, 0.1f, 0.35f);
             cam.transform.position = new Vector3(0, 0, -10);
 
-            var bgSprite = Art.Get("bg");
+            var bgSprite = Art.Get("BoardBackground");
             bg = new GameObject("BG").AddComponent<SpriteRenderer>();
             bg.sprite = bgSprite; bg.sortingOrder = -100; bg.enabled = bgSprite != null;
 
@@ -90,7 +90,7 @@ namespace ScrollMatching
             // each region gets its own backdrop and frame colour
             int region = Mathf.Clamp((def.number - 1) / 20, 0, RegionTheme.Length - 1);
             var theme = RegionTheme[region];
-            var regionBg = Art.Get("bg_r" + region);
+            var regionBg = Art.Get("BoardBackground" + region);
             if (regionBg != null) { bg.sprite = regionBg; bg.enabled = true; }
             frame.color = theme;
             panel.color = Color.Lerp(new Color(0.09f, 0.04f, 0.24f, 0.86f), new Color(theme.r * 0.3f, theme.g * 0.3f, theme.b * 0.3f, 0.86f), 0.3f);

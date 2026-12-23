@@ -15,7 +15,7 @@ namespace ScrollMatching
 
         public AchievementsView(RectTransform page)
         {
-            Ui.PageHeader(page, Art.Get("nav_trophy"), "AWARDS");
+            Ui.PageHeader(page, Art.Get("UI_Nav_Awards"), "AWARDS");
             ScrollRect sr;
             content = Ui.Scroll(page, "AwardsScroll", new Vector2(20, 0), new Vector2(-20, -Ui.HeaderH), 2000, out sr);
             Ui.Relocalized += Refresh;

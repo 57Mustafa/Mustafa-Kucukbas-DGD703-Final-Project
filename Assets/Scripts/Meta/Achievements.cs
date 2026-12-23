@@ -47,15 +47,15 @@ namespace ScrollMatching
         // ---------- achievements ----------
         public static readonly Def[] All =
         {
-            new Def { nameKey = "Item Collector", descKey = "Clear {0} items", icon = "red", tiers = new[] { 500, 2500, 10000, 40000 }, rewards = new[] { 50, 100, 200, 400 }, value = () => D.statItems },
-            new Def { nameKey = "Chain Master", descKey = "Make a chain of {0}", icon = "ui_chain", tiers = new[] { 6, 8, 10, 12 }, rewards = new[] { 40, 80, 150, 300 }, value = () => D.statBestChain },
-            new Def { nameKey = "Power Maker", descKey = "Create {0} power-ups", icon = "pu_rocket", tiers = new[] { 10, 50, 200, 800 }, rewards = new[] { 50, 100, 200, 400 }, value = () => D.statPowersMade },
-            new Def { nameKey = "Demolition", descKey = "Use {0} power-ups", icon = "pu_bomb", tiers = new[] { 10, 50, 200, 800 }, rewards = new[] { 50, 100, 200, 400 }, value = () => D.statPowersUsed },
-            new Def { nameKey = "Star Hunter", descKey = "Earn {0} stars", icon = "star", tiers = new[] { 30, 100, 300, 600 }, rewards = new[] { 50, 100, 200, 400 }, value = () => D.totalStars },
-            new Def { nameKey = "Perfectionist", descKey = "Get 3 stars on {0} levels", icon = "chest_open", tiers = new[] { 5, 25, 75, 150 }, rewards = new[] { 60, 120, 250, 500 }, value = () => ThreeStarLevels },
-            new Def { nameKey = "Explorer", descKey = "Reach level {0}", icon = "nav_home", tiers = new[] { 20, 60, 120, 200 }, rewards = new[] { 80, 150, 300, 600 }, value = () => D.level },
-            new Def { nameKey = "On Fire", descKey = "Win {0} levels in a row", icon = "pu_light", tiers = new[] { 3, 5, 10, 20 }, rewards = new[] { 40, 80, 160, 320 }, value = () => BestStreak },
-            new Def { nameKey = "Handy", descKey = "Use {0} in-game boosters", icon = "bst_hammer", tiers = new[] { 3, 15, 50, 150 }, rewards = new[] { 40, 80, 160, 320 }, value = () => D.statToolsUsed },
+            new Def { nameKey = "Item Collector", descKey = "Clear {0} items", icon = "ItemRed", tiers = new[] { 500, 2500, 10000, 40000 }, rewards = new[] { 50, 100, 200, 400 }, value = () => D.statItems },
+            new Def { nameKey = "Chain Master", descKey = "Make a chain of {0}", icon = "UI_Icon_Chain", tiers = new[] { 6, 8, 10, 12 }, rewards = new[] { 40, 80, 150, 300 }, value = () => D.statBestChain },
+            new Def { nameKey = "Power Maker", descKey = "Create {0} power-ups", icon = "PowerRocket", tiers = new[] { 10, 50, 200, 800 }, rewards = new[] { 50, 100, 200, 400 }, value = () => D.statPowersMade },
+            new Def { nameKey = "Demolition", descKey = "Use {0} power-ups", icon = "PowerBomb", tiers = new[] { 10, 50, 200, 800 }, rewards = new[] { 50, 100, 200, 400 }, value = () => D.statPowersUsed },
+            new Def { nameKey = "Star Hunter", descKey = "Earn {0} stars", icon = "UI_Icon_Star", tiers = new[] { 30, 100, 300, 600 }, rewards = new[] { 50, 100, 200, 400 }, value = () => D.totalStars },
+            new Def { nameKey = "Perfectionist", descKey = "Get 3 stars on {0} levels", icon = "UI_Icon_ChestOpen", tiers = new[] { 5, 25, 75, 150 }, rewards = new[] { 60, 120, 250, 500 }, value = () => ThreeStarLevels },
+            new Def { nameKey = "Explorer", descKey = "Reach level {0}", icon = "UI_Nav_Home", tiers = new[] { 20, 60, 120, 200 }, rewards = new[] { 80, 150, 300, 600 }, value = () => D.level },
+            new Def { nameKey = "On Fire", descKey = "Win {0} levels in a row", icon = "PowerLightBall", tiers = new[] { 3, 5, 10, 20 }, rewards = new[] { 40, 80, 160, 320 }, value = () => BestStreak },
+            new Def { nameKey = "Handy", descKey = "Use {0} in-game boosters", icon = "UI_Booster_Hammer", tiers = new[] { 3, 15, 50, 150 }, rewards = new[] { 40, 80, 160, 320 }, value = () => D.statToolsUsed },
         };
 
         static int[] Claimed

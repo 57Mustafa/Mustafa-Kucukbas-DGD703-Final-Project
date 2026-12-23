@@ -12,7 +12,7 @@ namespace ScrollMatching
         public const int Hammer = 0, Cannon = 1, Freeze = 2, Spin = 3, Rewind = 4;
 
         static readonly string[] nameKeys = { "Hammer", "Cannon", "Freeze", "Slot Spin", "Rewind" };
-        static readonly string[] sprites = { "bst_hammer", "bst_cannon", "bst_freeze", "bst_spin", "bst_rewind" };
+        static readonly string[] sprites = { "UI_Booster_Hammer", "UI_Booster_Cannon", "UI_Booster_Freeze", "UI_Booster_Spin", "UI_Booster_Rewind" };
         static readonly string[] helpKeys =
         {
             "Tap an item to smash it!", "Tap a column to blast it!", "Columns stop for 7 seconds!", "All columns spin for new items!",

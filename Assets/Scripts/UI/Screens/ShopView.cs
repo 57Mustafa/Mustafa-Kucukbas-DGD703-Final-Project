@@ -14,7 +14,7 @@ namespace ScrollMatching
         public ShopView(RectTransform page)
         {
             ScrollRect sr;
-            Ui.PageHeader(page, Art.Get("nav_shop"), "SHOP");
+            Ui.PageHeader(page, Art.Get("UI_Nav_Shop"), "SHOP");
             content = Ui.Scroll(page, "ShopScroll", new Vector2(20, 0), new Vector2(-20, -Ui.HeaderH), 2000, out sr);
             Build();
             Economy.Changed += RefreshOwned;

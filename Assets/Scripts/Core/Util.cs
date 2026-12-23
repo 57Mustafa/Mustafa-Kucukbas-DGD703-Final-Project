@@ -4,7 +4,7 @@ namespace ScrollMatching
 {
     public static class Util
     {
-        /// <summary>"bg_r0" -> "BgR0": the original asset names are snake_case, the project files are PascalCase.</summary>
+        /// <summary>"power_new" -> "PowerNew": effect names in code are snake_case, the files are PascalCase.</summary>
         public static string Pascal(string name)
         {
             var sb = new System.Text.StringBuilder(name.Length);

@@ -106,7 +106,7 @@ public class SplashLoader : MonoBehaviour
         s.Insert(NameIn + NameHold + 0.06f, background.DOScale(1f, 2.6f).SetEase(Ease.OutCubic));
 
         // 2. the flight: stretched, accelerating, with a speed trail
-        s.InsertCallback(FlyStart - 0.04f, () => Play("SfxPlane", 0.7f, 1.25f));
+        s.InsertCallback(FlyStart - 0.04f, () => Play("Plane", 0.7f, 1.25f));
         s.Insert(FlyStart, trail.DOFade(0.85f, 0.12f));
         s.Insert(FlyStart, logo.DOAnchorPosX(0f, FlyTime).SetEase(Ease.InQuad));
 
@@ -148,7 +148,7 @@ public class SplashLoader : MonoBehaviour
 
         // 5. the title pops in below (squash and stretch)
         float pop = rise + 0.5f;
-        s.InsertCallback(pop, () => Play("SfxPowerNew", 0.55f, 1.15f));
+        s.InsertCallback(pop, () => Play("PowerNew", 0.55f, 1.15f));
         s.Insert(pop, titleGroup.DOFade(1f, 0.12f));
         s.Insert(pop, title.DOScale(new Vector3(1.22f, 0.8f, 1f), 0.16f).SetEase(Ease.OutQuad));
         s.Insert(pop + 0.16f, title.DOScale(new Vector3(0.93f, 1.08f, 1f), 0.12f).SetEase(Ease.InOutSine));
@@ -163,7 +163,7 @@ public class SplashLoader : MonoBehaviour
         s.Insert(fill, barFill.DOFillAmount(1f, fillDuration).SetEase(Ease.InOutQuad)
             .OnUpdate(() => loadingText.text = "Loading" + Dots(barFill.fillAmount)));
         float full = fill + fillDuration;
-        s.InsertCallback(full, () => { loadingText.text = "Loading..."; Play("SfxChime", 0.6f, 1f); });
+        s.InsertCallback(full, () => { loadingText.text = "Loading..."; Play("Chime", 0.6f, 1f); });
 
         // 7. done: bar and logo punch, then fade out and open the Main Menu
         s.Insert(full, barRoot.DOPunchScale(Vector3.one * 0.1f, 0.35f, 8, 0.5f));
@@ -184,8 +184,8 @@ public class SplashLoader : MonoBehaviour
 
     void OnImpact()
     {
-        Play("SfxThud", 1f, 0.9f);
-        Play("SfxPop", 0.6f, 0.7f);
+        Play("Thud", 1f, 0.9f);
+        Play("Pop", 0.6f, 0.7f);
 
         // flash
         flash.color = new Color(1f, 1f, 1f, 0.55f);
@@ -337,7 +337,7 @@ public class SplashLoader : MonoBehaviour
 
     void Play(string clip, float volume, float pitch)
     {
-        var c = Resources.Load<AudioClip>("Audio/" + clip);
+        var c = Resources.Load<AudioClip>("Audio/SFX_" + clip);
         if (c == null) return;
         audioSrc.pitch = pitch;
         audioSrc.PlayOneShot(c, volume);

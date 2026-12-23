@@ -142,11 +142,11 @@ namespace ScrollMatching
         void LoadObstacleArt()
         {
             if (crateSprite != null) return;
-            crateSprite = Art.Get("crate");
-            crateStrong = Art.Get("crate_strong");
-            crateCracked = Art.Get("crate_cracked") ?? crateSprite;
-            iceSprite = Art.Get("ice_block");
-            inkSprite = Art.Get("ink_blob");
+            crateSprite = Art.Get("Crate");
+            crateStrong = Art.Get("CrateStrong");
+            crateCracked = Art.Get("CrateCracked") ?? crateSprite;
+            iceSprite = Art.Get("IceBlock");
+            inkSprite = Art.Get("InkBlob");
         }
 
         /// <summary>Hits an obstacle (from a neighbouring match or a power-up). Returns true when a crate is destroyed.</summary>
@@ -912,7 +912,7 @@ namespace ScrollMatching
                 var g = new GameObject("TutorialHand");
                 g.transform.SetParent(transform);
                 hand = g.AddComponent<SpriteRenderer>();
-                hand.sprite = Art.Get("hand");
+                hand.sprite = Art.Get("UI_Icon_Hand");
                 hand.sortingOrder = 80;
             }
             if (hand.sprite == null) return;

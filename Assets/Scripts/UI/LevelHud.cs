@@ -98,7 +98,7 @@ namespace ScrollMatching
                 if (g.kind == (int)GoalKind.BigChains)
                     Ui.Label(chip.icon, "5+", 34, Color.white, new Vector2(1f, 0.5f), new Vector2(62, 12), new Vector2(70, 44));
                 chip.count = Ui.Label(holder, "", g.kind == (int)GoalKind.Score ? 40 : 56, Color.white, Ui.C, new Vector2(0, -52), new Vector2(w, 70));
-                chip.check = Ui.Img(holder, "Check", Art.Get("ui_check") ?? Util.Disc(), Color.white, Ui.C, new Vector2(42, -38), new Vector2(76, 76)).gameObject;
+                chip.check = Ui.Img(holder, "Check", Art.Get("UI_Icon_Check") ?? Util.Disc(), Color.white, Ui.C, new Vector2(42, -38), new Vector2(76, 76)).gameObject;
                 chip.check.SetActive(false);
                 chips.Add(chip);
                 UpdateChip(i);
