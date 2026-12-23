@@ -66,7 +66,7 @@ Assets/
              Core/ (effects, sounds, texts), Data/ (levels, save file), Meta/ (coins, lives, quests, season, awards, gifts, boosters)
              Gameplay/ (board, items, rewind), Game/ (GameController, WorldView, LevelRequest)
              UI/ (LevelHud, ToolBar, TopBar, BottomNav, Popup), UI/Popups/ (one script per card), UI/Screens/ (MenuHub and the five menu pages)
-  Art/UI/    UI_Button_*, UI_Panel_Popup, UI_Logo_Crown, UI_Background_*, UI_Bar_*, UI_Icon_*, UI_Nav_*, UI_Avatar_*, UI_Booster_*, UI_Region_*, UI_Shape_*
+  Art/UI/    UI_Button_*, UI_Panel_Popup, UI_Logo_Crown, UI_Background_*, UI_Bar_*, UI_Icon_*, UI_Mascot_* (Sevo: Happy, Cheer, Sad), UI_Nav_*, UI_Avatar_*, UI_Booster_*, UI_Region_*, UI_Shape_*
   Art/Game/  Board art: Item*, Power*, crates, ice, ink, BoardBackground*
   Art/Fx/    Frames of the particle effects
   Fonts/     ScrollDisplay.ttf, ScrollDisplaySDF (TMP font asset), ScrollDisplayOutline (material)
@@ -92,7 +92,7 @@ Assets/
 | 6 | Main Menu: Awards | Achievements with coin rewards | Other tabs | Done |
 | 7 | Level Card | Goals, moves, best stars, start boosters, Play | Game, Main Menu | Done |
 | 8 | Daily Gift | Seven day calendar, chest | Main Menu | Done |
-| 9 | Lucky Slot | One free spin a day | Main Menu | Done |
+| 9 | Lucky Slot | One free spin a day, with a prize table that shows what every match pays | Main Menu | Done |
 | 10 | Lives | Time to the next life, refill with coins | Main Menu | Done |
 | 11 | Settings | Volume slider, music toggle, quality dropdown, More Options, Back, Quit (Quit only in the Main Menu) | Main Menu / Pause, Options, closes the game | Done |
 | 12 | Options | Vibration, calm scroll, less shake and flash, low power, big text, language, credits | Settings, Credits | Done |
@@ -147,6 +147,7 @@ Status: Planned / Wireframed / In Unity / Done
 ## 10. AI Use
 
 Claude Code was used for help with the general project, and ComfyUI was used to generate the visuals.
+The character Sevo (the candy magician) and the app icon were generated with ChatGPT.
 
 ## 11. Credits & Licences
 
@@ -157,5 +158,6 @@ Claude Code was used for help with the general project, and ComfyUI was used to 
 | DOTween | Demigiant, https://dotween.demigiant.com | Free to use (DOTween licence) |
 | Match engine, gem and booster art, game sounds and effect frames | Own game ScrollMatching (my own code and ComfyUI generated art) | Own work |
 | UI art, background, logo, icons | Generated with ComfyUI + SDXL (Stability AI) | Own work, generated |
+| Sevo (three poses), app icon | Generated with ChatGPT (OpenAI) | Own work, generated |
 | Click / open sounds, menu music loop | Generated with a small Python script written for this project | Own work |
 | Moodboard screenshots (Figma only, not in the game) | Official Google Play store screenshots of Royal Match, Candy Crush Saga, Candy Crush Soda Saga, Homescapes, Toon Blast, Two Dots | Property of their owners, used only as design references |
