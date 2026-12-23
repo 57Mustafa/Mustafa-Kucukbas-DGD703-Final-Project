@@ -2,17 +2,6 @@ using System.Collections.Generic;
 
 namespace ScrollMatching
 {
-    public enum ShopItemKind { Booster, BoosterPack, LivesRefill, Tool }
-
-    public class ShopItem
-    {
-        public ShopItemKind kind;
-        public BoosterType booster;
-        public int tool;
-        public int price;
-        public string titleKey;
-    }
-
     /// <summary>Everything that can be bought with coins.</summary>
     public static class ShopCatalog
     {

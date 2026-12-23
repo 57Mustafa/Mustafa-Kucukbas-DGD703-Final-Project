@@ -3,16 +3,6 @@ using System.Collections.Generic;
 
 namespace ScrollMatching
 {
-    public enum GoalKind { CollectType = 0, Score = 1, BigChains = 2, Crates = 3, Ice = 4 }
-
-    [Serializable]
-    public class GoalDef
-    {
-        public int kind;    // GoalKind
-        public int type;    // item type for CollectType
-        public int count;
-    }
-
     /// <summary>One authored level (loaded from Resources/Levels/LevelData.json).</summary>
     [Serializable]
     public class LevelDefinition
@@ -56,9 +46,4 @@ namespace ScrollMatching
         public bool IsTimed { get { return timeLimit > 0; } }
     }
 
-    [Serializable]
-    public class LevelFile
-    {
-        public List<LevelDefinition> levels = new List<LevelDefinition>();
-    }
 }

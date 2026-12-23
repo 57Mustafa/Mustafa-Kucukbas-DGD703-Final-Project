@@ -3,15 +3,6 @@ using UnityEngine;
 
 namespace ScrollMatching
 {
-    public enum SeasonRewardKind { Coins, Life, Booster }
-
-    public struct SeasonReward
-    {
-        public SeasonRewardKind kind;
-        public int amount;
-        public BoosterType booster;
-    }
-
     /// <summary>
     /// A rolling 14-day season. Stars earned in levels fill a 20-tier reward track.
     /// Season boundaries come from the calendar, so it works offline and a server can later override it.

@@ -2,8 +2,6 @@ using UnityEngine;
 
 namespace ScrollMatching
 {
-    public enum BoosterType { ExtraMoves = 0, Rocket = 1, Bomb = 2, LightBall = 3 }
-
     /// <summary>Pre-level boosters: the player picks them in the level start popup, they are consumed when the level begins.</summary>
     public static class Boosters
     {
