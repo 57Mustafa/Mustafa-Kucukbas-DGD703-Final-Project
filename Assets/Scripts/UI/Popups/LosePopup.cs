@@ -20,7 +20,7 @@ namespace ScrollMatching
             this.onContinue = onContinue;
             P = new Popup("Lose", new Vector2(980, 1480));
             var c = P.Card;
-            if (Ui.Mascot(c, new Vector2(0, 545), 320, 2) == null)
+            if (Ui.Mascot(c, new Vector2(0, 568), 322, 2) == null)
             {
                 var scene = Ui.Img(c, "Scene", Art.Get("UI_Icon_SadCloud") ?? Art.Heart, Color.white, Ui.C, new Vector2(0, 545), new Vector2(300, 300));
                 scene.gameObject.AddComponent<PressScale>().pulse = true;

@@ -17,7 +17,7 @@ namespace ScrollMatching
             P = new Popup("ToolTip", new Vector2(940, 1220));
             var c = P.Card;
             Ui.Label(c, "NEW BOOSTER", 44, new Color(1f, 0.9f, 0.55f), Ui.C, new Vector2(0, 500), new Vector2(800, 60));
-            Ui.Mascot(c, new Vector2(-290, 280), 330, 1);
+            Ui.Mascot(c, new Vector2(-290, 280), 400, 0);
             var glow = Ui.Img(c, "Glow", Util.Glow(), new Color(1f, 0.9f, 0.5f, 0.8f), Ui.C, new Vector2(290, 300), new Vector2(520, 520));
             glow.gameObject.AddComponent<PressScale>().pulse = true;
             icon = Ui.Img(c, "Icon", Art.Star, Color.white, Ui.C, new Vector2(290, 300), new Vector2(290, 290));

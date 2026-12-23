@@ -25,10 +25,9 @@ namespace ScrollMatching
             var c = P.Card;
             var glow = Ui.Img(c, "Glow", Util.Glow(), new Color(1f, 0.9f, 0.5f, 0.9f), Ui.C, new Vector2(0, 610), new Vector2(720, 720));
             glow.gameObject.AddComponent<PressScale>().pulse = true;
-            var scene = Ui.Img(c, "Scene", Art.Get("UI_Icon_Trophy") ?? Art.Star, Color.white, Ui.C, new Vector2(0, 585), new Vector2(340, 340));
+            var scene = Ui.Img(c, "Scene", Art.Get("UI_Icon_Trophy") ?? Art.Star, Color.white, Ui.C, new Vector2(200, 580), new Vector2(320, 320));
             scene.gameObject.AddComponent<PressScale>().pulse = true;
-            Ui.Mascot(c, new Vector2(-340, 520), 250, 1);
-            Ui.Mascot(c, new Vector2(340, 520), 250, 1);
+            Ui.Mascot(c, new Vector2(-190, 590), 420, 1);
             title = Ui.Label(c, "", 70, Ui.Gold, Ui.C, new Vector2(0, 335), new Vector2(880, 190));
             for (int i = 0; i < 3; i++)
             {

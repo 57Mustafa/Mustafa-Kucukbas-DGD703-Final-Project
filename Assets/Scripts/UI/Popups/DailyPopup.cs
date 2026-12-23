@@ -29,7 +29,7 @@ namespace ScrollMatching
             glow.gameObject.AddComponent<PressScale>().pulse = true;
             chestBtn = Ui.IconBtn(c, Art.ChestClosed, Ui.C, new Vector2(0, 40), 400, Claim);
             chest = chestBtn.GetComponent<Image>();
-            Ui.Mascot(c, new Vector2(-370, -60), 230, 1);
+            Ui.Mascot(c, new Vector2(-335, -20), 330, 0);
             hint = Ui.Label(c, "TAP TO OPEN!", 58, Color.white, Ui.C, new Vector2(0, -230), new Vector2(800, 80)).gameObject;
             info = Ui.Label(c, "", 48, Ui.Ice, Ui.C, new Vector2(0, -320), new Vector2(900, 80));
             Ui.Label(c, "Come back every day for bigger gifts!", 36, new Color(1f, 1f, 1f, 0.8f), Ui.C, new Vector2(0, -400), new Vector2(900, 60));

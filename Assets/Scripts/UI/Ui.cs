@@ -231,12 +231,12 @@ namespace ScrollMatching
             return bg;
         }
 
-        /// <summary>Sevo, the slot-machine seven. mood: 0 happy, 1 cheering, 2 sad. Returns null when the art is missing.</summary>
+        /// <summary>Sevo, the candy magician. mood: 0 happy, 1 cheering, 2 sad (each has its own pose). Returns null when the art is missing.</summary>
         public static RectTransform Mascot(Transform parent, Vector2 pos, float size, int mood = 0)
         {
-            var spr = Art.Get("UI_Mascot");
+            var spr = Art.Get(mood == 1 ? "UI_Mascot_Cheer" : mood == 2 ? "UI_Mascot_Sad" : "UI_Mascot_Happy");
             if (spr == null) return null;
-            var img = Img(parent, "Mascot", spr, mood == 2 ? new Color(0.82f, 0.88f, 1f) : Color.white, C, pos, new Vector2(size, size));
+            var img = Img(parent, "Mascot", spr, Color.white, C, pos, new Vector2(size, size));
             img.rectTransform.pivot = new Vector2(0.5f, 0.5f);
             img.gameObject.AddComponent<MascotAnim>().mood = mood;
             return img.rectTransform;
