@@ -302,6 +302,7 @@ namespace ScrollMatching
             { "VOLUME", "SES DÜZEYİ" },
             { "QUALITY", "KALİTE" },
             { "BACK", "GERİ" },
+            { "QUIT", "ÇIKIŞ" },
             { "MAIN MENU", "ANA MENÜ" },
             { "BOSS LEVEL", "PATRON SEVİYE" },
             { "Locked! Finish the previous levels first.", "Kilitli! Önce önceki seviyeleri bitir." },

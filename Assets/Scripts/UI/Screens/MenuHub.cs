@@ -180,6 +180,17 @@ namespace ScrollMatching
         public void OpenLucky() { if (ready) lucky.Show(); }
         public void OpenSettings() { settingsPanel.gameObject.SetActive(true); settingsPanel.transform.SetAsLastSibling(); }
 
+        /// <summary>QUIT in the settings panel of the home screen: saves and closes the game.</summary>
+        public void QuitGame()
+        {
+            SaveSystem.Flush(true);
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+
         void OpenLevel(int level)
         {
             if (level <= SaveSystem.Data.level) levelStart.Show(level);
@@ -199,7 +210,7 @@ namespace ScrollMatching
             dailyButton.gameObject.SetActive(home);
             luckyButton.gameObject.SetActive(home);
             // the map paints its own world; the other pages sit on a calmer backdrop
-            background.sprite = home ? homeBackground : (Art.Get("page_bg") ?? homeBackground);
+            background.sprite = home ? homeBackground : (Art.Get("UI_Background_Page") ?? homeBackground);
             if (home) map.Refresh();
             else if (tab == EventsTab) events.Select(0);
             else if (tab == ProfileTab) profile.Refresh();
