@@ -17,17 +17,17 @@ namespace ScrollMatching
             this.onRefilled = onRefilled;
             P = new Popup("OutOfLives", new Vector2(940, 1250));
             var c = P.Card;
-            title = Ui.Label(c, "NO LIVES LEFT!", 88, Color.white, Ui.C, new Vector2(0, 480), new Vector2(860, 130));
+            title = Ui.Label(c, "NO LIVES LEFT!", 88, Ui.Gold, Ui.C, new Vector2(0, 480), new Vector2(860, 130));
             var heart = Ui.Img(c, "Heart", Art.Heart, Color.white, Ui.C, new Vector2(0, 220), new Vector2(330, 330));
             heart.gameObject.AddComponent<PressScale>().pulse = true;
             timer = Ui.Label(c, "", 58, Ui.Gold, Ui.C, new Vector2(0, -20), new Vector2(860, 80));
-            var btn = Ui.GreenBtn(c, "", Ui.C, new Vector2(0, -190), new Vector2(760, 200), 60, Refill, true);
+            var btn = Ui.GreenBtn(c, "", Ui.C, new Vector2(0, -190), new Vector2(760, 180), 60, Refill, true);
             refillRT = (RectTransform)btn.transform;
             Ui.Label(btn.transform, "REFILL", 62, Color.white, Ui.C, new Vector2(-130, 8), new Vector2(380, 90));
             Ui.Img(btn.transform, "Coin", Art.Coin, Color.white, Ui.C, new Vector2(130, 8), new Vector2(84, 84));
             cost = Ui.Label(btn.transform, Economy.LivesRefillPrice.ToString(), 62, new Color(1f, 0.95f, 0.5f), Ui.C, new Vector2(235, 6), new Vector2(150, 90));
             msg = Ui.Label(c, "", 40, new Color(1f, 0.5f, 0.45f), Ui.C, new Vector2(0, -330), new Vector2(860, 50));
-            closeLabel = Ui.BlueBtn(c, "WAIT", Ui.C, new Vector2(0, -450), new Vector2(460, 150), 58, P.Hide).GetComponentInChildren<Text>();
+            closeLabel = Ui.Close(c, "WAIT", new Vector2(0, -450), P.Hide).GetComponentInChildren<Text>();
         }
 
         public void Show()

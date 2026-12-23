@@ -20,7 +20,7 @@ namespace ScrollMatching
         public ProfileView(RectTransform page)
         {
             this.page = page;
-            Ui.PageHeader(page, Art.Get("nav_profile") ?? Art.Avatar(0), "PROFILE");
+            Ui.PageHeader(page, Art.Avatar(0), "PROFILE");
 
             // ---- top card: avatar, name, level ----
             card = Ui.Card(page, Ui.TopC, new Vector2(0, -Ui.HeaderH - 170), new Vector2(980, 320), Color.white).rectTransform;
@@ -35,16 +35,16 @@ namespace ScrollMatching
             var content = Ui.Scroll(page, "StatsScroll", new Vector2(20, 0), new Vector2(-20, -Ui.HeaderH - 345), 1200, out sr);
             Ui.Ribbon(content, "MY STATS", -50);
             var d = (Func<SaveData>)(() => SaveSystem.Data);
-            Stat(content, 0, "Levels completed", "nav_home", () => Achievements.LevelsCompleted.ToString());
-            Stat(content, 1, "Total stars", "star", () => d().totalStars.ToString());
-            Stat(content, 2, "3-star levels", "chest_open", () => Achievements.ThreeStarLevels.ToString());
-            Stat(content, 3, "Best win streak", "pu_light", () => Achievements.BestStreak.ToString());
-            Stat(content, 4, "Items cleared", "red", () => Short(d().statItems));
-            Stat(content, 5, "Longest chain", "ui_chain", () => d().statBestChain.ToString());
-            Stat(content, 6, "Power-ups made", "pu_rocket", () => Short(d().statPowersMade));
-            Stat(content, 7, "Boosters used", "bst_hammer", () => d().statToolsUsed.ToString());
-            Stat(content, 8, "Wins", "nav_trophy", () => d().totalWins.ToString());
-            Stat(content, 9, "Win rate", "heart", () =>
+            Stat(content, 0, "Levels completed", "UI_Nav_Home", () => Achievements.LevelsCompleted.ToString());
+            Stat(content, 1, "Total stars", "UI_Icon_Star", () => d().totalStars.ToString());
+            Stat(content, 2, "3-star levels", "UI_Icon_ChestOpen", () => Achievements.ThreeStarLevels.ToString());
+            Stat(content, 3, "Best win streak", "PowerLightBall", () => Achievements.BestStreak.ToString());
+            Stat(content, 4, "Items cleared", "ItemRed", () => Short(d().statItems));
+            Stat(content, 5, "Longest chain", "UI_Icon_Chain", () => d().statBestChain.ToString());
+            Stat(content, 6, "Power-ups made", "PowerRocket", () => Short(d().statPowersMade));
+            Stat(content, 7, "Boosters used", "UI_Booster_Hammer", () => d().statToolsUsed.ToString());
+            Stat(content, 8, "Wins", "UI_Nav_Awards", () => d().totalWins.ToString());
+            Stat(content, 9, "Win rate", "UI_Icon_Heart", () =>
             {
                 int played = d().totalWins + d().totalFails;
                 return played == 0 ? "-" : Mathf.RoundToInt(100f * d().totalWins / played) + "%";
@@ -85,7 +85,7 @@ namespace ScrollMatching
                 BuildAvatar();
                 AvatarChanged?.Invoke();
             });
-            av.gameObject.AddComponent<PressScale>();
+            av.gameObject.AddComponent<ButtonPunch>();
         }
 
         /// <summary>A text field in the game's style; the name is saved when editing ends (2-14 characters).</summary>

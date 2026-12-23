@@ -30,6 +30,9 @@ public class ButtonPunch : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     [SerializeField] AudioSource audioSource;
     [SerializeField] AudioClip clickSound;
 
+    /// <summary>For buttons that are made by code (the menu pages and cards).</summary>
+    public void SetIdlePulse(bool on) { idlePulse = on; StartIdle(); }
+
     Button button;
     Tween tween;
     bool pressed;
@@ -75,21 +78,21 @@ public class ButtonPunch : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             .Append(transform.DOScale(1f, 0.06f))
             .Append(transform.DOPunchScale(Vector3.one * punchStrength, punchDuration, punchVibrato, punchElasticity))
             .OnComplete(StartIdle);
-        tween = punch.SetUpdate(true);   // unscaled time: also works while the game is paused
+        tween = punch.SetUpdate(true).SetTarget(this);   // unscaled time: also works while the game is paused
     }
 
     void StartIdle()
     {
-        if (!idlePulse || pressed) return;
+        if (!idlePulse || pressed || !isActiveAndEnabled) return;
         tween?.Kill();
         tween = transform.DOScale(1f + pulseAmount, pulseDuration)
-            .SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo).SetUpdate(true);
+            .SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo).SetUpdate(true).SetTarget(this);
     }
 
     void Play(Tween t, TweenCallback onComplete = null)
     {
         tween?.Kill();
-        tween = t.SetUpdate(true);
+        tween = t.SetUpdate(true).SetTarget(this);     // own target: other effects may DOKill the transform
         if (onComplete != null) tween.OnComplete(onComplete);
     }
 }

@@ -47,9 +47,9 @@ namespace ScrollMatching
             }
             result = Ui.Label(c, "", 60, Color.white, Ui.C, new Vector2(0, -150), new Vector2(900, 90));
             info = Ui.Label(c, "", 38, new Color(1f, 1f, 1f, 0.8f), Ui.C, new Vector2(0, -235), new Vector2(900, 60));
-            spinBtn = Ui.GreenBtn(c, "SPIN", Ui.C, new Vector2(0, -400), new Vector2(620, 200), 90, Spin, true);
+            spinBtn = Ui.Primary(c, "SPIN", new Vector2(0, -400), Spin);
             spinBtnGo = spinBtn.gameObject;
-            Ui.GreenBtn(c, "CLOSE", Ui.C, new Vector2(0, -600), new Vector2(380, 130), 54, P.Hide);
+            Ui.Close(c, "CLOSE", new Vector2(0, -600), P.Hide);
         }
 
         Transform Symbol(Transform parent, int sym, float y)

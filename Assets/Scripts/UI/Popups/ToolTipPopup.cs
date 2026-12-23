@@ -14,7 +14,7 @@ namespace ScrollMatching
 
         public ToolTipPopup()
         {
-            P = new Popup("ToolTip", new Vector2(940, 1160));
+            P = new Popup("ToolTip", new Vector2(940, 1220));
             var c = P.Card;
             Ui.Label(c, "NEW BOOSTER", 44, new Color(1f, 0.9f, 0.55f), Ui.C, new Vector2(0, 500), new Vector2(800, 60));
             Ui.Mascot(c, new Vector2(-290, 280), 330, 1);
@@ -27,7 +27,7 @@ namespace ScrollMatching
             desc = Ui.Label(card.transform, "", 40, Color.white, Ui.C, new Vector2(0, 12), new Vector2(740, 230));
             desc.horizontalOverflow = HorizontalWrapMode.Wrap;
             help = Ui.Label(c, "", 44, new Color(0.6f, 1f, 0.7f), Ui.C, new Vector2(0, -345), new Vector2(860, 70));
-            Ui.GreenBtn(c, "GOT IT!", Ui.C, new Vector2(0, -470), new Vector2(560, 180), 76, P.Hide, true);
+            Ui.Primary(c, "GOT IT!", new Vector2(0, -470), P.Hide);
             P.Hidden += () => { var cb = onClose; onClose = null; if (cb != null) cb(); };
         }
 

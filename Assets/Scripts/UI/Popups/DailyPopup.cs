@@ -33,7 +33,7 @@ namespace ScrollMatching
             hint = Ui.Label(c, "TAP TO OPEN!", 58, Color.white, Ui.C, new Vector2(0, -230), new Vector2(800, 80)).gameObject;
             info = Ui.Label(c, "", 48, Ui.Ice, Ui.C, new Vector2(0, -320), new Vector2(900, 80));
             Ui.Label(c, "Come back every day for bigger gifts!", 36, new Color(1f, 1f, 1f, 0.8f), Ui.C, new Vector2(0, -400), new Vector2(900, 60));
-            Ui.GreenBtn(c, "CLOSE", Ui.C, new Vector2(0, -580), new Vector2(520, 170), 70, P.Hide);
+            Ui.Close(c, "CLOSE", new Vector2(0, -580), P.Hide);
             Ui.Relocalized += () => { if (P.IsOpen && !opened) Fill(); };
         }
 
@@ -55,7 +55,7 @@ namespace ScrollMatching
                 Ui.Label(cell.transform, "+" + coins, 34, claimed ? new Color(0.65f, 1f, 0.7f) : Ui.Gold, Ui.BottomC, new Vector2(0, 14), new Vector2(116, 40));
                 if (claimed)
                 {
-                    var chk = Ui.Img(cell.transform, "Check", Art.Get("ui_check") ?? Util.Disc(), Color.white, Ui.C, new Vector2(30, 36), new Vector2(60, 60));
+                    var chk = Ui.Img(cell.transform, "Check", Art.Get("UI_Icon_Check") ?? Util.Disc(), Color.white, Ui.C, new Vector2(30, 36), new Vector2(60, 60));
                 }
                 if (isToday)
                 {

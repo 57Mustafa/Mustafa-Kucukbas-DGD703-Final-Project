@@ -373,7 +373,7 @@ namespace ScrollMatching
 
         public Text MakeText(Transform parent, string s, int size, Color col, TextAnchor anchor = TextAnchor.MiddleCenter)
         {
-            var go = new GameObject("Text", typeof(RectTransform));
+            var go = new GameObject("Label", typeof(RectTransform));
             go.transform.SetParent(parent, false);
             var t = go.AddComponent<Text>();
             t.text = s; t.fontSize = size; t.color = col; t.alignment = anchor; t.raycastTarget = false;

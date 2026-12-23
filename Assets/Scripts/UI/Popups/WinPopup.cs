@@ -25,11 +25,11 @@ namespace ScrollMatching
             var c = P.Card;
             var glow = Ui.Img(c, "Glow", Util.Glow(), new Color(1f, 0.9f, 0.5f, 0.9f), Ui.C, new Vector2(0, 610), new Vector2(720, 720));
             glow.gameObject.AddComponent<PressScale>().pulse = true;
-            var scene = Ui.Img(c, "Scene", Art.Get("scene_win") ?? Art.Star, Color.white, Ui.C, new Vector2(0, 585), new Vector2(340, 340));
+            var scene = Ui.Img(c, "Scene", Art.Get("UI_Icon_Trophy") ?? Art.Star, Color.white, Ui.C, new Vector2(0, 585), new Vector2(340, 340));
             scene.gameObject.AddComponent<PressScale>().pulse = true;
             Ui.Mascot(c, new Vector2(-340, 520), 250, 1);
             Ui.Mascot(c, new Vector2(340, 520), 250, 1);
-            title = Ui.Label(c, "", 70, Color.white, Ui.C, new Vector2(0, 335), new Vector2(880, 190));
+            title = Ui.Label(c, "", 70, Ui.Gold, Ui.C, new Vector2(0, 335), new Vector2(880, 190));
             for (int i = 0; i < 3; i++)
             {
                 float x = (i - 1) * 230f, y = i == 1 ? 10f : -30f;
@@ -58,7 +58,7 @@ namespace ScrollMatching
             hint = Ui.Label(c, "TAP TO OPEN!", 46, Ui.Gold, Ui.C, new Vector2(0, -488), new Vector2(700, 64)).gameObject;
             nextChest = Ui.Label(c, "", 36, new Color(1f, 1f, 1f, 0.8f), Ui.C, new Vector2(0, -488), new Vector2(800, 64));
             nextBtn = Ui.GreenBtn(c, "NEXT", Ui.C, new Vector2(-130, -625), new Vector2(480, 190), 80, () => onNext(), true);
-            Ui.BlueBtn(c, "HOME", Ui.C, new Vector2(275, -625), new Vector2(270, 140), 40, () => onHome());
+            Ui.RedBtn(c, "HOME", Ui.C, new Vector2(275, -625), new Vector2(270, 140), 40, () => onHome());
             var w = Ui.Pill(P.Root.transform, Ui.TopC, new Vector2(0, -40), new Vector2(420, 100), Art.Coin, out wallet);
             walletRT = w.rectTransform;
         }

@@ -53,7 +53,7 @@ namespace ScrollMatching
         /// <summary>One painted picture per region (20 levels). Each picture's bottom edge fades out over the region below.</summary>
         bool BuildRegionBackgrounds()
         {
-            if (Art.Get("region_0") == null) return false;
+            if (Art.Get("UI_Region_0") == null) return false;
             const float overlap = 420f;
             for (int r = 0; r * 20 < Total; r++)
             {
@@ -62,7 +62,7 @@ namespace ScrollMatching
                 if (r == 0) yBottom -= Pad;
                 else yBottom -= overlap;
                 if (last == Total) yTop += Pad;
-                var spr = Art.Get("region_" + (r % 10)) ?? Art.Get("region_0");
+                var spr = Art.Get("UI_Region_" + (r % 10)) ?? Art.Get("UI_Region_0");
                 var img = Ui.Img(content, "RegionBg" + r, spr, Color.white, new Vector2(0.5f, 1f), Vector2.zero, Vector2.zero);
                 var rt = img.rectTransform;
                 rt.anchorMin = new Vector2(0, 1); rt.anchorMax = new Vector2(1, 1); rt.pivot = new Vector2(0.5f, 1f);
@@ -110,7 +110,7 @@ namespace ScrollMatching
                 float yTop = TopY(last) + Spacing * 0.5f, yBottom = TopY(first) - Spacing * 0.5f;
                 if (r == 0) yBottom -= Pad;
                 if (last == Total) yTop += Pad;
-                var wash = Ui.Img(content, "Region" + r, Util.Square(), Art.Get("region_0") != null ? new Color(0, 0, 0, 0) : RegionTints[r % RegionTints.Length], new Vector2(0.5f, 1f), Vector2.zero, Vector2.zero);
+                var wash = Ui.Img(content, "Region" + r, Util.Square(), Art.Get("UI_Region_0") != null ? new Color(0, 0, 0, 0) : RegionTints[r % RegionTints.Length], new Vector2(0.5f, 1f), Vector2.zero, Vector2.zero);
                 var rt = wash.rectTransform;
                 rt.anchorMin = new Vector2(0, 1); rt.anchorMax = new Vector2(1, 1); rt.pivot = new Vector2(0.5f, 1f);
                 rt.anchoredPosition = new Vector2(0, yTop); rt.sizeDelta = new Vector2(0, yTop - yBottom);
@@ -164,9 +164,10 @@ namespace ScrollMatching
                 var b = outline.gameObject.AddComponent<Button>();
                 b.targetGraphic = outline; b.transition = Selectable.Transition.None;
                 b.onClick.AddListener(() => Tap(level));
-                inner[i] = Ui.Img(outline.transform, "In", Art.Get("node_done") ?? Util.Disc(), Color.white, Ui.C, Vector2.zero, new Vector2(size, size));
+                outline.gameObject.AddComponent<ButtonPunch>();
+                inner[i] = Ui.Img(outline.transform, "In", Art.Get("UI_Node_Done") ?? Util.Disc(), Color.white, Ui.C, Vector2.zero, new Vector2(size, size));
                 num[i] = Ui.Label(outline.transform, i.ToString(), boss ? 76 : 64, Color.white, Ui.C, new Vector2(0, 6), new Vector2(size, size * 0.6f));
-                lockIcon[i] = Ui.Img(outline.transform, "Lock", Art.Get("node_lock") ?? Util.Disc(), Art.Get("node_lock") != null ? Color.white : new Color(0.2f, 0.12f, 0.35f), Ui.C, Vector2.zero, new Vector2(size * 0.55f, size * 0.55f)).gameObject;
+                lockIcon[i] = Ui.Img(outline.transform, "Lock", Art.Get("UI_Icon_Lock") ?? Util.Disc(), Art.Get("UI_Icon_Lock") != null ? Color.white : new Color(0.2f, 0.12f, 0.35f), Ui.C, Vector2.zero, new Vector2(size * 0.55f, size * 0.55f)).gameObject;
                 starIcons[i] = new Image[3];
                 for (int s = 0; s < 3; s++)
                     starIcons[i][s] = Ui.Img(outline.transform, "S" + s, Art.Star, Color.white, Ui.C,
@@ -229,7 +230,7 @@ namespace ScrollMatching
             {
                 bool done = i < cur, current = i == cur, locked = i > cur;
                 bool boss = LevelDatabase.Get(i).IsBoss;
-                string spr = locked ? "node_locked" : current ? "node_current" : boss ? "node_boss" : "node_done";
+                string spr = locked ? "UI_Node_Locked" : current ? "UI_Node_Current" : boss ? "UI_Node_Boss" : "UI_Node_Done";
                 var sp = Art.Get(spr);
                 if (sp != null) { inner[i].sprite = sp; inner[i].color = Color.white; }
                 else inner[i].color = locked ? new Color(0.5f, 0.45f, 0.6f) : current ? new Color(0.3f, 0.85f, 0.4f) : boss ? new Color(1f, 0.55f, 0.3f) : new Color(1f, 0.78f, 0.25f);
@@ -263,7 +264,7 @@ namespace ScrollMatching
             Vector2 a = nodePos[from], b = nodePos[to];
             marker.anchoredPosition = a;
             // the unlocked node starts locked-looking, then pops open
-            inner[to].sprite = Art.Get("node_locked") ?? inner[to].sprite;
+            inner[to].sprite = Art.Get("UI_Node_Locked") ?? inner[to].sprite;
             num[to].gameObject.SetActive(false);
             lockIcon[to].SetActive(true);
             yield return new WaitForSecondsRealtime(0.25f);
@@ -279,7 +280,7 @@ namespace ScrollMatching
             marker.anchoredPosition = b;
             lockIcon[to].SetActive(false);
             num[to].gameObject.SetActive(true);
-            inner[to].sprite = Art.Get("node_current") ?? inner[to].sprite;
+            inner[to].sprite = Art.Get("UI_Node_Current") ?? inner[to].sprite;
             Ui.Run(Ui.Punch(nodeRt[to], 0.35f));
             Ui.Run(Fx.PlayUi(nodeRt[to], "collect", new Color(1f, 0.9f, 0.4f), 320));
             Sfx.I.Play(Sfx.I.win, 1.5f, 0.6f);

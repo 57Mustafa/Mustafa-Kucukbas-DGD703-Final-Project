@@ -25,7 +25,7 @@ namespace ScrollMatching
             P = new Popup("LevelStart", new Vector2(980, 1500));
             var c = P.Card;
             tag = Ui.Label(c, "", 42, new Color(1f, 0.5f, 0.4f), Ui.C, new Vector2(0, 690), new Vector2(880, 60));
-            title = Ui.Label(c, "", 100, Color.white, Ui.C, new Vector2(0, 600), new Vector2(880, 140));
+            title = Ui.Label(c, "", 100, Ui.Gold, Ui.C, new Vector2(0, 600), new Vector2(880, 140));
             for (int i = 0; i < 3; i++)
                 stars[i] = Ui.Img(c, "Star" + i, Art.Star, Color.white, Ui.C, new Vector2((i - 1) * 150f, 440 + (i == 1 ? 18 : 0)), new Vector2(130, 130));
             goal = Ui.Label(c, "", 46, Ui.Gold, Ui.C, new Vector2(0, 290), new Vector2(880, 130));
@@ -33,9 +33,11 @@ namespace ScrollMatching
             var tray = Ui.Img(c, "GoalTray", Art.Hud ?? Util.Rounded(), Art.Hud != null ? Color.white : Ui.Purple, Ui.C, new Vector2(0, 290), new Vector2(760, 170), true);
             goalRow = tray.rectTransform;
             moves = Ui.Label(c, "", 42, new Color(0.8f, 0.9f, 1f), Ui.C, new Vector2(0, 190), new Vector2(880, 60));
+            moves.horizontalOverflow = HorizontalWrapMode.Wrap; moves.verticalOverflow = VerticalWrapMode.Truncate;
+            moves.resizeTextForBestFit = true; moves.resizeTextMinSize = 24; moves.resizeTextMaxSize = 42;      // two warnings can make it long
             Ui.Label(c, "BOOSTERS", 46, Color.white, Ui.C, new Vector2(0, 110), new Vector2(880, 60));
             for (int i = 0; i < Boosters.Count_; i++) BuildCard(c, i, new Vector2(-342f + i * 228f, -80));
-            Ui.GreenBtn(c, "PLAY", Ui.C, new Vector2(0, -400), new Vector2(660, 210), 96, Play, true);
+            Ui.Primary(c, "PLAY", new Vector2(0, -400), Play);
             lives = Ui.Label(c, "", 36, new Color(1f, 0.8f, 0.7f), Ui.C, new Vector2(0, -560), new Vector2(880, 100));
             Ui.Btn(c, "X", Art.BtnRed, Ui.Red, Ui.TopR, new Vector2(-40, -60), new Vector2(110, 100), 56, P.Hide);
             Ui.Bind(() => { if (P.IsOpen) Fill(); });
@@ -49,7 +51,7 @@ namespace ScrollMatching
             bg.raycastTarget = true;
             var b = bg.gameObject.AddComponent<Button>(); b.targetGraphic = bg; b.transition = Selectable.Transition.None;
             b.onClick.AddListener(() => Toggle(i));
-            bg.gameObject.AddComponent<PressScale>();
+            bg.gameObject.AddComponent<ButtonPunch>();
             Ui.BoosterIcon(bg.transform, type, Ui.C, new Vector2(0, 40), 120);
             var nm = Ui.Label(bg.transform, Boosters.NameKey(type), 28, Color.white, Ui.C, new Vector2(0, -50), new Vector2(200, 40));
             cardInfo[i] = Ui.Label(bg.transform, "", 38, Ui.Gold, Ui.C, new Vector2(0, -100), new Vector2(200, 50));

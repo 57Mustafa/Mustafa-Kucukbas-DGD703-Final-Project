@@ -28,7 +28,7 @@ namespace ScrollMatching
         {
             P = new Popup("Options", new Vector2(920, 1260));
             var c = P.Card;
-            Ui.Label(c, "OPTIONS", 96, Color.white, Ui.C, new Vector2(0, 500), new Vector2(820, 130));
+            Ui.Label(c, "OPTIONS", 96, Ui.Gold, Ui.C, new Vector2(0, 500), new Vector2(820, 130));
             float y = 370, step = 116;
             Row(c, y, "VIBRATION", () => Haptic.Enabled, () => { Haptic.Enabled = !Haptic.Enabled; Haptic.Medium(); });     // a tap confirms it is on
             Row(c, y -= step, "CALM SCROLL", () => GameSettings.CalmMode, () => GameSettings.CalmMode = !GameSettings.CalmMode);
@@ -45,7 +45,7 @@ namespace ScrollMatching
             });
             langValue = Ui.Label(chip.transform, "", 40, Color.white, Ui.C, new Vector2(0, 8), new Vector2(240, 70));
 
-            Ui.GreenBtn(c, "CLOSE", Ui.C, new Vector2(0, -400), new Vector2(480, 150), 64, P.Hide);
+            Ui.Close(c, "CLOSE", new Vector2(0, -400), P.Hide);
             versionText = Ui.Label(c, "", 28, new Color(1f, 1f, 1f, 0.5f), Ui.C, new Vector2(-330, -530), new Vector2(180, 44));
             // tiny, out-of-the-way credits link
             var creditsLink = Ui.Label(c, "Credits", 28, new Color(1f, 1f, 1f, 0.6f), Ui.C, new Vector2(330, -530), new Vector2(180, 44));
@@ -84,7 +84,7 @@ namespace ScrollMatching
             var b = track.gameObject.AddComponent<Button>();
             b.targetGraphic = track; b.transition = Selectable.Transition.None;
             b.onClick.AddListener(() => { Sfx.I.Play(Sfx.I.toggle); Haptic.Light(); flip(); Refresh(); });
-            track.gameObject.AddComponent<PressScale>();
+            track.gameObject.AddComponent<ButtonPunch>();
         }
 
         void Place()

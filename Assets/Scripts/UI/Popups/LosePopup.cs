@@ -22,11 +22,11 @@ namespace ScrollMatching
             var c = P.Card;
             if (Ui.Mascot(c, new Vector2(0, 545), 320, 2) == null)
             {
-                var scene = Ui.Img(c, "Scene", Art.Get("scene_lose") ?? Art.Heart, Color.white, Ui.C, new Vector2(0, 545), new Vector2(300, 300));
+                var scene = Ui.Img(c, "Scene", Art.Get("UI_Icon_SadCloud") ?? Art.Heart, Color.white, Ui.C, new Vector2(0, 545), new Vector2(300, 300));
                 scene.gameObject.AddComponent<PressScale>().pulse = true;
             }
-            titleLbl = Ui.Label(c, "OUT OF MOVES!", 86, Color.white, Ui.C, new Vector2(0, 345), new Vector2(900, 120));
-            closeLbl = Ui.Label(c, "Keep going? You are so close!", 40, Ui.Gold, Ui.C, new Vector2(0, 268), new Vector2(900, 60));
+            titleLbl = Ui.Label(c, "OUT OF MOVES!", 86, Ui.Gold, Ui.C, new Vector2(0, 345), new Vector2(900, 120));
+            closeLbl = Ui.Label(c, "Keep going? You are so close!", 40, Color.white, Ui.C, new Vector2(0, 268), new Vector2(900, 60));
             // what is still missing, in a recessed tray
             var tray = Ui.Img(c, "MissingTray", Art.Hud ?? Util.Rounded(), Color.white, Ui.C, new Vector2(0, 135), new Vector2(760, 170), true);
             Ui.Label(tray.transform, "STILL NEEDED", 28, new Color(1f, 0.85f, 0.5f), Ui.TopC, new Vector2(0, -14), new Vector2(600, 40));
@@ -41,8 +41,8 @@ namespace ScrollMatching
             Ui.Img(cont.transform, "Coin", Art.Coin, Color.white, Ui.C, new Vector2(150, 10), new Vector2(90, 90));
             cost = Ui.Label(cont.transform, "100", 66, new Color(1f, 0.95f, 0.5f), Ui.C, new Vector2(255, 8), new Vector2(160, 90));
             msg = Ui.Label(c, "", 40, new Color(1f, 0.45f, 0.4f), Ui.C, new Vector2(0, -240), new Vector2(900, 56));
-            Ui.RedBtn(c, "TRY AGAIN", Ui.C, new Vector2(0, -370), new Vector2(600, 180), 70, () => onRetry());
-            Ui.BlueBtn(c, "HOME", Ui.C, new Vector2(0, -565), new Vector2(360, 130), 50, () => onHome());
+            Ui.BlueBtn(c, "TRY AGAIN", Ui.C, new Vector2(0, -370), new Vector2(600, 180), 70, () => onRetry());
+            Ui.RedBtn(c, "HOME", Ui.C, new Vector2(0, -565), new Vector2(360, 130), 50, () => onHome());
             var w = Ui.Pill(P.Root.transform, Ui.TopC, new Vector2(0, -40), new Vector2(420, 100), Art.Coin, out wallet);
             walletRT = w.rectTransform;
         }

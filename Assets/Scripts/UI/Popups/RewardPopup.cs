@@ -35,7 +35,7 @@ namespace ScrollMatching
             coinRow = Chip(tray.transform, -270, Art.Coin, out coinText, out _);
             toolRow = Chip(tray.transform, 0, Art.Star, out toolText, out toolIcon);
             boosterRow = Chip(tray.transform, 270, Art.Star, out boosterText, out boosterIcon);
-            Ui.GreenBtn(c, "CLAIM", Ui.C, new Vector2(0, -450), new Vector2(600, 190), 80, Claim, true);
+            Ui.Primary(c, "CLAIM", new Vector2(0, -450), Claim);
         }
 
         static GameObject Chip(Transform parent, float x, Sprite spr, out Text label, out Image icon)
@@ -62,7 +62,7 @@ namespace ScrollMatching
             if (booster >= 0)
             {
                 var bt = (BoosterType)booster;
-                boosterIcon.sprite = bt == BoosterType.ExtraMoves ? (Art.Get("ic_moves") ?? Art.Star) : Art.Powers[Boosters.PowerKind(bt)];
+                boosterIcon.sprite = bt == BoosterType.ExtraMoves ? (Art.Get("UI_Icon_Moves") ?? Art.Star) : Art.Powers[Boosters.PowerKind(bt)];
                 boosterText.text = "x" + boosterCount;
             }
             // centre the visible chips

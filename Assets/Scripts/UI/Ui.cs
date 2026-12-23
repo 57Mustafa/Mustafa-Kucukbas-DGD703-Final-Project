@@ -9,9 +9,6 @@ using UnityEngine.UI;
 
 namespace ScrollMatching
 {
-    /// <summary>Empty behaviour used to host coroutines for plain C# classes.</summary>
-    public class CoroutineRunner : MonoBehaviour { }
-
     /// <summary>
     /// UI toolkit: builds the common widgets (labels, buttons, pills, scroll lists), owns the canvas,
     /// safe-area handling and localization of static texts. Screens and popups are plain classes that call into this.
@@ -153,13 +150,13 @@ namespace ScrollMatching
 
         public static Button Btn(Transform parent, string label, Sprite spr, Color fallback, Vector2 anchor, Vector2 pos, Vector2 size, int fontSize, UnityAction act, bool pulse = false)
         {
-            Image img = Img(parent, "Button", spr != null ? spr : Util.Rounded(), spr != null ? Color.white : fallback, anchor, pos, size, true);
+            Image img = Img(parent, ButtonName(label), spr != null ? spr : Util.Rounded(), spr != null ? Color.white : fallback, anchor, pos, size, true);
             img.raycastTarget = true;
             var b = img.gameObject.AddComponent<Button>();
-            b.targetGraphic = img; b.transition = Selectable.Transition.None;
+            b.targetGraphic = img; b.colors = ButtonColors;
             b.onClick.AddListener(() => { Sfx.I.Play(Sfx.I.click); Haptic.Light(); });
             if (act != null) b.onClick.AddListener(act);
-            img.gameObject.AddComponent<PressScale>().pulse = pulse;
+            img.gameObject.AddComponent<ButtonPunch>().SetIdlePulse(pulse);
             if (pulse) img.gameObject.AddComponent<Shine>();          // big call-to-action buttons get a light sweep
             if (!string.IsNullOrEmpty(label))
             {
@@ -169,6 +166,42 @@ namespace ScrollMatching
             }
             return b;
         }
+
+        /// <summary>"GOT IT!" -> "GotItButton", so every button is easy to find in the Hierarchy.</summary>
+        static string ButtonName(string label)
+        {
+            var sb = new System.Text.StringBuilder();
+            bool up = true;
+            foreach (char ch in label ?? "")
+            {
+                if (!char.IsLetterOrDigit(ch)) { up = true; continue; }
+                sb.Append(up ? char.ToUpperInvariant(ch) : char.ToLowerInvariant(ch));
+                up = false;
+            }
+            return sb.Append("Button").ToString();
+        }
+
+        /// <summary>Default / pressed / disabled look, the same as the MenuButton prefabs.</summary>
+        static ColorBlock ButtonColors
+        {
+            get
+            {
+                var c = ColorBlock.defaultColorBlock;
+                c.pressedColor = new Color(0.75f, 0.75f, 0.75f);
+                c.disabledColor = new Color(0.78f, 0.78f, 0.78f, 0.5f);
+                return c;
+            }
+        }
+
+        // Button roles of the style guide: green = go (one per screen), blue = secondary, coral = leave or close.
+        /// <summary>The one big green button of a card.</summary>
+        public static Button Primary(Transform parent, string label, Vector2 pos, UnityAction act)
+        { return GreenBtn(parent, label, C, pos, new Vector2(640, 180), 80, act, true); }
+        public static Button Secondary(Transform parent, string label, Vector2 pos, UnityAction act)
+        { return BlueBtn(parent, label, C, pos, new Vector2(580, 150), 68, act); }
+        /// <summary>The coral button that closes a card.</summary>
+        public static Button Close(Transform parent, string label, Vector2 pos, UnityAction act)
+        { return RedBtn(parent, label, C, pos, new Vector2(440, 150), 64, act); }
 
         public static Button GreenBtn(Transform parent, string label, Vector2 anchor, Vector2 pos, Vector2 size, int font, UnityAction act, bool pulse = false)
         { return Btn(parent, label, Art.BtnGreen, Green, anchor, pos, size, font, act, pulse); }
@@ -185,7 +218,7 @@ namespace ScrollMatching
             b.targetGraphic = img; b.transition = Selectable.Transition.None;
             b.onClick.AddListener(() => { Sfx.I.Play(Sfx.I.click); Haptic.Light(); });
             if (act != null) b.onClick.AddListener(act);
-            img.gameObject.AddComponent<PressScale>();
+            img.gameObject.AddComponent<ButtonPunch>();
             return b;
         }
 
@@ -201,7 +234,7 @@ namespace ScrollMatching
         /// <summary>Sevo, the slot-machine seven. mood: 0 happy, 1 cheering, 2 sad. Returns null when the art is missing.</summary>
         public static RectTransform Mascot(Transform parent, Vector2 pos, float size, int mood = 0)
         {
-            var spr = Art.Get("mascot");
+            var spr = Art.Get("UI_Mascot");
             if (spr == null) return null;
             var img = Img(parent, "Mascot", spr, mood == 2 ? new Color(0.82f, 0.88f, 1f) : Color.white, C, pos, new Vector2(size, size));
             img.rectTransform.pivot = new Vector2(0.5f, 0.5f);
@@ -236,7 +269,7 @@ namespace ScrollMatching
             var root = Img(parent, "Done", Util.Rounded(), new Color(0.12f, 0.45f, 0.22f, 0.9f), anchor, pos, new Vector2(230, 76), true);
             var d = Img(root.transform, "Check", Util.Disc(), new Color(0.35f, 0.9f, 0.45f), new Vector2(0f, 0.5f), new Vector2(-10, 0), new Vector2(86, 86));
             d.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-            Img(d.transform, "Mark", Art.Get("ui_check") ?? Util.Disc(), Color.white, C, Vector2.zero, new Vector2(62, 62));
+            Img(d.transform, "Mark", Art.Get("UI_Icon_Check") ?? Util.Disc(), Color.white, C, Vector2.zero, new Vector2(62, 62));
             Label(root.transform, "DONE", 40, Color.white, C, new Vector2(26, 3), new Vector2(170, 60));
             return root.rectTransform;
         }
@@ -271,8 +304,8 @@ namespace ScrollMatching
         /// <summary>Icon for a booster: power-up art, or a blue "+5" badge for extra moves.</summary>
         public static RectTransform BoosterIcon(Transform parent, BoosterType t, Vector2 anchor, Vector2 pos, float size)
         {
-            if (t == BoosterType.ExtraMoves && Art.Get("ic_moves") != null)
-                return Img(parent, "MovesIcon", Art.Get("ic_moves"), Color.white, anchor, pos, new Vector2(size, size)).rectTransform;
+            if (t == BoosterType.ExtraMoves && Art.Get("UI_Icon_Moves") != null)
+                return Img(parent, "MovesIcon", Art.Get("UI_Icon_Moves"), Color.white, anchor, pos, new Vector2(size, size)).rectTransform;
             if (t == BoosterType.ExtraMoves)
             {
                 var d = Img(parent, "MovesIcon", Util.Disc(), new Color(0.15f, 0.07f, 0.35f), anchor, pos, new Vector2(size, size));
@@ -346,15 +379,20 @@ namespace ScrollMatching
 
         public static void Toast(string msg, Color c)
         {
-            var t = Fx.MakeText(Canvas.transform, msg, 54, c);
-            Place(t.rectTransform, BottomC, new Vector2(0, 360), new Vector2(1000, 90));
-            t.transform.SetAsLastSibling();
-            t.transform.localScale = Vector3.one * 0.5f;
-            DOTween.Sequence().SetUpdate(true).SetLink(t.gameObject)
-                .Append(t.transform.DOScale(1f, 0.25f).SetEase(Ease.OutBack))
-                .Insert(0f, t.rectTransform.DOAnchorPosY(450f, 1.6f).SetEase(Ease.OutSine))
-                .Insert(1.1f, t.DOFade(0f, 0.5f))
-                .OnComplete(() => UnityEngine.Object.Destroy(t.gameObject));
+            // a dark pill behind the text keeps it readable over any page
+            var pill = Img(Canvas.transform, "Toast", Art.Hud ?? Util.Rounded(), Color.white, BottomC, new Vector2(0, 360), new Vector2(400, 120), true);
+            var t = Fx.MakeText(pill.transform, msg, 50, c);
+            Place(t.rectTransform, C, new Vector2(0, 2), new Vector2(980, 90));
+            pill.rectTransform.sizeDelta = new Vector2(Mathf.Min(1040f, t.preferredWidth + 130f), 120f);
+            var group = pill.gameObject.AddComponent<CanvasGroup>();
+            group.blocksRaycasts = false;
+            pill.transform.SetAsLastSibling();
+            pill.transform.localScale = Vector3.one * 0.5f;
+            DOTween.Sequence().SetUpdate(true).SetLink(pill.gameObject)
+                .Append(pill.transform.DOScale(1f, 0.25f).SetEase(Ease.OutBack))
+                .Insert(0f, pill.rectTransform.DOAnchorPosY(450f, 1.6f).SetEase(Ease.OutSine))
+                .Insert(1.1f, group.DOFade(0f, 0.5f))
+                .OnComplete(() => UnityEngine.Object.Destroy(pill.gameObject));
         }
 
         // ================= tweens / effects =================
