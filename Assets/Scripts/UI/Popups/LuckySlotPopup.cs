@@ -17,19 +17,19 @@ namespace ScrollMatching
         readonly GameObject spinBtnGo;
         readonly RectTransform machine;
         readonly Button spinBtn;
+        readonly RectTransform[] prizeRows = new RectTransform[5];   // same order as LuckySlot.Prize
         bool spinning;
         Coroutine co;
 
         public LuckySlotPopup()
         {
-            P = new Popup("LuckySlot", new Vector2(980, 1380));
+            P = new Popup("LuckySlot", new Vector2(980, 1720));
             var c = P.Card;
-            title = Ui.Label(c, "LUCKY SLOT", 96, Ui.Gold, Ui.C, new Vector2(0, 570), new Vector2(900, 130));
-            Ui.Mascot(c, new Vector2(-385, 400), 210, 1);
-            Ui.Mascot(c, new Vector2(385, 400), 210, 1);
+            title = Ui.Label(c, "LUCKY SLOT", 96, Ui.Gold, Ui.C, new Vector2(0, 755), new Vector2(900, 130));
+            Ui.Mascot(c, new Vector2(0, 475), 420, 0);   // stands behind the machine
 
             // the machine: gold-framed card with three recessed windows
-            var card = Ui.Card(c, Ui.C, new Vector2(0, 120), new Vector2(900, 400), new Color(1f, 0.9f, 0.6f));
+            var card = Ui.Card(c, Ui.C, new Vector2(0, 205), new Vector2(900, 380), new Color(1f, 0.9f, 0.6f));
             machine = card.rectTransform;
             for (int r = 0; r < 3; r++)
             {
@@ -45,12 +45,47 @@ namespace ScrollMatching
                 strip.sizeDelta = new Vector2(Cell, Cell * Strip); strip.anchoredPosition = Vector2.zero;
                 reels[r] = new Reel { strip = strip };
             }
-            result = Ui.Label(c, "", 60, Color.white, Ui.C, new Vector2(0, -150), new Vector2(900, 90));
-            info = Ui.Label(c, "", 38, new Color(1f, 1f, 1f, 0.8f), Ui.C, new Vector2(0, -235), new Vector2(900, 60));
-            spinBtn = Ui.Primary(c, "SPIN", new Vector2(0, -400), Spin);
+            result = Ui.Label(c, "", 60, Color.white, Ui.C, new Vector2(0, -40), new Vector2(900, 90));
+            info = Ui.Label(c, "", 38, new Color(1f, 1f, 1f, 0.8f), Ui.C, new Vector2(0, -108), new Vector2(900, 60));
+            spinBtn = Ui.Primary(c, "SPIN", new Vector2(0, -555), Spin);
             spinBtnGo = spinBtn.gameObject;
-            Ui.Close(c, "CLOSE", new Vector2(0, -600), P.Hide);
+            Ui.Close(c, "CLOSE", new Vector2(0, -740), P.Hide);
+
+            // prize table: what the symbols pay, so the result is never a mystery
+            var table = Ui.Img(c, "PrizeTable", Art.Hud ?? Util.Rounded(), Color.white, Ui.C, new Vector2(0, -295), new Vector2(880, 300), true).rectTransform;
+            PrizeRow(table, LuckySlot.Prize.Jackpot, 0, new Vector2(0, 88), "+" + LuckySlot.JackpotCoins, "+2 BOOSTERS");
+            PrizeRow(table, LuckySlot.Prize.Big, 1, new Vector2(-205, 8), "+" + LuckySlot.BigCoins, null);
+            PrizeRow(table, LuckySlot.Prize.Medium, 2, new Vector2(205, 8), "+" + LuckySlot.MediumCoins, null);
+            PrizeRow(table, LuckySlot.Prize.Booster, 3, new Vector2(-205, -78), null, "BOOSTER");
+            PrizeRow(table, LuckySlot.Prize.Small, -1, new Vector2(205, -78), "+" + LuckySlot.SmallCoins, null);
         }
+
+        /// <summary>One line of the prize table: symbol x3 = prize. Symbol -1 means "anything else".</summary>
+        void PrizeRow(Transform table, LuckySlot.Prize prize, int sym, Vector2 pos, string coins, string extra)
+        {
+            var row = new GameObject("Prize" + prize, typeof(RectTransform)).GetComponent<RectTransform>();
+            row.SetParent(table, false);
+            Ui.Place(row, Ui.C, pos, new Vector2(400, 76));
+            row.pivot = new Vector2(0.5f, 0.5f);
+            prizeRows[(int)prize] = row;
+            bool wide = coins != null && extra != null;
+            float x = wide ? -235f : -135f;
+            if (sym < 0) Ui.Label(row, "OTHER", 34, Color.white, Ui.C, new Vector2(x + 25, 0), new Vector2(170, 60));
+            else
+            {
+                if (sym == 0) Ui.Label(row, "7", 66, new Color(1f, 0.3f, 0.3f), Ui.C, new Vector2(x, 0), new Vector2(80, 80));
+                else Ui.Img(row, "Symbol", SymbolSprite(sym), Color.white, Ui.C, new Vector2(x, 0), new Vector2(66, 66));
+                Ui.Label(row, "x3", 38, Color.white, Ui.C, new Vector2(x + 72, 0), new Vector2(80, 60));
+            }
+            if (coins != null)
+            {
+                Ui.Img(row, "Coin", Art.Coin, Color.white, Ui.C, new Vector2(x + 150, 0), new Vector2(54, 54));
+                Ui.Label(row, coins, 40, Ui.Gold, Ui.C, new Vector2(x + 235, 0), new Vector2(120, 60));
+            }
+            if (extra != null) Ui.Label(row, extra, 36, Ui.Gold, Ui.C, new Vector2(wide ? x + 415 : x + 210, 0), new Vector2(wide ? 250 : 190, 60));
+        }
+
+        static Sprite SymbolSprite(int sym) { return sym == 1 ? Art.Star : sym == 2 ? Art.Coin : sym == 3 ? Art.Items[1] : sym == 4 ? Art.Items[0] : Art.Items[2]; }
 
         Transform Symbol(Transform parent, int sym, float y)
         {
@@ -66,8 +101,7 @@ namespace ScrollMatching
             }
             else
             {
-                Sprite spr = sym == 1 ? Art.Star : sym == 2 ? Art.Coin : sym == 3 ? Art.Items[1] : sym == 4 ? Art.Items[0] : Art.Items[2];
-                var img = Ui.Img(go, "Img", spr, Color.white, Ui.C, Vector2.zero, new Vector2(Cell * 0.78f, Cell * 0.78f));
+                Ui.Img(go, "Img", SymbolSprite(sym), Color.white, Ui.C, Vector2.zero, new Vector2(Cell * 0.78f, Cell * 0.78f));
             }
             return go;
         }
@@ -151,16 +185,17 @@ namespace ScrollMatching
             // pay out and show what we won
             int coins, tool, toolCount, booster;
             LuckySlot.Collect(prize, out coins, out tool, out toolCount, out booster);
-            string text = prize == LuckySlot.Prize.Jackpot ? Loc.T("JACKPOT!") : prize == LuckySlot.Prize.Big ? Loc.T("BIG WIN!") : prize == LuckySlot.Prize.Booster ? Loc.T("FREE BOOSTER!") : Loc.T("YOU WON!");
+            string text = prize == LuckySlot.Prize.Jackpot ? Loc.T("JACKPOT!") : prize == LuckySlot.Prize.Big ? Loc.T("BIG WIN!") : prize == LuckySlot.Prize.Booster ? Loc.T("FREE BOOSTER!") : prize == LuckySlot.Prize.Medium ? Loc.T("YOU WON!") : Loc.T("NO MATCH");
             if (coins > 0) text += "  +" + coins;
             result.text = text;
             result.color = prize >= LuckySlot.Prize.Big ? Ui.Gold : Color.white;
             Ui.Run(Ui.Punch(result.transform, 0.3f));
+            Ui.Run(Ui.Punch(prizeRows[(int)prize], 0.35f));   // points at the line that paid
             if (prize >= LuckySlot.Prize.Booster) { Ui.Fx.Confetti(prize == LuckySlot.Prize.Jackpot ? 120 : 50); Sfx.I.Play(Sfx.I.jingleWin ?? Sfx.I.win, 1f, 0.9f); }
             else Sfx.I.Play(Sfx.I.confirm, 1f, 0.8f);
             if (booster >= 0) info.text = Loc.F("You got: {0}", Loc.T(Boosters.NameKey((BoosterType)booster)));
             else if (tool >= 0) info.text = Loc.F("You got: {0}", Loc.T(Tools.NameKey(tool)) + " x" + toolCount);
-            else info.text = Loc.T("Come back tomorrow for another spin!");
+            else info.text = Loc.T(prize == LuckySlot.Prize.Small ? "Match 3 symbols for more. Try again tomorrow!" : "Come back tomorrow for another spin!");
             spinning = false;
         }
     }
