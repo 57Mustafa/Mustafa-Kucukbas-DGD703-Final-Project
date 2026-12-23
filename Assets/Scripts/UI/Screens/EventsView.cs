@@ -24,7 +24,7 @@ namespace ScrollMatching
         public EventsView(RectTransform page)
         {
             this.page = page;
-            Ui.PageHeader(page, Art.Get("nav_event"), "EVENTS");
+            Ui.PageHeader(page, Art.Get("UI_Nav_Events"), "EVENTS");
             BuildTabs();
             questsRoot = Ui.Stretch("Quests", page); questsRoot.offsetMax = new Vector2(0, -130 - Ui.HeaderH);
             seasonRoot = Ui.Stretch("Season", page); seasonRoot.offsetMax = new Vector2(0, -130 - Ui.HeaderH);
@@ -41,7 +41,7 @@ namespace ScrollMatching
             var q = Ui.Btn(page, "QUESTS", Art.BtnBlue, Ui.Blue, Ui.TopC, new Vector2(-250, -10 - Ui.HeaderH), new Vector2(460, 110), 52, () => Select(0));
             var s = Ui.Btn(page, "SEASON", Art.BtnBlue, Ui.Blue, Ui.TopC, new Vector2(250, -10 - Ui.HeaderH), new Vector2(460, 110), 52, () => Select(1));
             tabQuestImg = q.GetComponent<Image>(); tabSeasonImg = s.GetComponent<Image>();
-            TabIcon(q, "ic_quest"); TabIcon(s, "ic_season");
+            TabIcon(q, "UI_Icon_Quest"); TabIcon(s, "UI_Icon_Season");
         }
 
         /// <summary>Big icon popping out of the left end of a tab button; the label moves right to make room.</summary>
@@ -140,9 +140,9 @@ namespace ScrollMatching
         {
             switch (id)
             {
-                case "win": return Art.Get("nav_trophy") ?? Art.Star;
+                case "win": return Art.Get("UI_Nav_Awards") ?? Art.Star;
                 case "clear": return Art.Items[0];
-                case "big": return Art.Get("ui_chain") ?? Art.Star;
+                case "big": return Art.Get("UI_Icon_Chain") ?? Art.Star;
                 case "use": return Art.Powers[1];
                 case "make": return Art.Powers[3];
                 default: return Art.Star;
@@ -201,14 +201,14 @@ namespace ScrollMatching
                 var row = Ui.Card(seasonContent, Ui.TopC, new Vector2(0, -(t - 1) * rowH - rowH / 2f), new Vector2(980, rowH - 14),
                     claimed ? new Color(0.6f, 0.9f, 0.7f) : reached ? new Color(1f, 0.92f, 0.6f) : Color.white);
                 seasonRows.Add(row.gameObject);
-                var badge = Ui.Img(row.transform, "Badge", Art.Get(reached ? "node_done" : "node_locked") ?? Util.Disc(), Color.white, Ui.C, new Vector2(-400, 0), new Vector2(110, 110));
+                var badge = Ui.Img(row.transform, "Badge", Art.Get(reached ? "UI_Node_Done" : "UI_Node_Locked") ?? Util.Disc(), Color.white, Ui.C, new Vector2(-400, 0), new Vector2(110, 110));
                 Ui.Label(badge.transform, t.ToString(), 50, Color.white, Ui.C, new Vector2(0, 4), new Vector2(96, 70));
                 var r = Season.RewardFor(t);
                 Sprite icon = r.kind == SeasonRewardKind.Coins ? Art.Coin : r.kind == SeasonRewardKind.Life ? Art.Heart : null;
                 if (icon != null) Ui.Img(row.transform, "Icon", icon, Color.white, Ui.C, new Vector2(-250, 0), new Vector2(100, 100));
                 else Ui.BoosterIcon(row.transform, r.booster, Ui.C, new Vector2(-250, 0), 100);
                 string txt = r.kind == SeasonRewardKind.Coins ? "+" + r.amount : r.kind == SeasonRewardKind.Life ? "+" + r.amount : "x" + r.amount;
-                Ui.Label(row.transform, txt, 54, Color.white, Ui.C, new Vector2(-95, 0), new Vector2(240, 80), TextAnchor.MiddleLeft);
+                Ui.Label(row.transform, txt, 54, Color.white, Ui.C, new Vector2(-80, 0), new Vector2(240, 80), TextAnchor.MiddleLeft);
                 if (claimed) Ui.DoneStamp(row.transform, new Vector2(1f, 0.5f), new Vector2(-34, 0));
                 else if (reached) Ui.GreenBtn(row.transform, "CLAIM", new Vector2(1f, 0.5f), new Vector2(-30, 0), new Vector2(260, 100), 50, () => ClaimTier(tier, row.rectTransform), true);
                 else Ui.Label(row.transform, Loc.F("{0} stars", Season.Threshold(t)), 38, new Color(1f, 1f, 1f, 0.6f), new Vector2(1f, 0.5f), new Vector2(-40, 0), new Vector2(300, 60), TextAnchor.MiddleRight);

@@ -24,6 +24,7 @@ namespace ScrollMatching
         {
             coinsButton.onClick.AddListener(() => onShop());
             livesButton.onClick.AddListener(() => onLives());
+            livesText.textWrappingMode = TextWrappingModes.NoWrap;      // "2  29:58" stays on one line
             Economy.Changed += Refresh;
             Refresh();
         }
