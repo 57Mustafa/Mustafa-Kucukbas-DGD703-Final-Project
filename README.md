@@ -40,8 +40,8 @@ strawberries") and a limited number of moves.
   - Two Dots: drag a line through matching dots to chain them.
   - Candy Crush Soda Saga: round booster buttons along the bottom.
 - **How the UI helps:** colour means role (green = go, blue = secondary, coral = leave). Moves and goals are always at
-  the top, boosters always at the bottom, one big primary button per screen. Buttons are 640 × 180 on a 1080 wide
-  canvas, placed in the lower half so the thumb reaches them.
+  the top, boosters always at the bottom, one big primary button per screen. Main buttons are 640 × 180 on a
+  1080 wide canvas, placed in the lower half so the thumb reaches them.
 
 ## 5. Style Guide
 
@@ -49,8 +49,11 @@ strawberries") and a limited number of moves.
 |---|---|
 | Font(s) | Lilita One (titles, buttons, numbers) · Nunito (body text, Figma board) |
 | Colours | #6A45D5 (purple, panels) · #1C0B36 (ink, outlines) · #62D75B (green, Play) · #559EF6 (blue, Settings) · #F6804E (coral, Quit/Back) · #F3C255 (gold rims) |
-| Button style | rounded (56 px), 9-sliced, vertical gradient, white shine strip, 8 px dark outline, hard drop shadow. States: Default / Pressed / Disabled |
-| Reference resolution | 1080 × 1920 (portrait), Match = 1 (height) in Splash and Main Menu, 0.5 in Game |
+| Button style | rounded (56 px), 9-sliced, vertical gradient, white shine strip, 8 px dark outline, hard drop shadow. States: Default / Pressed (darker, 90-92 % size) / Disabled (faded) |
+| Button roles | green = go: Play, Next, Claim, Got it (one per screen) · blue = secondary: Settings, Restart, Try Again · coral = leave or close: Back, Close, Home, Main Menu, Quit |
+| Button sizes | main 640 × 180 · secondary 580 × 150 · close 440 × 150 |
+| Titles | every panel and card title is gold with a dark outline |
+| Reference resolution | 1080 × 1920 (portrait), Scale With Screen Size, Expand: nothing is cut off on taller phones (9:19.5, 9:21) or wider screens |
 
 The full style guide, tokens, components and contrast audit are in the Figma board.
 
@@ -59,19 +62,22 @@ The full style guide, tokens, components and contrast audit are in the Figma boa
 ```
 Assets/
   Scenes/    Splash, MainMenu, Game
-  Scripts/   Shared UI scripts (ButtonPunch, PanelPop, BackgroundFitter, PortraitViewport, SettingsController, MusicPlayer, SplashLoader)
+  Scripts/   Shared UI scripts (ButtonPunch, PanelPop, ToggleKnob, BackgroundFitter, PortraitViewport, SettingsController, MusicPlayer, SplashLoader), one class per script
              Core/ (effects, sounds, texts), Data/ (levels, save file), Meta/ (coins, lives, quests, season, awards, gifts, boosters)
              Gameplay/ (board, items, rewind), Game/ (GameController, WorldView, LevelRequest)
              UI/ (LevelHud, ToolBar, TopBar, BottomNav, Popup), UI/Popups/ (one script per card), UI/Screens/ (MenuHub and the five menu pages)
-  Art/UI/    UI_Button_*, UI_Panel_Popup, UI_Logo_Crown, UI_Background_*, UI_Bar_*, UI_Frame_*, UI_Nav_*, UI_Icon_*, UI_Shape_*, UI_Pattern_Side
+  Art/UI/    UI_Button_*, UI_Panel_Popup, UI_Logo_Crown, UI_Background_*, UI_Bar_*, UI_Icon_*, UI_Nav_*, UI_Avatar_*, UI_Booster_*, UI_Region_*, UI_Shape_*
+  Art/Game/  Board art: Item*, Power*, crates, ice, ink, BoardBackground*
+  Art/Fx/    Frames of the particle effects
   Fonts/     ScrollDisplay.ttf, ScrollDisplaySDF (TMP font asset), ScrollDisplayOutline (material)
   Prefabs/   MenuButtonGreen, MenuButtonBlue, MenuButtonRed, SettingsPanel
-  Resources/ Levels, Sprites (gems, boosters, map regions, avatars, menu art), Audio (game sounds), Fx (effect frames) - loaded by name from code
-  Audio/     SFX_Click, SFX_Open, Music_MenuLoop
+  Resources/ Levels (LevelData.json) and the DOTween settings
+  Audio/     SFX_* (game and menu sounds), Music_MenuLoop
   Plugins/   Demigiant/DOTween (installed by DOTween, not moved)
 ```
 
 - Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game (Main Menu has the five pages and their cards, Game has the board, the HUD and the pause, win and lose screens)
+- Pictures and sounds that code loads by name are in a `Resources` folder inside Art and Audio (Unity finds every folder with this name)
 - Naming: PascalCase, no spaces, no Turkish characters (e.g. `UI_Button_Green.png`, `ButtonPunch.cs`)
 
 ## 7. Screen List
@@ -88,7 +94,7 @@ Assets/
 | 8 | Daily Gift | Seven day calendar, chest | Main Menu | Done |
 | 9 | Lucky Slot | One free spin a day | Main Menu | Done |
 | 10 | Lives | Time to the next life, refill with coins | Main Menu | Done |
-| 11 | Settings | Volume slider, music toggle, quality dropdown, More Options, Back | Main Menu / Pause, Options | Done |
+| 11 | Settings | Volume slider, music toggle, quality dropdown, More Options, Back, Quit (Quit only in the Main Menu) | Main Menu / Pause, Options, closes the game | Done |
 | 12 | Options | Vibration, calm scroll, less shake and flash, low power, big text, language, credits | Settings, Credits | Done |
 | 13 | Game HUD | Level, moves or seconds, goal chips, score, five boosters, pause gear | Pause, Win, Lose | Done |
 | 14 | Pause | Resume, Restart, How to Play, Settings, Main Menu | Game, How to Play, Settings, Main Menu | Done |
@@ -103,7 +109,7 @@ Status: Planned / Wireframed / In Unity / Done
 
 | # | Where | Effect | Trigger | DOTween | Status |
 |---|----------|---------|-----------|---------------|----------|
-| 1 | All menu buttons | Sink + punch scale + click sound | Click | DOScale, DOPunchScale | Done |
+| 1 | All buttons (menu, cards, boosters, level map) | Sink + punch scale + click sound | Click | DOScale, DOPunchScale | Done |
 | 2 | Bottom menu | The chosen icon grows, its glow fades in, pages slide in | Tab changes | DOScale, DOFade, DOAnchorPos | Done |
 | 3 | PLAY button | Light streak sweeps over it | Always (every few seconds) | - (script) | Done |
 | 4 | Settings popup (open) | Scale in + fade + open sound | Panel opens | DOScale (OutBack), DOFade | Done |
@@ -127,6 +133,8 @@ Status: Planned / Wireframed / In Unity / Done
 | 18 | Level banner | Slides in with the goals and slides out | Level starts | DOAnchorPosX | Done |
 | 19 | Refused button | Shakes from side to side | Not enough coins | DOShakeAnchorPos | Done |
 | 20 | Daily and Lucky buttons | Rock from side to side | A free gift is waiting | - (script) | Done |
+| 21 | Settings switch | The knob slides over with a small overshoot | Music on / off | DOAnchorPosX (OutBack) | Done |
+| 22 | Message pill | Pops in, floats up, fades | Bought, not enough coins | DOScale (OutBack), DOAnchorPosY, DOFade | Done |
 
 ## 9. Playtest
 
