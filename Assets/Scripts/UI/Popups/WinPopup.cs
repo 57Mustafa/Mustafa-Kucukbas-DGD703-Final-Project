@@ -19,7 +19,7 @@ namespace ScrollMatching
         int walletShown, level;
         bool opened;
 
-        public WinPopup(Action onNext, Action onHome)
+        public WinPopup(Action onNext, Action onRestart, Action onHome)
         {
             P = new Popup("Win", new Vector2(980, 1640));
             var c = P.Card;
@@ -56,8 +56,9 @@ namespace ScrollMatching
             chest = chestBtn.GetComponent<Image>();
             hint = Ui.Label(c, "TAP TO OPEN!", 46, Ui.Gold, Ui.C, new Vector2(0, -488), new Vector2(700, 64)).gameObject;
             nextChest = Ui.Label(c, "", 36, new Color(1f, 1f, 1f, 0.8f), Ui.C, new Vector2(0, -488), new Vector2(800, 64));
-            nextBtn = Ui.GreenBtn(c, "NEXT", Ui.C, new Vector2(-130, -625), new Vector2(480, 190), 80, () => onNext(), true);
-            Ui.RedBtn(c, "HOME", Ui.C, new Vector2(275, -625), new Vector2(270, 140), 40, () => onHome());
+            nextBtn = Ui.GreenBtn(c, "NEXT", Ui.C, new Vector2(-195, -630), new Vector2(460, 200), 80, () => onNext(), true);
+            Ui.BlueBtn(c, "RESTART", Ui.C, new Vector2(235, -575), new Vector2(360, 110), 40, () => onRestart());
+            Ui.RedBtn(c, "HOME", Ui.C, new Vector2(235, -692), new Vector2(360, 110), 40, () => onHome());
             var w = Ui.Pill(P.Root.transform, Ui.TopC, new Vector2(0, -40), new Vector2(420, 100), Art.Coin, out wallet);
             walletRT = w.rectTransform;
         }
@@ -127,6 +128,7 @@ namespace ScrollMatching
             for (int i = 0; i < starCount; i++)
             {
                 yield return new WaitForSecondsRealtime(0.35f);
+                if (!P.IsOpen) yield break;            // the player already pressed RESTART
                 var st = stars[i];
                 st.color = Color.white;
                 Sfx.I.Play(Sfx.I.chime, 1f + i * 0.15f, 0.9f);
@@ -136,10 +138,12 @@ namespace ScrollMatching
                 Ui.Fx.Burst(Ui.BoardPoint(st.transform.position), new Color(1f, 0.9f, 0.3f), 14, 7f, 0.3f);
             }
             yield return new WaitForSecondsRealtime(0.4f);
+            if (!P.IsOpen) yield break;
             reward.text = "+" + rewardCoins;
             Ui.Run(Ui.Punch(reward.transform));
             Sfx.I.Play(Sfx.I.pick, 1.6f);
             yield return new WaitForSecondsRealtime(0.35f);
+            if (!P.IsOpen) yield break;
             yield return Ui.Run(Ui.FlyCoins(reward.transform.position, walletRT, Mathf.Clamp(rewardCoins / 6, 6, 14), rewardCoins,
                 v => { walletShown += v; wallet.text = walletShown.ToString(); }));
             if (!chestLevel) yield break;

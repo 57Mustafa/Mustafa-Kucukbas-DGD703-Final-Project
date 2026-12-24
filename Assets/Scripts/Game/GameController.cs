@@ -85,7 +85,7 @@ public class GameController : MonoBehaviour
 
         banner = new LevelBanner();
         toolTip = new ToolTipPopup();
-        win = new WinPopup(NextLevel, () => LeaveTo(false));
+        win = new WinPopup(NextLevel, RestartAfterWin, () => LeaveTo(false));
         lose = new LosePopup(TryContinue, RetryAfterFail, HomeAfterFail);
         options = new OptionsPopup();
         confirm = new ConfirmPopup();
@@ -514,6 +514,12 @@ public class GameController : MonoBehaviour
 
     // =============== buttons ===============
     void NextLevel() => LeaveTo(true);
+
+    void RestartAfterWin()
+    {
+        win.P.Hide();
+        PlayAgain();
+    }
 
     void LeaveTo(bool nextLevel)
     {

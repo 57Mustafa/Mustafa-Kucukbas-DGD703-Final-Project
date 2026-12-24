@@ -7,7 +7,7 @@ namespace ScrollMatching
     public class LosePopup
     {
         public readonly Popup P;
-        readonly Text cost, msg, wallet;
+        readonly Text cost, msg, wallet, score;
         readonly RectTransform continueRT, walletRT;
         readonly Func<bool> onContinue;
         int costValue;
@@ -25,10 +25,11 @@ namespace ScrollMatching
                 var scene = Ui.Img(c, "Scene", Art.Get("UI_Icon_SadCloud") ?? Art.Heart, Color.white, Ui.C, new Vector2(0, 545), new Vector2(300, 300));
                 scene.gameObject.AddComponent<PressScale>().pulse = true;
             }
-            titleLbl = Ui.Label(c, "OUT OF MOVES!", 86, Ui.Gold, Ui.C, new Vector2(0, 345), new Vector2(900, 120));
-            closeLbl = Ui.Label(c, "Keep going? You are so close!", 40, Color.white, Ui.C, new Vector2(0, 268), new Vector2(900, 60));
+            titleLbl = Ui.Label(c, "OUT OF MOVES!", 86, Ui.Gold, Ui.C, new Vector2(0, 358), new Vector2(900, 120));
+            closeLbl = Ui.Label(c, "Keep going? You are so close!", 40, Color.white, Ui.C, new Vector2(0, 286), new Vector2(900, 56));
+            score = Ui.Label(c, "", 46, Ui.Ice, Ui.C, new Vector2(0, 232), new Vector2(900, 56));
             // what is still missing, in a recessed tray
-            var tray = Ui.Img(c, "MissingTray", Art.Hud ?? Util.Rounded(), Color.white, Ui.C, new Vector2(0, 135), new Vector2(760, 170), true);
+            var tray = Ui.Img(c, "MissingTray", Art.Hud ?? Util.Rounded(), Color.white, Ui.C, new Vector2(0, 114), new Vector2(760, 170), true);
             Ui.Label(tray.transform, "STILL NEEDED", 32, new Color(1f, 0.85f, 0.5f), Ui.TopC, new Vector2(0, -14), new Vector2(600, 40));
             missingRow = new GameObject("Missing", typeof(RectTransform)).GetComponent<RectTransform>();
             missingRow.SetParent(tray.transform, false);
@@ -53,6 +54,7 @@ namespace ScrollMatching
         public void ShowMissing(LevelSession s)
         {
             timed = s.Timed;
+            score.text = Loc.F("Score  {0}", s.Score);
             titleLbl.text = Loc.T(timed ? "TIME'S UP!" : "OUT OF MOVES!");
             contLbl.text = timed ? Loc.F("+{0} SEC", 10) : Loc.F("+{0} MOVES", ContinueMoves);
             // honest encouragement: only say "so close" when the player really was
