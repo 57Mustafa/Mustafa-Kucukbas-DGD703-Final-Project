@@ -36,16 +36,13 @@ namespace ScrollMatching
             set { PlayerPrefs.SetInt("low_power", value ? 1 : 0); }
         }
 
-        /// <summary>Bigger buttons and texts everywhere (older players, tablets held at arm's length).</summary>
+        /// <summary>Bigger texts everywhere (older players, tablets held at arm's length). See BigText.</summary>
         public static bool BigUi
         {
             get { return PlayerPrefs.GetInt("big_ui", 0) == 1; }
-            set { PlayerPrefs.SetInt("big_ui", value ? 1 : 0); }
+            set { PlayerPrefs.SetInt("big_ui", value ? 1 : 0); BigText.RefreshAll(); }
         }
 
-
-        /// <summary>Reference resolution for the CanvasScaler: a smaller reference = everything drawn larger.</summary>
-        public static UnityEngine.Vector2 UiReference { get { return BigUi ? new UnityEngine.Vector2(940, 1670) : new UnityEngine.Vector2(1080, 1920); } }
 
         public const float CalmFactor = 0.6f;
     }

@@ -387,6 +387,7 @@ namespace ScrollMatching
             var o3 = go.AddComponent<Outline>();
             o3.effectColor = new Color(0.12f, 0.05f, 0.28f, 0.95f); o3.effectDistance = new Vector2(-k * 0.7f, k * 0.7f);
             var o2 = go.AddComponent<Shadow>(); o2.effectColor = new Color(0.05f, 0f, 0.15f, 0.45f); o2.effectDistance = new Vector2(0, -k * 1.6f);
+            go.AddComponent<BigText>();
             return t;
         }
 
