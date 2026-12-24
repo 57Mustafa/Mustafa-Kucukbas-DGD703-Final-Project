@@ -6,6 +6,7 @@ Name: Mustafa Küçükbaş · Student No: 240404046 · GitHub: 57Mustafa
 Unity version: 6000.3.22f1  
 Figma board: https://www.figma.com/design/jKE6NdS78TqXTqLp3REHep/ScrollMatching---DGD703-UI-Board?node-id=0-1  
 Gameplay video: `Video/Mustafa-Kucukbas-Gameplay.mp4`  
+Trailer: `Video/Mustafa-Kucukbas-Trailer.mp4`  
 
 ## 1. Concept
 
@@ -79,7 +80,7 @@ Assets/
   Resources/ Levels (LevelData.json) and the DOTween settings
   Audio/     SFX_* (game and menu sounds), Music_MenuLoop, Music_GameLoop, Licences_Audio.txt (where every sound comes from)
   Plugins/   Demigiant/DOTween (installed by DOTween, not moved)
-Video/       Mustafa-Kucukbas-Gameplay.mp4 (gameplay video, outside Assets)
+Video/       Mustafa-Kucukbas-Gameplay.mp4 (gameplay video) and Mustafa-Kucukbas-Trailer.mp4 (one-minute trailer), outside Assets
 ```
 
 - Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game (Main Menu has the five pages and their cards, Game has the board, the HUD and the pause, win and lose screens)
