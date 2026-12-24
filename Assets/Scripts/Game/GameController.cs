@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using ScrollMatching;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
@@ -388,7 +387,7 @@ public class GameController : MonoBehaviour
         SaveSystem.MarkDirty();
         GameEvents.RaiseLevelWon(level, stars, movesLeft);
 
-        Sfx.I.Play(Sfx.I.jingleWin ?? Sfx.I.win, 1f, 0.9f);
+        Sfx.I.Play(Sfx.I.jingleWin, 1f, 0.9f);
         Haptic.Success();
         fx.Confetti(140);
         fx.Flash(new Color(1f, 0.95f, 0.5f, 0.5f), 0.5f);
@@ -448,7 +447,7 @@ public class GameController : MonoBehaviour
         yield return new WaitForSecondsRealtime(0.25f);
         if (session.GoalsMet) { CheckEnd(); yield break; }
         losing = false;
-        Sfx.I.Play(Sfx.I.jingleLose ?? Sfx.I.lose, 1f, 0.9f);
+        Sfx.I.Play(Sfx.I.jingleLose, 1f, 0.9f);
         fx.Shake(0.3f, 0.6f);
         Haptic.Fail();
         yield return new WaitForSecondsRealtime(0.9f);
@@ -520,7 +519,7 @@ public class GameController : MonoBehaviour
     {
         Time.timeScale = 1f;
         LevelRequest.OpenNext = nextLevel;
-        SceneManager.LoadScene(menuScene);
+        SceneFader.Go(menuScene);
     }
 
     public void Pause()

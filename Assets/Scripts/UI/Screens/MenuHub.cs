@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace ScrollMatching
@@ -207,7 +206,7 @@ namespace ScrollMatching
         void PlayLevel(int level, List<BoosterType> boosters)
         {
             LevelRequest.Play(level, boosters);
-            SceneManager.LoadScene(gameScene);
+            SceneFader.Go(gameScene);
         }
 
         // ---------- pages ----------

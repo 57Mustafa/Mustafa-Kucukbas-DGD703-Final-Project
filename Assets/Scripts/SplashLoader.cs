@@ -1,8 +1,8 @@
 using System.Collections;
 using DG.Tweening;
 using TMPro;
+using ScrollMatching;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
@@ -170,7 +170,7 @@ public class SplashLoader : MonoBehaviour
         s.Insert(full, logo.DOPunchScale(Vector3.one * 0.12f, 0.35f, 8, 0.5f));
         s.InsertCallback(full + 0.05f, () => Sparkle(logo.anchoredPosition, 8, 330f));
         s.Insert(full + 0.5f, screen.DOFade(0f, 0.4f));
-        s.OnComplete(() => SceneManager.LoadScene(nextScene));
+        s.OnComplete(() => SceneFader.Go(nextScene));
     }
 
     void LateUpdate()
