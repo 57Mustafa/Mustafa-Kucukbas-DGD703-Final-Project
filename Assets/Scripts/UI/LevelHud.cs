@@ -93,12 +93,12 @@ namespace ScrollMatching
                 holder.SetParent(goalRow, false);
                 Ui.Place(holder, Ui.C, new Vector2(x, 0), new Vector2(w, 160));
                 var chip = new Chip { root = holder };
-                Ui.Img(holder, "IconGlow", Util.Glow(), new Color(1f, 1f, 1f, 0.35f), Ui.C, new Vector2(0, 16), new Vector2(170, 170));
-                chip.icon = Ui.Img(holder, "Icon", Art.Goal(g), Color.white, Ui.C, new Vector2(0, 16), new Vector2(108, 108)).rectTransform;
+                Ui.Img(holder, "IconGlow", Util.Glow(), new Color(1f, 1f, 1f, 0.35f), Ui.C, new Vector2(-52, 0), new Vector2(170, 170));
+                chip.icon = Ui.Img(holder, "Icon", Art.Goal(g), Color.white, Ui.C, new Vector2(-52, 0), new Vector2(108, 108)).rectTransform;
                 if (g.kind == (int)GoalKind.BigChains)
-                    Ui.Label(chip.icon, "5+", 34, Color.white, new Vector2(1f, 0.5f), new Vector2(62, 12), new Vector2(70, 44));
-                chip.count = Ui.Label(holder, "", g.kind == (int)GoalKind.Score ? 40 : 56, Color.white, Ui.C, new Vector2(0, -52), new Vector2(w, 70));
-                chip.check = Ui.Img(holder, "Check", Art.Get("UI_Icon_Check") ?? Util.Disc(), Color.white, Ui.C, new Vector2(42, -38), new Vector2(76, 76)).gameObject;
+                    Ui.Label(chip.icon, "5+", 34, Color.white, new Vector2(1f, 1f), new Vector2(4, 4), new Vector2(70, 44));
+                chip.count = Ui.Label(holder, "", g.kind == (int)GoalKind.Score ? 44 : 60, Color.white, Ui.C, new Vector2(60, 0), new Vector2(110, 70));
+                chip.check = Ui.Img(holder, "Check", Art.Get("UI_Icon_Check") ?? Util.Disc(), Color.white, Ui.C, new Vector2(48, 0), new Vector2(80, 80)).gameObject;
                 chip.check.SetActive(false);
                 chips.Add(chip);
                 UpdateChip(i);

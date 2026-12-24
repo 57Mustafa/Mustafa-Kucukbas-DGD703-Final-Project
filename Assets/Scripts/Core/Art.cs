@@ -77,7 +77,7 @@ namespace ScrollMatching
                 case GoalKind.Crates: return Get("Crate") ?? Star;
                 case GoalKind.Ice: return Get("IceBlock") ?? Star;
                 case GoalKind.BigChains: return Get("UI_Icon_Chain") ?? Star;
-                default: return Star;
+                default: return Get("UI_Icon_Trophy") ?? Star;        // points; a star would look like "collect stars"
             }
         }
 

@@ -15,14 +15,14 @@ namespace ScrollMatching
         public LevelBanner()
         {
             var img = Ui.Img(Ui.Canvas.transform, "Banner", Art.Panel ?? Util.Rounded(), Art.Panel != null ? Color.white : Ui.Purple,
-                Ui.C, Vector2.zero, new Vector2(1000, 620), true);
+                Ui.C, Vector2.zero, new Vector2(1000, 690), true);
             rt = img.rectTransform;
-            tag = Ui.Label(rt, "", 40, new Color(1f, 0.5f, 0.4f), Ui.C, new Vector2(0, 250), new Vector2(900, 60));
-            title = Ui.Label(rt, "LEVEL", 104, Color.white, Ui.C, new Vector2(0, 170), new Vector2(900, 130));
-            var tray = Ui.Img(rt, "GoalTray", Art.Hud ?? Util.Rounded(), Art.Hud != null ? Color.white : Ui.Purple, Ui.C, new Vector2(0, -10), new Vector2(820, 220), true);
+            tag = Ui.Label(rt, "", 40, new Color(1f, 0.5f, 0.4f), Ui.C, new Vector2(0, 268), new Vector2(900, 60));
+            title = Ui.Label(rt, "LEVEL", 104, Color.white, Ui.C, new Vector2(0, 186), new Vector2(900, 130));
+            var tray = Ui.Img(rt, "GoalTray", Art.Hud ?? Util.Rounded(), Art.Hud != null ? Color.white : Ui.Purple, Ui.C, new Vector2(0, 8), new Vector2(820, 220), true);
             goalRow = tray.rectTransform;
-            goal = Ui.Label(rt, "", 40, Ui.Gold, Ui.C, new Vector2(0, -170), new Vector2(900, 110));
-            moves = Ui.Label(rt, "", 42, new Color(0.85f, 0.92f, 1f), Ui.C, new Vector2(0, -250), new Vector2(900, 60));
+            goal = Ui.Label(rt, "", 40, Ui.Gold, Ui.C, new Vector2(0, -160), new Vector2(900, 110));
+            moves = Ui.Label(rt, "", 42, new Color(0.85f, 0.92f, 1f), Ui.C, new Vector2(0, -244), new Vector2(900, 60));
             rt.gameObject.SetActive(false);
         }
 
