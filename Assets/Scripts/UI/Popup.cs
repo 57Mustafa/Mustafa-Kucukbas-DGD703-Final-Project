@@ -16,6 +16,9 @@ namespace ScrollMatching
         public readonly RectTransform Card;
         readonly CanvasGroup group;
         bool closing;
+
+        /// <summary>A tap on the dark area around the card closes it. Off for cards that need an answer (win, lose, gifts).</summary>
+        public bool TapOutsideCloses;
         Sequence anim;
 
         public bool IsOpen { get { return Root != null && Root.activeSelf && !closing; } }
@@ -30,6 +33,7 @@ namespace ScrollMatching
             var dim = Root.AddComponent<Image>();
             dim.color = new Color(0.04f, 0.02f, 0.16f, DimAlpha);
             group = Root.AddComponent<CanvasGroup>();
+            Root.AddComponent<TapCatcher>().OnTap = () => { if (TapOutsideCloses) Hide(); };
             var card = Ui.Img(root, "Card", Art.Panel ?? Util.Rounded(), Art.Panel != null ? Color.white : Ui.Purple,
                 Ui.C, Vector2.zero, size, true);
             card.raycastTarget = true;        // swallow taps so the screen behind is not clickable

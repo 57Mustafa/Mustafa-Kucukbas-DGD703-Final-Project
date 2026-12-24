@@ -1,5 +1,6 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 /// <summary>
 /// Opens and closes a panel with an animation.
@@ -10,12 +11,15 @@ using UnityEngine;
 /// Put it on the panel root (the dark overlay); "window" is the box inside it.
 /// </summary>
 [RequireComponent(typeof(CanvasGroup))]
-public class PanelPop : MonoBehaviour
+public class PanelPop : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] RectTransform window;
     [SerializeField] float openDuration = 0.35f;
     [SerializeField] float closeDuration = 0.15f;
     [SerializeField] float startScale = 0.6f;
+
+    [Tooltip("A tap on the dark area around the window closes the panel.")]
+    [SerializeField] bool closeOnOutsideTap = false;
 
     [Header("Sound")]
     [SerializeField] AudioSource audioSource;
@@ -40,6 +44,11 @@ public class PanelPop : MonoBehaviour
         if (window != null) sequence.Join(window.DOScale(1f, openDuration).SetEase(Ease.OutBack));
 
         if (audioSource != null && openSound != null) audioSource.PlayOneShot(openSound);
+    }
+
+    public void OnPointerClick(PointerEventData e)
+    {
+        if (closeOnOutsideTap && e.pointerCurrentRaycast.gameObject == gameObject) Close();
     }
 
     public void Close()
