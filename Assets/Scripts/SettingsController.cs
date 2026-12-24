@@ -16,6 +16,8 @@ public class SettingsController : MonoBehaviour
     public const string QualityKey = "Settings.Quality";
 
     [SerializeField] Slider volumeSlider;
+    [Tooltip("Shows the volume as a number, for example 60%.")]
+    [SerializeField] TMP_Text volumePercent;
     [SerializeField] Toggle musicToggle;
     [SerializeField] TMP_Dropdown qualityDropdown;
 
@@ -35,13 +37,20 @@ public class SettingsController : MonoBehaviour
 
     void Awake()
     {
-        Loc.OnChanged += FillQualityNames;
+        Loc.OnChanged += Translate;
         FillQualityNames();
         volumeSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(VolumeKey, 1f));
+        ShowPercent(volumeSlider.value);
         musicToggle.SetIsOnWithoutNotify(PlayerPrefs.GetInt(MusicKey, 1) == 1);
     }
 
-    void OnDestroy() => Loc.OnChanged -= FillQualityNames;
+    void OnDestroy() => Loc.OnChanged -= Translate;
+
+    void Translate()
+    {
+        FillQualityNames();
+        ShowPercent(volumeSlider.value);
+    }
 
     /// <summary>Low / Medium / High in the chosen language.</summary>
     void FillQualityNames()
@@ -57,7 +66,17 @@ public class SettingsController : MonoBehaviour
     {
         AudioListener.volume = value;
         PlayerPrefs.SetFloat(VolumeKey, value);
+        ShowPercent(value);
+
+        // a soft tick at every 10 %, so the new volume can be heard while sliding
+        int step = Mathf.RoundToInt(value * 10f);
+        if (step != lastStep && Sfx.I != null) Sfx.I.Play(Sfx.I.select, 1f, 0.8f);
+        lastStep = step;
     }
+
+    int lastStep = -1;
+
+    void ShowPercent(float value) => volumePercent.text = Loc.F("{0}%", Mathf.RoundToInt(value * 100f));
 
     public void SetMusic(bool isOn)
     {
