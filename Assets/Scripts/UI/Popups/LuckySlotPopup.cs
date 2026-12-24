@@ -191,7 +191,7 @@ namespace ScrollMatching
             result.color = prize >= LuckySlot.Prize.Big ? Ui.Gold : Color.white;
             Ui.Run(Ui.Punch(result.transform, 0.3f));
             Ui.Run(Ui.Punch(prizeRows[(int)prize], 0.35f));   // points at the line that paid
-            if (prize >= LuckySlot.Prize.Booster) { Ui.Fx.Confetti(prize == LuckySlot.Prize.Jackpot ? 120 : 50); Sfx.I.Play(Sfx.I.jingleWin ?? Sfx.I.win, 1f, 0.9f); }
+            if (prize >= LuckySlot.Prize.Booster) { Ui.Fx.Confetti(prize == LuckySlot.Prize.Jackpot ? 120 : 50); Sfx.I.Play(Sfx.I.jingleWin, 1f, 0.9f); }
             else Sfx.I.Play(Sfx.I.confirm, 1f, 0.8f);
             if (booster >= 0) info.text = Loc.F("You got: {0}", Loc.T(Boosters.NameKey((BoosterType)booster)));
             else if (tool >= 0) info.text = Loc.F("You got: {0}", Loc.T(Tools.NameKey(tool)) + " x" + toolCount);

@@ -1,0 +1,30 @@
+All sounds and music in this folder are free to use: Creative Commons Zero (CC0 1.0, public domain).
+https://creativecommons.org/publicdomain/zero/1.0/
+
+MUSIC - MintoDog
+Music_MenuLoop   "Cozy Puzzle Title"      https://opengameart.org/content/cozy-puzzle-title
+Music_GameLoop   "Cozy Puzzle In-Game 1"  https://opengameart.org/content/cozy-puzzle-in-game-1
+
+SOUND EFFECTS (cut, layered and levelled for this game)
+Kenney (www.kenney.nl)
+  Interface Sounds   https://opengameart.org/content/interface-sounds
+                     Click, Select, Open, Close, Toggle, Error, Confirm, Pickup, Leak, SlotTick, SlotStop
+  Music Jingles      https://opengameart.org/content/85-short-music-jingles
+                     JingleWin, JingleLose
+  Casino Audio       https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+                     Coin
+  Digital Audio      https://opengameart.org/content/63-digital-sound-effects-lasers-phasers-space-etc
+                     Rocket
+rubberduck
+  100 CC0 SFX        https://opengameart.org/content/100-cc0-sfx
+                     Pop, Ice, Crate
+  100 CC0 SFX #2     https://opengameart.org/content/100-cc0-sfx-2
+                     Thud, Rocket, Plane, Lightball, Rewind
+  25 CC0 bang / firework SFX   https://opengameart.org/content/25-cc0-bang-firework-sfx
+                     Bomb
+artisticdude
+  Swishes Sound Pack https://opengameart.org/content/swishes-sound-pack
+                     Release
+Versilian Studios - Versilian Community Sample Library (recorded marimba and glockenspiel)
+  https://github.com/sgossner/VCSL
+                     Note00 to Note11, Chime, PowerNew, Coin, Lightball, Rewind, SlotStop, JingleWin
