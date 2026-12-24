@@ -7,24 +7,21 @@ Music_GameLoop   "Cozy Puzzle In-Game 1"  https://opengameart.org/content/cozy-p
 
 SOUND EFFECTS (cut, layered and levelled for this game)
 Kenney (www.kenney.nl)
-  Interface Sounds   https://opengameart.org/content/interface-sounds
-                     Click, Select, Open, Close, Toggle, Error, Confirm, Pickup, Leak, SlotTick, SlotStop
   Music Jingles      https://opengameart.org/content/85-short-music-jingles
                      JingleWin, JingleLose
   Casino Audio       https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
-                     Coin
-  Digital Audio      https://opengameart.org/content/63-digital-sound-effects-lasers-phasers-space-etc
-                     Rocket
+                     Coin, Select, SlotTick
 rubberduck
   100 CC0 SFX        https://opengameart.org/content/100-cc0-sfx
-                     Pop, Ice, Crate
+                     Pop, Ice, Crate, Pickup, Toggle
   100 CC0 SFX #2     https://opengameart.org/content/100-cc0-sfx-2
-                     Thud, Rocket, Plane, Lightball, Rewind
+                     Thud, Plane, Lightball, Rewind, Click, Error, SlotStop
   25 CC0 bang / firework SFX   https://opengameart.org/content/25-cc0-bang-firework-sfx
-                     Bomb
+                     Bomb, Rocket
 artisticdude
   Swishes Sound Pack https://opengameart.org/content/swishes-sound-pack
                      Release
 Versilian Studios - Versilian Community Sample Library (recorded marimba and glockenspiel)
   https://github.com/sgossner/VCSL
-                     Note00 to Note11, Chime, PowerNew, Coin, Lightball, Rewind, SlotStop, JingleWin
+                     Note00 to Note11, Chime, PowerNew, Coin, Lightball, Rewind, SlotStop, JingleWin,
+                     Open, Close, Confirm, Error, Leak
