@@ -107,7 +107,7 @@ Video/       Mustafa-Kucukbas-Gameplay.mp4 (gameplay video, outside Assets)
 | 15 | Win | Stars, score, coins, bonus chest, Next, Restart, Home | Level Card, Game, Main Menu | Done |
 | 16 | Lose | Score, what is still needed, +5 moves for coins, Try Again, Home | Game, Main Menu | Done |
 | 17 | How to Play | Basic rule and the four power-ups, Got it | Game / Pause | Done |
-| 18 | Power-up Tip / Booster Help | Shown once for every new power-up and booster | Game | Done |
+| 18 | Explanation Cards | Shown once, before the level starts, for every new booster, obstacle, goal and level type, with a picture of what to do; the board waits until they are closed. A power-up tip opens the first time each power-up is made | Game | Done |
 | 19 | Confirm | Asks before a life or coins are spent and before quitting | The card or screen behind it | Done |
 | 20 | Credits | Game, sound, font, art and engine credits | Options | Done |
 
@@ -133,7 +133,7 @@ Status: Planned / Wireframed / In Unity / Done
 | 11 | All cards | Pop in + fade, faster close | Card opens / closes | DOScale, DOAnchorPosY, DOFade | Done |
 | 11b | Pause panel | Scale in + fade, faster close | Panel opens / closes | DOScale (OutBack / InBack), DOFade | Done |
 | 12 | Board frame and lanes | Fade in + grow | Level starts | DOColor, DOScale (OutBack) | Done |
-| 13 | Level hint banner | Pops in, shrinks away after the first chain or 7 seconds | Level starts / first chain | DOScale (OutBack / InBack) | Done |
+| 13 | Level hint banner | Pops in, shrinks away after the first chain | First level, choosing a target for a booster | DOScale (OutBack / InBack) | Done |
 | 14 | Power-up tip icon | Pulses while the tip is open | Tip opens | DOScale + Yoyo | Done |
 | 15 | Combo text | Swings in, grows with the combo | Quick chains in a row | DOScale (OutBack), DOLocalRotate | Done |
 | 16 | Praise and points text | Pops in, floats up, fades | Long chain, power-up, bonus move | DOScale, DOAnchorPosY, DOFade | Done |
@@ -147,6 +147,7 @@ Status: Planned / Wireframed / In Unity / Done
 | 24 | Settings switch | The knob slides over with a small overshoot | Music on / off | DOAnchorPosX (OutBack) | Done |
 | 25 | Message pill | Pops in, floats up, fades | Bought, not enough coins | DOScale (OutBack), DOAnchorPosY, DOFade | Done |
 | 26 | Win bonus | Power-ups left on the board go off for free, then the leftover moves blast faster and faster | Level won | DOTween (points text), script | Done |
+| 27 | Explanation card | The picture row pops in piece by piece; afterwards the new booster glows and rocks in the bar | Something new on a level | DOScale (OutBack) | Done |
 
 ## 9. Playtest
 
