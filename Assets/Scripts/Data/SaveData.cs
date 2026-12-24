@@ -41,6 +41,7 @@ namespace ScrollMatching
         public int statItems, statChains, statBestChain, statPowersMade, statPowersUsed, statToolsUsed, statBestStreak;
         public int[] achClaimed;                    // bitmask: free starter tools already given
         public int tipsSeen;                        // bitmask of power-up tips already shown
+        public int introsSeen;                      // bitmask of explanation cards already shown (see Intros)
         public int tutorialDone;
 
         // daily gift
