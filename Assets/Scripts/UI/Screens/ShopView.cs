@@ -11,6 +11,9 @@ namespace ScrollMatching
         readonly List<Text> ownedLabels = new List<Text>();
         readonly List<System.Func<int>> ownedGetters = new List<System.Func<int>>();
 
+        class PriceTag { public Image face; public Text label; public int price; }
+        readonly List<PriceTag> prices = new List<PriceTag>();
+
         public ShopView(RectTransform page)
         {
             ScrollRect sr;
@@ -46,7 +49,7 @@ namespace ScrollMatching
 
         float Grid(List<ShopItem> items, float y)
         {
-            const float cw = 480f, ch = 430f, gap = 20f;
+            const float cw = 480f, ch = 500f, gap = 20f;
             for (int i = 0; i < items.Count; i++)
             {
                 int col = i % 2, row = i / 2;
@@ -65,24 +68,28 @@ namespace ScrollMatching
             Color glowC = item.kind == ShopItemKind.Tool ? new Color(0.55f, 0.8f, 1f)
                         : item.kind == ShopItemKind.LivesRefill ? new Color(1f, 0.4f, 0.5f)
                         : item.booster == BoosterType.ExtraMoves ? new Color(0.4f, 0.75f, 1f) : Item.PowerColors[Boosters.PowerKind(item.booster)];
-            Ui.IconGlow(bg.transform, new Vector2(0, 90), 300, glowC);
+            Ui.IconGlow(bg.transform, new Vector2(0, 130), 300, glowC);
             if (item.kind == ShopItemKind.LivesRefill)
-                Ui.Img(bg.transform, "Icon", Art.Heart, Color.white, Ui.C, new Vector2(0, 90), new Vector2(170, 170));
+                Ui.Img(bg.transform, "Icon", Art.Heart, Color.white, Ui.C, new Vector2(0, 130), new Vector2(170, 170));
             else if (item.kind == ShopItemKind.Tool)
-                Ui.Img(bg.transform, "Icon", Tools.Icon(item.tool), Color.white, Ui.C, new Vector2(0, 90), new Vector2(180, 180));
+                Ui.Img(bg.transform, "Icon", Tools.Icon(item.tool), Color.white, Ui.C, new Vector2(0, 130), new Vector2(180, 180));
             else
-                Ui.BoosterIcon(bg.transform, item.booster, Ui.C, new Vector2(0, 90), 170);
+                Ui.BoosterIcon(bg.transform, item.booster, Ui.C, new Vector2(0, 130), 170);
             if (item.kind == ShopItemKind.BoosterPack) Ui.CornerBadge(bg.transform, "-15%", Ui.Red);
             // title
             string key = item.titleKey;
             string pack = item.kind == ShopItemKind.BoosterPack ? "  x3" : "";
-            var title = Ui.Label(bg.transform, "", 42, Color.white, Ui.C, new Vector2(0, -42), new Vector2(w - 20, 60));
+            var title = Ui.Label(bg.transform, "", 42, Color.white, Ui.C, new Vector2(0, 8), new Vector2(w - 40, 60));
             Ui.Bind(() => title.text = Loc.T(key) + pack);
+            // what it does
+            string help = item.kind == ShopItemKind.LivesRefill ? "Fills all your lives" : item.kind == ShopItemKind.Tool ? Tools.HelpKey(item.tool) : Boosters.HelpKey(item.booster);
+            var desc = Ui.Label(bg.transform, help, 32, Ui.Ice, Ui.C, new Vector2(0, -62), new Vector2(w - 60, 80));
+            desc.horizontalOverflow = HorizontalWrapMode.Wrap;
             // owned badge
             if (item.kind != ShopItemKind.LivesRefill)
             {
                 // how many you already have: a count bubble on the icon's corner
-                var bub = Ui.Img(bg.transform, "Owned", Util.Disc(), new Color(0.13f, 0.05f, 0.29f), Ui.C, new Vector2(78, 30), new Vector2(74, 74));
+                var bub = Ui.Img(bg.transform, "Owned", Util.Disc(), new Color(0.13f, 0.05f, 0.29f), Ui.C, new Vector2(78, 72), new Vector2(74, 74));
                 var bin = Ui.Img(bub.transform, "In", Util.Disc(), new Color(0.35f, 0.75f, 1f), Ui.C, Vector2.zero, new Vector2(62, 62));
                 var owned = Ui.Label(bin.transform, "", 38, Color.white, Ui.C, new Vector2(0, 2), new Vector2(70, 56));
                 ownedLabels.Add(owned);
@@ -90,9 +97,10 @@ namespace ScrollMatching
                 ownedGetters.Add(it2.kind == ShopItemKind.Tool ? (System.Func<int>)(() => Tools.Owned(it2.tool)) : () => Boosters.Owned(it2.booster));
             }
             // price button
-            var btn = Ui.GreenBtn(bg.transform, "", Ui.C, new Vector2(0, -135), new Vector2(380, 120), 50, () => OnBuy(item, bg.rectTransform));
+            var btn = Ui.GreenBtn(bg.transform, "", Ui.C, new Vector2(0, -170), new Vector2(380, 120), 50, () => OnBuy(item, bg.rectTransform));
             Ui.Img(btn.transform, "Coin", Art.Coin, Color.white, Ui.C, new Vector2(-95, 6), new Vector2(76, 76));
-            Ui.Label(btn.transform, item.price.ToString(), 56, Color.white, Ui.C, new Vector2(40, 8), new Vector2(220, 90));
+            var price = Ui.Label(btn.transform, item.price.ToString(), 56, Color.white, Ui.C, new Vector2(40, 8), new Vector2(220, 90));
+            prices.Add(new PriceTag { face = btn.GetComponent<Image>(), label = price, price = item.price });
             RefreshOwned();
         }
 
@@ -125,6 +133,13 @@ namespace ScrollMatching
         {
             for (int i = 0; i < ownedLabels.Count; i++)
                 if (ownedLabels[i] != null) ownedLabels[i].text = ownedGetters[i]().ToString();
+            // too expensive right now: the button goes grey and the price red
+            foreach (var p in prices)
+            {
+                bool can = Economy.Coins >= p.price;
+                p.face.color = can ? Color.white : new Color(0.62f, 0.6f, 0.72f);
+                p.label.color = can ? Color.white : new Color(1f, 0.62f, 0.55f);
+            }
         }
     }
 }
