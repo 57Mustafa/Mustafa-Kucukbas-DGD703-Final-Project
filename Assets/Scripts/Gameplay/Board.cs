@@ -201,16 +201,42 @@ namespace ScrollMatching
             return it;
         }
 
+        /// <summary>True while a power-up that can go off is lying on the board.</summary>
+        public bool HasWaitingPower => cols.Exists(l => l.Exists(it => it != null && it.power > 0 && !it.dying && !it.locked && InBoard(it)));
+
+        /// <summary>
+        /// End-of-level bonus: detonates one power-up that is still waiting on the board (the lowest one first).
+        /// Returns false when none is left.
+        /// </summary>
+        public bool BlastWaitingPower(out Vector3 position)
+        {
+            Item lowest = null;
+            foreach (var l in cols)
+                foreach (var it in l)
+                    if (it != null && it.power > 0 && !it.dying && !it.locked && InBoard(it) &&
+                        (lowest == null || it.transform.position.y < lowest.transform.position.y)) lowest = it;
+            position = lowest != null ? lowest.transform.position : Vector3.zero;
+            if (lowest == null) return false;
+            ActivatePower(lowest, true);
+            return true;
+        }
+
         /// <summary>End-of-level bonus: a power-up appears on a random spot and detonates at once.</summary>
         public void BonusBlast(int kind)
         {
             if (cols.Count == 0) return;
-            int c = UnityEngine.Random.Range(0, cols.Count);
+            // a normal item gives its place; a few tries, because a column can be empty right after a blast
+            Item old = null; int c = 0, idx = 0;
+            for (int i = 0; i < 12 && old == null; i++)
+            {
+                c = UnityEngine.Random.Range(0, cols.Count);
+                if (cols[c].Count < 3) continue;
+                idx = Mathf.Clamp(cols[c].Count / 2 + UnityEngine.Random.Range(-2, 3), 1, cols[c].Count - 2);
+                var candidate = cols[c][idx];
+                if (candidate != null && !candidate.dying && !candidate.locked && candidate.power == 0) old = candidate;
+            }
+            if (old == null) return;
             var list = cols[c];
-            if (list.Count < 3) return;
-            int idx = Mathf.Clamp(list.Count / 2 + UnityEngine.Random.Range(-2, 3), 1, list.Count - 2);
-            var old = list[idx];
-            if (old == null || old.dying) return;
             var it = SpawnPower(c, old.transform.position.y, kind);
             list[idx] = it;
             Destroy(old.gameObject);

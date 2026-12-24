@@ -404,16 +404,25 @@ public class GameController : MonoBehaviour
         yield return Ui.Run(win.Play(level, stars, session.Score, coins, coinsBefore, EconomyConfig.HasChest(level), newBest, leftFraction, toNextStar, session.Timed));
     }
 
-    /// <summary>Every move that is left becomes a blast on the board worth points.</summary>
+    /// <summary>Power-ups still on the board go off for free, then every move that is left becomes a blast worth points.</summary>
     IEnumerator BonusMovesCo()
     {
+        // the last chain may still be making a power-up, and a booster may still be moving the board
+        yield return WaitForBoard(2f);
         int left = session.BonusUnits;
-        if (left <= 0) yield break;
+        if (left <= 0 && !board.HasWaitingPower) yield break;
         int[] kinds = { 1, 2, 1, 3, 2, 4 };
         bonus = true;
         SyncBoard();
         fx.FloatText(Mid(0.62f) + Vector3.up * 1.6f, Loc.T("SWEET BONUS!"), Ui.Gold, 100);
         Sfx.I.Play(Sfx.I.win, 1.5f, 0.6f);
+        while (board.BlastWaitingPower(out Vector3 at))
+        {
+            session.Score += BonusPointsPerMove;
+            fx.FloatText(at, "+" + BonusPointsPerMove, Ui.Gold, 72);
+            hud.PunchScore();
+            yield return new WaitForSecondsRealtime(0.45f);
+        }
         for (int i = 0; i < left; i++)
         {
             session.MovesUsed++;
@@ -425,12 +434,19 @@ public class GameController : MonoBehaviour
             Sfx.I.Play(Sfx.I.pick, 1f + i * 0.08f, 0.8f);
             Haptic.Light();
             hud.PunchScore();
-            yield return new WaitForSecondsRealtime(0.4f);
+            yield return new WaitForSecondsRealtime(Mathf.Max(0.2f, 0.4f - i * 0.03f));     // faster and faster
         }
         if (left > MaxBonusBlasts) fx.FloatText(Mid(0.62f), "+" + (left - MaxBonusBlasts) * BonusPointsPerMove, Ui.Gold, 80);
         yield return new WaitForSecondsRealtime(0.7f);
+        yield return WaitForBoard(3f);              // propellers finish their flight before the win card
         bonus = false;
         SyncBoard();
+    }
+
+    /// <summary>Waits for effects that are still running on the board, but never longer than the given time.</summary>
+    IEnumerator WaitForBoard(float longest)
+    {
+        for (float t = 0f; t < longest && (board.Busy > 0 || board.Spinning || board.Rewinding); t += Time.unscaledDeltaTime) yield return null;
     }
 
     static bool IsMilestone(int level) => level == 10 || level == 25 || level == 50 || level == 75 || level == 100 || level == 150 || level == 200;
