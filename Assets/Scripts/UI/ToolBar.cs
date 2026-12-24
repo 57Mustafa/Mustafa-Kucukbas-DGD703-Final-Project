@@ -26,6 +26,7 @@ namespace ScrollMatching
 
         public Action<int> OnPressed;
         int armed = -1;
+        int pointed; float pointUntil;       // boosters that were just explained: they glow for a few seconds
 
         void Awake()
         {
@@ -57,6 +58,9 @@ namespace ScrollMatching
 
         public void SetArmed(int t) { armed = t; }
 
+        /// <summary>Lets the given boosters (bitmask) glow and rock, so the player finds what was just explained.</summary>
+        public void PointAt(int tools, float seconds = 6f) { pointed = tools; pointUntil = Time.unscaledTime + seconds; }
+
         /// <summary>First tap with none left shows the price; a second tap within a few seconds confirms.</summary>
         public bool ConfirmBuy(int t)
         {
@@ -77,7 +81,7 @@ namespace ScrollMatching
             for (int t = 0; t < slots.Length; t++)
             {
                 var s = slots[t];
-                bool on = armed == t;
+                bool on = armed == t || ((pointed & (1 << t)) != 0 && Time.unscaledTime < pointUntil);
                 var c = s.glow.color;
                 c.a = Mathf.MoveTowards(c.a, on ? 0.75f + Mathf.Sin(Time.unscaledTime * 8f) * 0.2f : 0f, Time.unscaledDeltaTime * 4f);
                 s.glow.color = c;

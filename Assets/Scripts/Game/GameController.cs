@@ -32,10 +32,9 @@ public class GameController : MonoBehaviour
     [SerializeField] string menuScene = "MainMenu";
 
     const float HintAfterSeconds = 5f, HintAfterSecondsEarly = 1.5f;
-    const float HintSeconds = 7f;
     const int BonusPointsPerMove = 150, MaxBonusBlasts = 10;
     static readonly Color DarkPurple = new Color(0.14f, 0.06f, 0.32f, 1f);
-    static readonly Color SoftGreen = new Color(0.5f, 1f, 0.6f), SoftRed = new Color(1f, 0.5f, 0.45f), SoftGold = new Color(1f, 0.85f, 0.4f);
+    static readonly Color SoftGreen = new Color(0.5f, 1f, 0.6f), SoftRed = new Color(1f, 0.5f, 0.45f);
 
     // board and effects
     Board board;
@@ -60,6 +59,7 @@ public class GameController : MonoBehaviour
     bool losing;            // out of moves, but effects that are still running may finish the goal
     bool bonus;             // leftover moves are turning into blasts
     bool failCounted, ready;
+    int granted;            // boosters unlocked just now (bitmask), for the explanation cards
 
     // =============== start ===============
     void Start()
@@ -144,11 +144,9 @@ public class GameController : MonoBehaviour
         helpText = help == 0 ? null : def.IsTimed ? Loc.F("Sevo helps: +{0} sec", help * 4) : Loc.F("Sevo helps: +{0} moves", help);
 
         // free starter boosters when their level is reached
-        int unlocked = Tools.GrantUnlocks();
+        granted |= Tools.GrantUnlocks();
         hud.Bind(session);
         hud.ToolBar.SetArmed(-1);
-        for (int t = 0; t < Tools.Count; t++)
-            if ((unlocked & (1 << t)) != 0) Ui.Toast(Loc.F("New booster unlocked: {0}!", Loc.T(Tools.NameKey(t))), SoftGold);
         hintBanner.Show(null);
 
         // the light ball prefers the type the level asks for
@@ -170,13 +168,14 @@ public class GameController : MonoBehaviour
         state = State.Intro;
         SyncBoard();
         yield return banner.Play(session);
+        yield return IntroduceNewThings();
         if (helpText != null) { Ui.Toast(helpText, SoftGreen); Sfx.I.Play(Sfx.I.chime, 1f, 0.8f); }
         foreach (int power in startPowers) board.SpawnStartPower(power);
         startPowers.Clear();
         state = State.Playing;
         SyncBoard();
-        // the hint of the very first level waits for the first chain, the later ones only stay long enough to read
-        hintBanner.Show(PowerInfo.HintFor(session.Def.number), session.Def.number == 1 ? 0f : HintSeconds);
+        // the very first level keeps a reminder on screen until the first chain
+        if (session.Def.number == 1) hintBanner.Show("Hold and drag across 3 matching items!");
 
         // the first ever level starts with the "how to play" screen
         if (session.Def.number == 1 && SaveSystem.Data.tutorialDone == 0)
@@ -185,6 +184,20 @@ public class GameController : MonoBehaviour
             SaveSystem.MarkDirty();
             guidePanel.Show();
         }
+    }
+
+    /// <summary>Everything that is new on this level gets its own card; the columns only start after the last one is closed.</summary>
+    IEnumerator IntroduceNewThings()
+    {
+        var cards = Intros.Take(session.Def, granted, out int newTools);
+        granted = 0;
+        for (int i = 0; i < cards.Count; i++)
+        {
+            toolTip.Show(cards[i], null, i + 1, cards.Count);
+            while (toolTip.P.IsOpen) yield return null;
+            yield return new WaitForSecondsRealtime(0.2f);      // the old card is gone before the next one opens
+        }
+        hud.ToolBar.PointAt(newTools);
     }
 
     /// <summary>The board stands still while a guide, a tip or the pause screen is open.</summary>
