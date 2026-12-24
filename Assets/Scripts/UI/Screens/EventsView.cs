@@ -122,14 +122,14 @@ namespace ScrollMatching
                 else if (Quests.IsComplete(q))
                     Ui.GreenBtn(row.transform, "CLAIM", new Vector2(1f, 0f), new Vector2(-30, 24), new Vector2(260, 100), 50, () => ClaimQuest(qq, row.rectTransform), true);
                 else
-                    Ui.Label(row.transform, "IN PROGRESS", 34, new Color(1f, 1f, 1f, 0.6f), new Vector2(1f, 0f), new Vector2(-30, 36), new Vector2(300, 60), TextAnchor.MiddleRight);
+                    Ui.Label(row.transform, "IN PROGRESS", 34, new Color(1f, 1f, 1f, 0.6f), new Vector2(1f, 0f), new Vector2(-58, 40), new Vector2(300, 60), TextAnchor.MiddleRight);
                 y -= rowH;
             }
             // bonus row
             var bonus = Ui.Card(questsContent, Ui.TopC, new Vector2(0, y - 120), new Vector2(980, 200), Quests.CanClaimBonus ? new Color(1f, 0.9f, 0.5f) : Color.white);
             questRows.Add(bonus.gameObject);
             Ui.BoosterIcon(bonus.transform, BoosterType.Rocket, Ui.C, new Vector2(-380, 0), 130);
-            Ui.Label(bonus.transform, "Finish all 3 quests for a free Rocket!", 40, Color.white, Ui.C, new Vector2(60, 28), new Vector2(660, 60), TextAnchor.MiddleLeft);
+            Ui.Label(bonus.transform, "Finish all 3 quests for a free Rocket!", 40, Color.white, Ui.C, new Vector2(60, Quests.BonusClaimed || Quests.CanClaimBonus ? 40 : 0), new Vector2(660, 60), TextAnchor.MiddleLeft);
             if (Quests.BonusClaimed) Ui.DoneStamp(bonus.transform, new Vector2(1f, 0.5f), new Vector2(-34, -50));
             else if (Quests.CanClaimBonus) Ui.GreenBtn(bonus.transform, "CLAIM", new Vector2(1f, 0.5f), new Vector2(-30, -10), new Vector2(260, 100), 50, ClaimBonus, true);
             questsContent.sizeDelta = new Vector2(0, -y + 320);
@@ -211,7 +211,7 @@ namespace ScrollMatching
                 Ui.Label(row.transform, txt, 54, Color.white, Ui.C, new Vector2(-80, 0), new Vector2(240, 80), TextAnchor.MiddleLeft);
                 if (claimed) Ui.DoneStamp(row.transform, new Vector2(1f, 0.5f), new Vector2(-34, 0));
                 else if (reached) Ui.GreenBtn(row.transform, "CLAIM", new Vector2(1f, 0.5f), new Vector2(-30, 0), new Vector2(260, 100), 50, () => ClaimTier(tier, row.rectTransform), true);
-                else Ui.Label(row.transform, Loc.F("{0} stars", Season.Threshold(t)), 38, new Color(1f, 1f, 1f, 0.6f), new Vector2(1f, 0.5f), new Vector2(-40, 0), new Vector2(300, 60), TextAnchor.MiddleRight);
+                else Ui.Label(row.transform, Loc.F("{0} stars", Season.Threshold(t)), 38, new Color(1f, 1f, 1f, 0.6f), new Vector2(1f, 0.5f), new Vector2(-62, 0), new Vector2(300, 60), TextAnchor.MiddleRight);
             }
             seasonContent.sizeDelta = new Vector2(0, Season.Tiers * rowH + 40);
         }

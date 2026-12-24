@@ -19,7 +19,7 @@ namespace ScrollMatching
         public DailyPopup(TopBar top)
         {
             this.top = top;
-            P = new Popup("Daily", new Vector2(980, 1500));
+            P = new Popup("Daily", new Vector2(980, 1500)) { TapOutsideCloses = true };
             var c = P.Card;
             title = Ui.Label(c, "DAILY GIFT", 92, Ui.Gold, Ui.C, new Vector2(0, 640), new Vector2(900, 130));
             calendar = new GameObject("Calendar", typeof(RectTransform)).GetComponent<RectTransform>();
@@ -44,15 +44,15 @@ namespace ScrollMatching
             int today = DailyGift.WeekDay;
             for (int d = 1; d <= 7; d++)
             {
-                float x = (d - 4) * 130f;
+                float x = (d - 4) * 127f;
                 bool claimed = d < today || (d == today && !avail);
                 bool isToday = d == today && avail;
-                var cell = Ui.Card(calendar, Ui.C, new Vector2(x, 0), new Vector2(120, 200), isToday ? new Color(1f, 0.92f, 0.55f) : claimed ? new Color(0.65f, 0.95f, 0.7f) : Color.white);
-                Ui.Label(cell.transform, Loc.F("Day {0}", d), 27, isToday ? Ui.Gold : claimed ? new Color(0.65f, 1f, 0.7f) : new Color(1f, 1f, 1f, 0.8f), Ui.TopC, new Vector2(0, -12), new Vector2(116, 34));
+                var cell = Ui.Card(calendar, Ui.C, new Vector2(x, 0), new Vector2(121, 226), isToday ? new Color(1f, 0.92f, 0.55f) : claimed ? new Color(0.65f, 0.95f, 0.7f) : Color.white);
+                Ui.Label(cell.transform, Loc.F("Day {0}", d), 30, isToday ? Ui.Gold : claimed ? new Color(0.65f, 1f, 0.7f) : new Color(1f, 1f, 1f, 0.8f), Ui.TopC, new Vector2(0, -26), new Vector2(104, 38));
                 Sprite icon = d == 7 ? Art.Powers[4] : Art.Coin;
-                Ui.Img(cell.transform, "Icon", icon, Color.white, Ui.C, new Vector2(0, 10), new Vector2(78, 78));
+                Ui.Img(cell.transform, "Icon", icon, Color.white, Ui.C, new Vector2(0, 2), new Vector2(78, 78));
                 int coins = DailyGift.RewardFor(DailyGift.StreakAtWeekDay(d));
-                Ui.Label(cell.transform, "+" + coins, 34, claimed ? new Color(0.65f, 1f, 0.7f) : Ui.Gold, Ui.BottomC, new Vector2(0, 14), new Vector2(116, 40));
+                Ui.Label(cell.transform, "+" + coins, 34, claimed ? new Color(0.65f, 1f, 0.7f) : Ui.Gold, Ui.BottomC, new Vector2(0, 26), new Vector2(104, 42));
                 if (claimed)
                 {
                     var chk = Ui.Img(cell.transform, "Check", Art.Get("UI_Icon_Check") ?? Util.Disc(), Color.white, Ui.C, new Vector2(30, 36), new Vector2(60, 60));

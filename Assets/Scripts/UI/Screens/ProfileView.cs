@@ -25,10 +25,10 @@ namespace ScrollMatching
             // ---- top card: avatar, name, level ----
             card = Ui.Card(page, Ui.TopC, new Vector2(0, -Ui.HeaderH - 170), new Vector2(980, 320), Color.white).rectTransform;
             BuildAvatar();
-            Ui.Label(card, "YOUR NAME", 30, new Color(1f, 0.9f, 0.55f), Ui.C, new Vector2(140, 104), new Vector2(560, 44), TextAnchor.MiddleLeft);
+            Ui.Label(card, "YOUR NAME", 34, new Color(1f, 0.9f, 0.55f), Ui.C, new Vector2(140, 104), new Vector2(560, 44), TextAnchor.MiddleLeft);
             nameField = NameField(card, new Vector2(140, 36), new Vector2(560, 96));
             subLine = Ui.Label(card, "", 36, Color.white, Ui.C, new Vector2(140, -52), new Vector2(560, 56), TextAnchor.MiddleLeft);
-            Ui.Label(card, "Tap your picture or name to change them", 26, new Color(1f, 1f, 1f, 0.7f), Ui.C, new Vector2(140, -112), new Vector2(580, 40), TextAnchor.MiddleLeft);
+            Ui.Label(card, "Tap your picture or name to change them", 30, new Color(1f, 1f, 1f, 0.7f), Ui.C, new Vector2(140, -112), new Vector2(560, 40), TextAnchor.MiddleLeft);
 
             // ---- stats grid ----
             ScrollRect sr;
@@ -64,7 +64,7 @@ namespace ScrollMatching
             var c = Ui.Card(content, Ui.TopC, new Vector2(x, y - 80f), new Vector2(470, 160), Color.white);
             Ui.IconDisc(c.transform, Art.Get(icon) ?? Art.Star, new Vector2(0f, 0.5f), new Vector2(20, 0), 116, new Color(1f, 0.8f, 0.3f), new Color(0.62f, 0.5f, 1f));
             var v = Ui.Label(c.transform, "", 58, Ui.Gold, Ui.C, new Vector2(70, 22), new Vector2(300, 70), TextAnchor.MiddleLeft);
-            Ui.Label(c.transform, key, 28, Color.white, Ui.C, new Vector2(70, -36), new Vector2(300, 44), TextAnchor.MiddleLeft);
+            Ui.Label(c.transform, key, 32, Color.white, Ui.C, new Vector2(70, -36), new Vector2(300, 44), TextAnchor.MiddleLeft);
             values.Add(v); getters.Add(get);
         }
 
@@ -97,6 +97,7 @@ namespace ScrollMatching
             txt.supportRichText = false;
             var field = bg.gameObject.AddComponent<InputField>();
             field.textComponent = txt;
+            field.placeholder = Ui.Label(bg.transform, "Type your name", 44, new Color(1f, 1f, 1f, 0.55f), Ui.C, new Vector2(0, 2), new Vector2(size.x - 60, size.y - 16), TextAnchor.MiddleLeft);
             field.targetGraphic = bg;
             field.characterLimit = 14;
             field.lineType = InputField.LineType.SingleLine;

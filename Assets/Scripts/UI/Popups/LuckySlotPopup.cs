@@ -23,7 +23,7 @@ namespace ScrollMatching
 
         public LuckySlotPopup()
         {
-            P = new Popup("LuckySlot", new Vector2(980, 1720));
+            P = new Popup("LuckySlot", new Vector2(980, 1720)) { TapOutsideCloses = true };
             var c = P.Card;
             title = Ui.Label(c, "LUCKY SLOT", 96, Ui.Gold, Ui.C, new Vector2(0, 755), new Vector2(900, 130));
             Ui.Mascot(c, new Vector2(0, 475), 420, 0);   // stands behind the machine

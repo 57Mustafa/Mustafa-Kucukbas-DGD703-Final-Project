@@ -47,7 +47,7 @@ namespace ScrollMatching
             bool done = Achievements.Finished(i), ready = Achievements.CanClaim(i);
             var row = Ui.Card(content, Ui.TopC, new Vector2(0, y), new Vector2(980, h), ready ? new Color(1f, 0.92f, 0.6f) : Color.white);
             rows.Add(row.gameObject);
-            Ui.IconDisc(row.transform, Art.Get(a.icon) ?? Art.Star, new Vector2(0f, 0.5f), new Vector2(24, 6), 150,
+            Ui.IconDisc(row.transform, Art.Get(a.icon) ?? Art.Star, new Vector2(0f, 0.5f), new Vector2(40, 22), 124,
                 done ? new Color(0.45f, 0.95f, 0.5f) : new Color(1f, 0.8f, 0.3f), done ? new Color(0.75f, 1f, 0.75f) : new Color(0.62f, 0.5f, 1f));
 
             // four tier stars under the icon
@@ -62,12 +62,11 @@ namespace ScrollMatching
             Ui.Label(row.transform, a.nameKey, 42, Ui.Gold, Ui.TopL, new Vector2(200, -16), new Vector2(480, 54), TextAnchor.MiddleLeft);
             int target = Achievements.NextTarget(i);
             long have = a.value();
-            var desc = Ui.Label(row.transform, "", 30, Color.white, Ui.TopL, new Vector2(200, -70), new Vector2(500, 44), TextAnchor.MiddleLeft);
-            Ui.Bind(() => { if (desc != null) desc.text = Loc.F(a.descKey, target); });
+            Ui.Label(row.transform, Loc.F(a.descKey, target), 32, Color.white, Ui.TopL, new Vector2(200, -70), new Vector2(500, 44), TextAnchor.MiddleLeft);
             RectTransform frame;
             var fill = Ui.Bar(row.transform, Ui.TopL, new Vector2(200, -122), new Vector2(440, 62), done ? new Color(0.45f, 0.95f, 0.5f) : new Color(0.4f, 0.85f, 1f), out frame);
             Ui.SetFill(fill, done ? 1f : Mathf.Clamp01((float)have / target));
-            Ui.Label(frame, done ? Loc.T("COMPLETE!") : Mathf.Min(have, target) + " / " + target, 30, Color.white, Ui.C, new Vector2(0, 1), new Vector2(420, 44));
+            Ui.Label(frame, done ? Loc.T("COMPLETE!") : Mathf.Min(have, target) + " / " + target, 32, Color.white, Ui.C, new Vector2(0, 1), new Vector2(420, 44));
 
             if (done)
                 Ui.DoneStamp(row.transform, new Vector2(1f, 0.5f), new Vector2(-30, 0));
@@ -79,8 +78,8 @@ namespace ScrollMatching
             }
             else
             {
-                Ui.Img(row.transform, "Coin", Art.Coin, Color.white, new Vector2(1f, 0.5f), new Vector2(-150, 0), new Vector2(60, 60));
-                Ui.Label(row.transform, "+" + Achievements.NextReward(i), 42, new Color(1f, 1f, 1f, 0.75f), new Vector2(1f, 0.5f), new Vector2(-30, 0), new Vector2(120, 60), TextAnchor.MiddleRight);
+                Ui.Img(row.transform, "Coin", Art.Coin, Color.white, new Vector2(1f, 0.5f), new Vector2(-176, 0), new Vector2(60, 60));
+                Ui.Label(row.transform, "+" + Achievements.NextReward(i), 42, new Color(1f, 1f, 1f, 0.75f), new Vector2(1f, 0.5f), new Vector2(-58, 0), new Vector2(120, 60), TextAnchor.MiddleRight);
             }
         }
 

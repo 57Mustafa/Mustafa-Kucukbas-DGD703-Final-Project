@@ -45,7 +45,7 @@ namespace ScrollMatching
             }
             nextStarText = Ui.Label(c, "", 34, new Color(1f, 1f, 1f, 0.85f), Ui.C, new Vector2(0, -100), new Vector2(860, 50));
             score = Ui.Label(c, "", 52, Ui.Ice, Ui.C, new Vector2(0, -158), new Vector2(800, 74));
-            var stamp = Ui.Img(c, "BestStamp", Art.BtnRed ?? Util.Rounded(), Art.BtnRed != null ? Color.white : Ui.Red, Ui.C, new Vector2(340, -150), new Vector2(250, 90), true);
+            var stamp = Ui.Img(c, "BestStamp", Art.BtnRed ?? Util.Rounded(), Art.BtnRed != null ? Color.white : Ui.Red, Ui.C, new Vector2(336, -196), new Vector2(250, 90), true);
             stamp.rectTransform.localRotation = Quaternion.Euler(0, 0, -12);
             Ui.Label(stamp.transform, "NEW BEST!", 38, Color.white, Ui.C, new Vector2(0, 6), new Vector2(240, 60));
             bestStamp = stamp.gameObject;

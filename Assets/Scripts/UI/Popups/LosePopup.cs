@@ -29,7 +29,7 @@ namespace ScrollMatching
             closeLbl = Ui.Label(c, "Keep going? You are so close!", 40, Color.white, Ui.C, new Vector2(0, 268), new Vector2(900, 60));
             // what is still missing, in a recessed tray
             var tray = Ui.Img(c, "MissingTray", Art.Hud ?? Util.Rounded(), Color.white, Ui.C, new Vector2(0, 135), new Vector2(760, 170), true);
-            Ui.Label(tray.transform, "STILL NEEDED", 28, new Color(1f, 0.85f, 0.5f), Ui.TopC, new Vector2(0, -14), new Vector2(600, 40));
+            Ui.Label(tray.transform, "STILL NEEDED", 32, new Color(1f, 0.85f, 0.5f), Ui.TopC, new Vector2(0, -14), new Vector2(600, 40));
             missingRow = new GameObject("Missing", typeof(RectTransform)).GetComponent<RectTransform>();
             missingRow.SetParent(tray.transform, false);
             Ui.Place(missingRow, Ui.C, new Vector2(0, -16), new Vector2(740, 100));
