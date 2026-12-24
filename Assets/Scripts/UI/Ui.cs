@@ -38,6 +38,7 @@ namespace ScrollMatching
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
+            lastToast = null; toastFreeAt = 0f;
             Relocalized = null; safeRects.Clear(); locEntries.Clear(); refreshers.Clear();
         }
 
@@ -377,18 +378,27 @@ namespace ScrollMatching
         // ================= toast =================
         public static void Toast(string msg) { Toast(msg, Gold); }
 
+        static string lastToast;
+        static float toastFreeAt;
+
+        /// <summary>Short message at the bottom. Several messages wait for each other instead of lying on top of each other.</summary>
         public static void Toast(string msg, Color c)
         {
+            float wait = Mathf.Max(0f, toastFreeAt - Time.unscaledTime);
+            if (msg == lastToast && wait > 0f) return;              // the same message is still on the screen
+            lastToast = msg;
+            toastFreeAt = Time.unscaledTime + wait + 1.45f;
             // a dark pill behind the text keeps it readable over any page
             var pill = Img(Canvas.transform, "Toast", Art.Hud ?? Util.Rounded(), Color.white, BottomC, new Vector2(0, 360), new Vector2(400, 120), true);
             var t = Fx.MakeText(pill.transform, msg, 50, c);
-            Place(t.rectTransform, C, new Vector2(0, 2), new Vector2(980, 90));
+            Place(t.rectTransform, C, new Vector2(0, 2), new Vector2(910, 90));
+            if (t.preferredWidth > 910f) t.fontSize = Mathf.FloorToInt(t.fontSize * 910f / t.preferredWidth);
             pill.rectTransform.sizeDelta = new Vector2(Mathf.Min(1040f, t.preferredWidth + 130f), 120f);
             var group = pill.gameObject.AddComponent<CanvasGroup>();
             group.blocksRaycasts = false;
             pill.transform.SetAsLastSibling();
-            pill.transform.localScale = Vector3.one * 0.5f;
-            DOTween.Sequence().SetUpdate(true).SetLink(pill.gameObject)
+            pill.transform.localScale = Vector3.zero;
+            DOTween.Sequence().SetUpdate(true).SetLink(pill.gameObject).SetDelay(wait)
                 .Append(pill.transform.DOScale(1f, 0.25f).SetEase(Ease.OutBack))
                 .Insert(0f, pill.rectTransform.DOAnchorPosY(450f, 1.6f).SetEase(Ease.OutSine))
                 .Insert(1.1f, group.DOFade(0f, 0.5f))
