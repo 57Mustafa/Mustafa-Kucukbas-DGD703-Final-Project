@@ -50,8 +50,8 @@ namespace ScrollMatching
             Ui.Label(stamp.transform, "NEW BEST!", 38, Color.white, Ui.C, new Vector2(0, 6), new Vector2(240, 60));
             bestStamp = stamp.gameObject;
             bestStamp.SetActive(false);
-            Ui.Img(c, "CoinIcon", Art.Coin, Color.white, Ui.C, new Vector2(-130, -238), new Vector2(96, 96));
-            reward = Ui.Label(c, "", 76, Ui.Gold, Ui.C, new Vector2(60, -238), new Vector2(300, 96), TextAnchor.MiddleLeft);
+            Ui.Img(c, "CoinIcon", Art.Coin, Color.white, Ui.C, new Vector2(-112, -238), new Vector2(96, 96));
+            reward = Ui.Label(c, "", 76, Ui.Gold, Ui.C, new Vector2(106, -238), new Vector2(300, 96), TextAnchor.MiddleLeft);
             chestBtn = Ui.IconBtn(c, Art.ChestClosed, Ui.C, new Vector2(0, -365), 210, OpenChest);
             chest = chestBtn.GetComponent<Image>();
             hint = Ui.Label(c, "TAP TO OPEN!", 46, Ui.Gold, Ui.C, new Vector2(0, -488), new Vector2(700, 64)).gameObject;

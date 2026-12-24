@@ -36,10 +36,10 @@ namespace ScrollMatching
             goalRow = tray.rectTransform;
             moves = Ui.Label(c, "", 40, new Color(0.8f, 0.9f, 1f), Ui.C, new Vector2(0, 176), new Vector2(880, 50));
             warning = Ui.Label(c, "", 38, new Color(1f, 0.8f, 0.55f), Ui.C, new Vector2(0, 128), new Vector2(880, 48));
-            Ui.Label(c, "BOOSTERS", 44, Color.white, Ui.C, new Vector2(0, 74), new Vector2(880, 56));
-            for (int i = 0; i < Boosters.Count_; i++) BuildCard(c, i, new Vector2(-342f + i * 228f, -108));
-            Ui.Primary(c, "PLAY", new Vector2(0, -400), Play);
-            lives = Ui.Label(c, "", 36, new Color(1f, 0.8f, 0.7f), Ui.C, new Vector2(0, -560), new Vector2(880, 100));
+            Ui.Label(c, "BOOSTERS", 44, Color.white, Ui.C, new Vector2(0, 52), new Vector2(880, 56));
+            for (int i = 0; i < Boosters.Count_; i++) BuildCard(c, i, new Vector2(-342f + i * 228f, -135));
+            Ui.Primary(c, "PLAY", new Vector2(0, -422), Play);
+            lives = Ui.Label(c, "", 36, new Color(1f, 0.8f, 0.7f), Ui.C, new Vector2(0, -582), new Vector2(880, 100));
             Ui.Btn(c, "X", Art.BtnRed, Ui.Red, Ui.TopR, new Vector2(-40, -60), new Vector2(110, 100), 56, P.Hide);
             Ui.Bind(() => { if (P.IsOpen) Fill(); });
         }

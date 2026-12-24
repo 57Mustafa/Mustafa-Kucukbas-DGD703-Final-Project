@@ -43,8 +43,8 @@ namespace ScrollMatching
             var root = new GameObject("Chip", typeof(RectTransform)).GetComponent<RectTransform>();
             root.SetParent(parent, false);
             Ui.Place(root, Ui.C, new Vector2(x, 0), new Vector2(240, 150));
-            icon = Ui.Img(root, "Icon", spr, Color.white, Ui.C, new Vector2(-50, 4), new Vector2(110, 110));
-            label = Ui.Label(root, "", 56, Ui.Gold, Ui.C, new Vector2(52, 4), new Vector2(130, 80), TextAnchor.MiddleLeft);
+            icon = Ui.Img(root, "Icon", spr, Color.white, Ui.C, new Vector2(-62, 4), new Vector2(104, 104));
+            label = Ui.Label(root, "", 56, Ui.Gold, Ui.C, new Vector2(68, 4), new Vector2(136, 80), TextAnchor.MiddleLeft);
             return root.gameObject;
         }
 
