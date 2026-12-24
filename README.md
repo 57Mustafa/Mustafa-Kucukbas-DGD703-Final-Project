@@ -5,6 +5,7 @@
 Name: Mustafa Küçükbaş · Student No: 240404046 · GitHub: 57Mustafa  
 Unity version: 6000.3.22f1  
 Figma board: https://www.figma.com/design/jKE6NdS78TqXTqLp3REHep/ScrollMatching---DGD703-UI-Board?node-id=0-1  
+Gameplay video: `Video/Mustafa-Kucukbas-Gameplay.mp4`  
 
 ## 1. Concept
 
@@ -76,8 +77,9 @@ Assets/
   Fonts/     ScrollDisplay.ttf, ScrollDisplaySDF (TMP font asset), ScrollDisplayOutline (material)
   Prefabs/   MenuButtonGreen, MenuButtonBlue, MenuButtonRed, SettingsPanel
   Resources/ Levels (LevelData.json) and the DOTween settings
-  Audio/     SFX_* (game and menu sounds), Music_MenuLoop
+  Audio/     SFX_* (game and menu sounds), Music_MenuLoop, Music_GameLoop, Licences_Audio.txt (where every sound comes from)
   Plugins/   Demigiant/DOTween (installed by DOTween, not moved)
+Video/       Mustafa-Kucukbas-Gameplay.mp4 (gameplay video, outside Assets)
 ```
 
 - Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game (Main Menu has the five pages and their cards, Game has the board, the HUD and the pause, win and lose screens)
@@ -89,7 +91,7 @@ Assets/
 | # | Screen | What's on it | Goes to | Status |
 |---|------------------|------------|----------|----------|
 | 1 | Splash | Logo, title, loading bar | Main Menu (auto) | Done |
-| 2 | Main Menu: Home | Level map with ten regions, stars, coins and lives, Play, Daily, Lucky, bottom menu | Level Card, Daily Gift, Lucky Slot, Lives, Settings, other tabs | Done |
+| 2 | Main Menu: Home | Level map with ten regions, stars, coins and lives, Play, Settings, Quit, Daily, Lucky, bottom menu | Level Card, Daily Gift, Lucky Slot, Lives, Settings, other tabs | Done |
 | 3 | Main Menu: Shop | Start boosters, in-game boosters, packs and lives with a short explanation; prices that are too high turn red | Other tabs | Done |
 | 4 | Main Menu: Events | Daily quests and the season track | Other tabs | Done |
 | 5 | Main Menu: Profile | Picture, name, statistics | Other tabs | Done |
@@ -98,12 +100,12 @@ Assets/
 | 8 | Daily Gift | Seven day calendar, chest | Main Menu | Done |
 | 9 | Lucky Slot | One free spin a day, with a prize table that shows what every match pays | Main Menu | Done |
 | 10 | Lives | Lives left, time to the next life, refill with coins | Main Menu | Done |
-| 11 | Settings | Volume slider, music toggle, quality dropdown, More Options, Back, Quit (Quit only in the Main Menu) | Main Menu / Pause, Options, closes the game | Done |
+| 11 | Settings | Volume slider, music toggle, quality dropdown, More Options, Back, Quit (only when opened from the Main Menu) | Main Menu / Pause, Options, closes the game | Done |
 | 12 | Options | Vibration, calm scroll, less shake and flash, low power, big text, language, credits | Settings, Credits | Done |
 | 13 | Game HUD | Level, moves or seconds, goal chips, score, five boosters, pause gear | Pause, Win, Lose | Done |
 | 14 | Pause | Resume, Restart, How to Play, Settings, Main Menu | Game, How to Play, Settings, Main Menu | Done |
-| 15 | Win | Stars, score, coins, bonus chest, Next, Home | Level Card, Main Menu | Done |
-| 16 | Lose | What is still needed, +5 moves for coins, Try Again, Home | Game, Main Menu | Done |
+| 15 | Win | Stars, score, coins, bonus chest, Next, Restart, Home | Level Card, Game, Main Menu | Done |
+| 16 | Lose | Score, what is still needed, +5 moves for coins, Try Again, Home | Game, Main Menu | Done |
 | 17 | How to Play | Basic rule and the four power-ups, Got it | Game / Pause | Done |
 | 18 | Power-up Tip / Booster Help | Shown once for every new power-up and booster | Game | Done |
 | 19 | Confirm | Asks before a life or coins are spent and before quitting | The card or screen behind it | Done |
@@ -138,17 +140,26 @@ Status: Planned / Wireframed / In Unity / Done
 | 17 | Rewind booster | Blue tint, clock spins backwards | Rewind used | DOFade, DOLocalRotate, DOScale | Done |
 | 18 | Level banner | Slides in with the goals and slides out | Level starts | DOAnchorPosX | Done |
 | 19 | Refused button | Shakes from side to side | Not enough coins | DOShakeAnchorPos | Done |
-| 20 | Daily and Lucky buttons | Rock from side to side | A free gift is waiting | - (script) | Done |
-| 21 | Settings switch | The knob slides over with a small overshoot | Music on / off | DOAnchorPosX (OutBack) | Done |
-| 22 | Message pill | Pops in, floats up, fades | Bought, not enough coins | DOScale (OutBack), DOAnchorPosY, DOFade | Done |
+| 20 | Scene change | Short dark fade out and in, the music fades with it | Level opens / back to the menu | DOFade (CanvasGroup, AudioSource) | Done |
+| 21 | Music | Steps back while the win or lose melody plays | Level won / lost | DOFade (AudioSource) | Done |
+| 22 | Volume number | Follows the slider, a soft tick at every 10 % | Slider moves | - | Done |
+| 23 | Daily and Lucky buttons | Rock from side to side | A free gift is waiting | - (script) | Done |
+| 24 | Settings switch | The knob slides over with a small overshoot | Music on / off | DOAnchorPosX (OutBack) | Done |
+| 25 | Message pill | Pops in, floats up, fades | Bought, not enough coins | DOScale (OutBack), DOAnchorPosY, DOFade | Done |
 
 ## 9. Playtest
 
-(Filled in class on 17 December.)
-- Tester:
-- What confused them:
-- What they liked:
-- What I changed after the test:
+**Tester: Doruk**
+- What confused them: did not like the start menu of last week, and missed a shop.
+- What I changed after the test: the start menu was replaced by a level map with a bottom menu (Shop, Events, Home, Profile, Awards). The Shop sells boosters, packs and lives for coins and explains every item in one line.
+
+**Tester: Cemal**
+- What confused them: did not like the music.
+- What I changed after the test: the music and the sounds that were generated with code are gone. The menu and the game now have their own music and all effects come from free recordings (see Credits). The music fades in and out and steps back while the win melody plays.
+
+**Feedback from the instructor: Zeynep**
+- What did not look right: the green part of the volume slider and the music switch in Settings had a grey strip on it.
+- What I changed: the strip was see-through, so the dark bar behind it showed. I drew the green fill again without it. The volume is now also shown as a number, and the slider ticks while it moves.
 
 ## 10. AI Use
 
@@ -162,8 +173,12 @@ The character Sevo (the candy magician) and the app icon were generated with Cha
 | Lilita One (font) | Juan Montoreano, https://fonts.google.com/specimen/Lilita+One | SIL Open Font License 1.1 (`Assets/Fonts/OFL_LilitaOne.txt`) |
 | Nunito (font, Figma board only) | Vernon Adams, https://fonts.google.com/specimen/Nunito | SIL Open Font License 1.1 |
 | DOTween | Demigiant, https://dotween.demigiant.com | Free to use (DOTween licence) |
-| Match engine, gem and booster art, game sounds and effect frames | Own game ScrollMatching (my own code and ComfyUI generated art) | Own work |
+| Match engine, gem and booster art, effect frames | Own game ScrollMatching (my own code and ComfyUI generated art) | Own work |
 | UI art, background, logo, icons | Generated with ComfyUI + SDXL (Stability AI) | Own work, generated |
 | Sevo (three poses), app icon | Generated with ChatGPT (OpenAI) | Own work, generated |
-| Click / open sounds, menu music loop | Generated with a small Python script written for this project | Own work |
+| Menu and game music | "Cozy Puzzle Title" and "Cozy Puzzle In-Game 1" by MintoDog, [link 1](https://opengameart.org/content/cozy-puzzle-title), [link 2](https://opengameart.org/content/cozy-puzzle-in-game-1) | CC0 1.0 |
+| Menu sounds, win and lose melodies, coins | Kenney, https://www.kenney.nl | CC0 1.0 |
+| Pop, ice, crate, bomb and air sounds | rubberduck, https://opengameart.org/content/100-cc0-sfx | CC0 1.0 |
+| Swish when a chain is released | artisticdude, https://opengameart.org/content/swishes-sound-pack | CC0 1.0 |
+| Marimba and glockenspiel notes | Versilian Community Sample Library, https://github.com/sgossner/VCSL | CC0 1.0 |
 | Moodboard screenshots (Figma only, not in the game) | Official Google Play store screenshots of Royal Match, Candy Crush Saga, Candy Crush Soda Saga, Homescapes, Toon Blast, Two Dots | Property of their owners, used only as design references |
