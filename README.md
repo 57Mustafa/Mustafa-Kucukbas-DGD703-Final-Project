@@ -27,7 +27,8 @@ strawberries") and a limited number of moves.
 | Tap a booster on the level card | Start the level with +5 moves, a rocket, a bomb or a light ball |
 | Tap a booster under the board | Hammer, cannon, freeze, slot spin or rewind (hammer and cannon: then tap the board) |
 | Tap a power-up on the board | Set it off |
-| Tap the gear or press ESC | Pause the game; ESC also closes the open card |
+| Tap the gear or press ESC (back on a phone) | Pause the game; ESC also closes the open card, goes back to Home, and on Home asks before quitting |
+| Tap outside a card | Close it (cards with a reward or a decision stay open) |
 | Mouse (editor) | Same as touch |
 
 ## 4. UI Vision
@@ -54,6 +55,9 @@ strawberries") and a limited number of moves.
 | Button sizes | main 640 × 180 · secondary 580 × 150 · close 440 × 150 |
 | Titles | every panel and card title is gold with a dark outline |
 | Reference resolution | 1080 × 1920 (portrait), Scale With Screen Size, Expand: nothing is cut off on taller phones (9:19.5, 9:21) or wider screens |
+
+Comfort options: BIG TEXT enlarges the labels by up to 25 % inside their boxes, LESS SHAKE & FLASH and CALM SCROLL
+reduce motion, and every text is available in English and Turkish.
 
 The full style guide, tokens, components and contrast audit are in the Figma board.
 
@@ -86,14 +90,14 @@ Assets/
 |---|------------------|------------|----------|----------|
 | 1 | Splash | Logo, title, loading bar | Main Menu (auto) | Done |
 | 2 | Main Menu: Home | Level map with ten regions, stars, coins and lives, Play, Daily, Lucky, bottom menu | Level Card, Daily Gift, Lucky Slot, Lives, Settings, other tabs | Done |
-| 3 | Main Menu: Shop | Start boosters, in-game boosters, lives, paid with game coins | Other tabs | Done |
+| 3 | Main Menu: Shop | Start boosters, in-game boosters, packs and lives with a short explanation; prices that are too high turn red | Other tabs | Done |
 | 4 | Main Menu: Events | Daily quests and the season track | Other tabs | Done |
 | 5 | Main Menu: Profile | Picture, name, statistics | Other tabs | Done |
 | 6 | Main Menu: Awards | Achievements with coin rewards | Other tabs | Done |
 | 7 | Level Card | Goals, moves, best stars, start boosters, Play | Game, Main Menu | Done |
 | 8 | Daily Gift | Seven day calendar, chest | Main Menu | Done |
 | 9 | Lucky Slot | One free spin a day, with a prize table that shows what every match pays | Main Menu | Done |
-| 10 | Lives | Time to the next life, refill with coins | Main Menu | Done |
+| 10 | Lives | Lives left, time to the next life, refill with coins | Main Menu | Done |
 | 11 | Settings | Volume slider, music toggle, quality dropdown, More Options, Back, Quit (Quit only in the Main Menu) | Main Menu / Pause, Options, closes the game | Done |
 | 12 | Options | Vibration, calm scroll, less shake and flash, low power, big text, language, credits | Settings, Credits | Done |
 | 13 | Game HUD | Level, moves or seconds, goal chips, score, five boosters, pause gear | Pause, Win, Lose | Done |
@@ -102,6 +106,8 @@ Assets/
 | 16 | Lose | What is still needed, +5 moves for coins, Try Again, Home | Game, Main Menu | Done |
 | 17 | How to Play | Basic rule and the four power-ups, Got it | Game / Pause | Done |
 | 18 | Power-up Tip / Booster Help | Shown once for every new power-up and booster | Game | Done |
+| 19 | Confirm | Asks before a life or coins are spent and before quitting | The card or screen behind it | Done |
+| 20 | Credits | Game, sound, font, art and engine credits | Options | Done |
 
 Status: Planned / Wireframed / In Unity / Done
 
@@ -119,13 +125,13 @@ Status: Planned / Wireframed / In Unity / Done
 | 5d | Splash logo and title | Logo grows, dips (anticipation), slides up; title pops in with squash and stretch | After the hit | DOScale (OutBack), DOAnchorPosY (InOutCubic) | Done |
 | 6 | Splash bar | Slides in, fills with Loading text, then bar and logo punch | After the title | DOFillAmount, DOPunchScale | Done |
 | 7 | Splash screen | Fade out, then Main Menu opens | Bar is full | DOFade (CanvasGroup) | Done |
-| 8 | Settings popup (close) | Shrink + fade, faster than opening | Back pressed | DOScale (InBack), DOFade | Done |
+| 8 | Settings popup (close) | Shrink + fade, faster than opening | Back pressed or a tap outside | DOScale (InBack), DOFade | Done |
 | 9 | Goal chips | Collected items fly to the chip on a curve, the chip punches, a tick pops in | Items collected | DOTween.To, DOScale (OutElastic) | Done |
 | 10 | Win card | Stars land one by one, score counts up, coins fly to the wallet | Level complete | - (coroutine) | Done |
 | 11 | All cards | Pop in + fade, faster close | Card opens / closes | DOScale, DOAnchorPosY, DOFade | Done |
 | 11b | Pause panel | Scale in + fade, faster close | Panel opens / closes | DOScale (OutBack / InBack), DOFade | Done |
 | 12 | Board frame and lanes | Fade in + grow | Level starts | DOColor, DOScale (OutBack) | Done |
-| 13 | Level hint banner | Pops in, shrinks away after the first chain | Level starts / first chain | DOScale (OutBack / InBack) | Done |
+| 13 | Level hint banner | Pops in, shrinks away after the first chain or 7 seconds | Level starts / first chain | DOScale (OutBack / InBack) | Done |
 | 14 | Power-up tip icon | Pulses while the tip is open | Tip opens | DOScale + Yoyo | Done |
 | 15 | Combo text | Swings in, grows with the combo | Quick chains in a row | DOScale (OutBack), DOLocalRotate | Done |
 | 16 | Praise and points text | Pops in, floats up, fades | Long chain, power-up, bonus move | DOScale, DOAnchorPosY, DOFade | Done |
