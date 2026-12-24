@@ -19,6 +19,7 @@ namespace ScrollMatching
 
         public const float FreezeSeconds = 7f;
         int armed = -1;
+        GameObject toolArt;             // the hammer or cannon while it is on screen
         Action armedUsed;
         float freezeT, thawT = 1f;
         SpriteRenderer frost;
@@ -93,7 +94,7 @@ namespace ScrollMatching
         IEnumerator HammerCo(Item target)
         {
             Busy++;
-            var go = new GameObject("Hammer");
+            var go = toolArt = new GameObject("Hammer");
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = Art.Get("UI_Booster_Hammer") ?? Art.Star;
             Item.OwnMaterial(sr);
@@ -161,7 +162,7 @@ namespace ScrollMatching
         {
             Busy++;
             float x = ColX(col);
-            var go = new GameObject("Cannon");
+            var go = toolArt = new GameObject("Cannon");
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = Art.Get("UI_Booster_Cannon") ?? Art.Star;
             Item.OwnMaterial(sr);

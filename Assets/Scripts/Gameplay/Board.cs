@@ -104,7 +104,11 @@ namespace ScrollMatching
 
         public void Clear()
         {
-            foreach (var l in cols) foreach (var i in l) if (i) Destroy(i.gameObject);
+            // effects of the old level must not reach the new one (a flying propeller, a power-up being made, a booster)
+            StopAllCoroutines();
+            Busy = 0;
+            if (toolArt != null) Destroy(toolArt);
+            foreach (var i in GetComponentsInChildren<Item>(true)) Destroy(i.gameObject);
             cols.Clear(); chain.Clear();
             if (line) line.positionCount = 0;
             pointerDown = false;
