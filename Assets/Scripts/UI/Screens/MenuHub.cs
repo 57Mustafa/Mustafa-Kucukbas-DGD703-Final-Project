@@ -114,6 +114,7 @@ namespace ScrollMatching
             profile.AvatarChanged = () => { RefreshProfileIcon(); map.Refresh(); };
             awards = new AchievementsView(pages[AwardsTab]);
             awards.OnCoinsGranted = FlyCoins;
+            Ui.RedBtn(pages[HomeTab], "QUIT", Ui.TopR, new Vector2(-18, -18), new Vector2(190, 96), 42, QuitGame).name = "QuitButton";
         }
 
         void BuildCards()
@@ -182,7 +183,7 @@ namespace ScrollMatching
         public void OpenLucky() { if (ready) lucky.Show(); }
         public void OpenSettings() { settingsPanel.gameObject.SetActive(true); settingsPanel.transform.SetAsLastSibling(); }
 
-        /// <summary>QUIT in the settings panel of the home screen (and back on the home page): asks first.</summary>
+        /// <summary>QUIT on the home page and in its settings panel (and back on the home page): asks first.</summary>
         public void QuitGame()
         {
             if (ready) confirm.Show("QUIT GAME?", Loc.T("Your progress is saved."), "STAY", null, "QUIT", CloseGame);
