@@ -252,9 +252,15 @@ namespace ScrollMatching
         public void SpawnStartPower(int power)
         {
             if (cols.Count == 0) return;
-            int c = UnityEngine.Random.Range(0, cols.Count);
+            int c = 0, idx = 0;
+            // never on top of another power-up: with several boosters one would wipe out the other
+            for (int i = 0; i < 30; i++)
+            {
+                c = UnityEngine.Random.Range(0, cols.Count);
+                idx = Mathf.Clamp(cols[c].Count / 2 + UnityEngine.Random.Range(-1, 2), 1, cols[c].Count - 1);
+                if (cols[c][idx].power == 0) break;
+            }
             var list = cols[c];
-            int idx = Mathf.Clamp(list.Count / 2 + UnityEngine.Random.Range(-1, 2), 1, list.Count - 1);
             var old = list[idx];
             var it = SpawnPower(c, old.transform.position.y, power);
             list[idx] = it;
