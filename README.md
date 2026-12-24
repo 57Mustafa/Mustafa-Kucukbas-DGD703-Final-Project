@@ -146,6 +146,7 @@ Status: Planned / Wireframed / In Unity / Done
 | 23 | Daily and Lucky buttons | Rock from side to side | A free gift is waiting | - (script) | Done |
 | 24 | Settings switch | The knob slides over with a small overshoot | Music on / off | DOAnchorPosX (OutBack) | Done |
 | 25 | Message pill | Pops in, floats up, fades | Bought, not enough coins | DOScale (OutBack), DOAnchorPosY, DOFade | Done |
+| 26 | Win bonus | Power-ups left on the board go off for free, then the leftover moves blast faster and faster | Level won | DOTween (points text), script | Done |
 
 ## 9. Playtest
 
@@ -177,8 +178,8 @@ The character Sevo (the candy magician) and the app icon were generated with Cha
 | UI art, background, logo, icons | Generated with ComfyUI + SDXL (Stability AI) | Own work, generated |
 | Sevo (three poses), app icon | Generated with ChatGPT (OpenAI) | Own work, generated |
 | Menu and game music | "Cozy Puzzle Title" and "Cozy Puzzle In-Game 1" by MintoDog, [link 1](https://opengameart.org/content/cozy-puzzle-title), [link 2](https://opengameart.org/content/cozy-puzzle-in-game-1) | CC0 1.0 |
-| Menu sounds, win and lose melodies, coins | Kenney, https://www.kenney.nl | CC0 1.0 |
-| Pop, ice, crate, bomb and air sounds | rubberduck, https://opengameart.org/content/100-cc0-sfx | CC0 1.0 |
+| Win and lose melodies, coins, chip sounds | Kenney, https://www.kenney.nl | CC0 1.0 |
+| Click, switch, pop, ice, crate, bomb, rocket and air sounds | rubberduck, https://opengameart.org/content/100-cc0-sfx, [part 2](https://opengameart.org/content/100-cc0-sfx-2), [fireworks](https://opengameart.org/content/25-cc0-bang-firework-sfx) | CC0 1.0 |
 | Swish when a chain is released | artisticdude, https://opengameart.org/content/swishes-sound-pack | CC0 1.0 |
-| Marimba and glockenspiel notes | Versilian Community Sample Library, https://github.com/sgossner/VCSL | CC0 1.0 |
+| Marimba and glockenspiel notes (chain notes, menu open and close, confirm) | Versilian Community Sample Library, https://github.com/sgossner/VCSL | CC0 1.0 |
 | Moodboard screenshots (Figma only, not in the game) | Official Google Play store screenshots of Royal Match, Candy Crush Saga, Candy Crush Soda Saga, Homescapes, Toon Blast, Two Dots | Property of their owners, used only as design references |
