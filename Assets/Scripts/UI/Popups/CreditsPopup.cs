@@ -3,35 +3,35 @@ using UnityEngine.UI;
 
 namespace ScrollMatching
 {
-    /// <summary>Third-party credits and licences (reached from a small link at the bottom of Settings).</summary>
+    /// <summary>Third-party credits and licences (reached from the Credits button of the options).</summary>
     public class CreditsPopup
     {
         public readonly Popup P;
 
-        const string Body =
-            "SOUND & MUSIC\n" +
-            "Original, made for this game\n\n" +
-            "FONTS\n" +
-            "Scroll Display: Lilita One + Turkish letters\n" +
-            "Lilita One - Copyright (c) 2011 Juan Montoreano\n" +
-            "License: SIL Open Font License 1.1\n\n" +
-            "ART\n" +
-            "Created with ComfyUI and Stable Diffusion XL\n" +
-            "(CreativeML Open RAIL++-M License)\n\n" +
-            "ENGINE\n" +
-            "Made with Unity\n" +
-            "Tweens: DOTween by Demigiant";
+        // heading, lines. One label per section: a single long outlined text would have too many vertices to draw.
+        static readonly string[,] Sections =
+        {
+            { "GAME", "Mustafa Küçükbaş" },
+            { "SOUND & MUSIC", "Original, made for this game" },
+            { "FONT", "Lilita One - Copyright (c) 2011 Juan Montoreano\nSIL Open Font License 1.1" },
+            { "ART", "Made with ComfyUI and Stable Diffusion XL\n(CreativeML Open RAIL++-M License)\nSevo and the app icon: ChatGPT (OpenAI)" },
+            { "ENGINE", "Made with Unity\nTweens: DOTween by Demigiant" },
+        };
 
         public CreditsPopup()
         {
-            P = new Popup("Credits", new Vector2(940, 1560));
+            P = new Popup("Credits", new Vector2(940, 1560)) { TapOutsideCloses = true };
             var c = P.Card;
             Ui.Label(c, "CREDITS", 96, Ui.Gold, Ui.C, new Vector2(0, 650), new Vector2(820, 120));
-            var t = Ui.Fx.MakeText(c, Body, 36, Ui.Ice, TextAnchor.UpperCenter);
-            Ui.Place(t.rectTransform, Ui.C, new Vector2(0, 40), new Vector2(840, 1060));
-            t.horizontalOverflow = HorizontalWrapMode.Wrap;
-            t.verticalOverflow = VerticalWrapMode.Truncate;
-            t.lineSpacing = 1.05f;
+            float y = 530f;
+            for (int i = 0; i < Sections.GetLength(0); i++)
+            {
+                string body = Sections[i, 1];
+                float h = 46f * body.Split('\n').Length;
+                Ui.Label(c, Sections[i, 0], 44, Ui.Gold, Ui.C, new Vector2(0, y - 28f), new Vector2(820, 56));
+                Ui.Label(c, body, 34, Color.white, Ui.C, new Vector2(0, y - 60f - h / 2f), new Vector2(860, h));
+                y -= 60f + h + 40f;
+            }
             Ui.Close(c, "CLOSE", new Vector2(0, -620), P.Hide);
         }
     }

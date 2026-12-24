@@ -26,7 +26,7 @@ namespace ScrollMatching
 
         public OptionsPopup()
         {
-            P = new Popup("Options", new Vector2(920, 1260));
+            P = new Popup("Options", new Vector2(920, 1260)) { TapOutsideCloses = true };
             var c = P.Card;
             Ui.Label(c, "OPTIONS", 96, Ui.Gold, Ui.C, new Vector2(0, 500), new Vector2(820, 130));
             float y = 370, step = 116;
@@ -38,21 +38,16 @@ namespace ScrollMatching
 
             // language: a blue chip that flips between the two languages
             var lr = RowCard(c, y -= step, "LANGUAGE");
-            var chip = Ui.BlueBtn(lr, "", new Vector2(1f, 0.5f), new Vector2(-18, 4), new Vector2(250, 96), 40, () =>
+            var chip = Ui.BlueBtn(lr, "", new Vector2(1f, 0.5f), new Vector2(-22, 3), new Vector2(240, 86), 40, () =>
             {
                 Sfx.I.Play(Sfx.I.toggle);
                 Loc.Toggle();
             });
             langValue = Ui.Label(chip.transform, "", 40, Color.white, Ui.C, new Vector2(0, 8), new Vector2(240, 70));
 
-            Ui.Close(c, "CLOSE", new Vector2(0, -400), P.Hide);
-            versionText = Ui.Label(c, "", 28, new Color(1f, 1f, 1f, 0.5f), Ui.C, new Vector2(-330, -530), new Vector2(180, 44));
-            // tiny, out-of-the-way credits link
-            var creditsLink = Ui.Label(c, "Credits", 28, new Color(1f, 1f, 1f, 0.6f), Ui.C, new Vector2(330, -530), new Vector2(180, 44));
-            creditsLink.raycastTarget = true;
-            var cb = creditsLink.gameObject.AddComponent<Button>();
-            cb.targetGraphic = creditsLink; cb.transition = Selectable.Transition.None;
-            cb.onClick.AddListener(() => { Sfx.I.Play(Sfx.I.click); credits.P.Show(); });
+            Ui.BlueBtn(c, "CREDITS", Ui.C, new Vector2(-200, -390), new Vector2(370, 140), 48, credits.P.Show);
+            Ui.RedBtn(c, "CLOSE", Ui.C, new Vector2(200, -390), new Vector2(370, 140), 56, P.Hide);
+            versionText = Ui.Label(c, "", 30, new Color(1f, 1f, 1f, 0.7f), Ui.C, new Vector2(0, -520), new Vector2(300, 44));
             Ui.Bind(Refresh);
             P.Shown += () => { Refresh(); foreach (var t in toggles) t.pos = t.get() ? 1f : 0f; Place(); };
         }
@@ -70,19 +65,21 @@ namespace ScrollMatching
         {
             var card = RowCard(parent, y, key);
             // switch: rounded track with a white knob that slides
-            var track = Ui.Img(card, "Track", Util.Rounded(), OffC, new Vector2(1f, 0.5f), new Vector2(-24, 2), new Vector2(170, 76), true);
+            var track = Ui.Img(card, "Track", Util.Rounded(), OffC, new Vector2(1f, 0.5f), new Vector2(-24, 2), new Vector2(204, 76), true);
             track.rectTransform.pivot = new Vector2(1f, 0.5f);
-            track.raycastTarget = true;
             var rim = Ui.Img(track.transform, "Rim", Util.RoundedOutline(), new Color(0.12f, 0.05f, 0.28f), Ui.C, Vector2.zero, new Vector2(176, 82), true);
             rim.rectTransform.anchorMin = Vector2.zero; rim.rectTransform.anchorMax = Vector2.one;
             rim.rectTransform.sizeDelta = new Vector2(6, 6);
-            var onOff = Ui.Label(track.transform, "", 26, Color.white, Ui.C, Vector2.zero, new Vector2(90, 40));
+            var onOff = Ui.Label(track.transform, "", 30, Color.white, Ui.C, Vector2.zero, new Vector2(116, 44));
             var knob = Ui.Img(track.transform, "Knob", Util.Disc(), Color.white, Ui.C, Vector2.zero, new Vector2(64, 64));
             Ui.Img(knob.transform, "Shade", Util.Disc(), new Color(0.85f, 0.85f, 0.95f), Ui.C, new Vector2(0, -4), new Vector2(52, 52));
             var t = new Toggle { get = get, track = track, knob = knob.rectTransform, onOff = onOff, pos = get() ? 1f : 0f };
             toggles.Add(t);
-            var b = track.gameObject.AddComponent<Button>();
-            b.targetGraphic = track; b.transition = Selectable.Transition.None;
+            // the whole row is the button: much easier to hit than the switch alone
+            var face = card.GetComponent<Image>();
+            face.raycastTarget = true;
+            var b = card.gameObject.AddComponent<Button>();
+            b.targetGraphic = face; b.transition = Selectable.Transition.None;
             b.onClick.AddListener(() => { Sfx.I.Play(Sfx.I.toggle); Haptic.Light(); flip(); Refresh(); });
             track.gameObject.AddComponent<ButtonPunch>();
         }
@@ -91,10 +88,10 @@ namespace ScrollMatching
         {
             foreach (var t in toggles)
             {
-                t.knob.anchoredPosition = new Vector2(Mathf.Lerp(-48f, 48f, t.pos), 0);
+                t.knob.anchoredPosition = new Vector2(Mathf.Lerp(-64f, 64f, t.pos), 0);
                 t.track.color = Color.Lerp(OffC, OnC, t.pos);
                 bool on = t.pos > 0.5f;
-                t.onOff.rectTransform.anchoredPosition = new Vector2(on ? -36f : 36f, 2);
+                t.onOff.rectTransform.anchoredPosition = new Vector2(on ? -34f : 34f, 2);
                 t.onOff.text = Loc.T(on ? "ON" : "OFF");
             }
         }

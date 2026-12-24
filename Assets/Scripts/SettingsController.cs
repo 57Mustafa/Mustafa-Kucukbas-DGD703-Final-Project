@@ -1,3 +1,4 @@
+using ScrollMatching;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -34,11 +35,21 @@ public class SettingsController : MonoBehaviour
 
     void Awake()
     {
-        qualityDropdown.ClearOptions();
-        qualityDropdown.AddOptions(new System.Collections.Generic.List<string>(QualitySettings.names));
-
+        Loc.OnChanged += FillQualityNames;
+        FillQualityNames();
         volumeSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(VolumeKey, 1f));
         musicToggle.SetIsOnWithoutNotify(PlayerPrefs.GetInt(MusicKey, 1) == 1);
+    }
+
+    void OnDestroy() => Loc.OnChanged -= FillQualityNames;
+
+    /// <summary>Low / Medium / High in the chosen language.</summary>
+    void FillQualityNames()
+    {
+        qualityDropdown.ClearOptions();
+        var names = new System.Collections.Generic.List<string>();
+        foreach (string n in QualitySettings.names) names.Add(Loc.T(n));
+        qualityDropdown.AddOptions(names);
         qualityDropdown.SetValueWithoutNotify(SavedQuality());
     }
 
