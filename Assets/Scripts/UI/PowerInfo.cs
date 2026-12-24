@@ -22,7 +22,7 @@ namespace ScrollMatching
                 case 12: return "Bonus level! Just score big. Double coins!";
                 case 16: return "Match next to crates to break them. Power-ups smash them too!";
                 case 21: return "Race the clock! There is no move limit this time.";
-                case 26: return "Ink hides the fruit. Match next to it to wash the ink off!";
+                case 26: return "Ink hides the fruit. Match beside it to wash it off!";
                 default: return null;
             }
         }

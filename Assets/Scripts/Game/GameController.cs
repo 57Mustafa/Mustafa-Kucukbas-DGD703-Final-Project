@@ -33,6 +33,7 @@ public class GameController : MonoBehaviour
     [SerializeField] string menuScene = "MainMenu";
 
     const float HintAfterSeconds = 5f, HintAfterSecondsEarly = 1.5f;
+    const float HintSeconds = 7f;
     const int BonusPointsPerMove = 150, MaxBonusBlasts = 10;
     static readonly Color DarkPurple = new Color(0.14f, 0.06f, 0.32f, 1f);
     static readonly Color SoftGreen = new Color(0.5f, 1f, 0.6f), SoftRed = new Color(1f, 0.5f, 0.45f), SoftGold = new Color(1f, 0.85f, 0.4f);
@@ -41,7 +42,6 @@ public class GameController : MonoBehaviour
     Board board;
     WorldView world;
     Fx fx;
-    CanvasScaler scaler;
 
     // cards built by code
     LevelBanner banner;
@@ -49,6 +49,7 @@ public class GameController : MonoBehaviour
     LosePopup lose;
     ToolTipPopup toolTip;
     OptionsPopup options;
+    ConfirmPopup confirm;
 
     // level state
     State state = State.Intro;
@@ -69,7 +70,7 @@ public class GameController : MonoBehaviour
         world = new WorldView(cam);          // centres the camera, so it has to come before Fx (which remembers that position)
         fx = Fx.Create(transform, cam, canvas, Art.Sparkle, Art.Dot, font);
         Ui.Init(canvas, fx, gameObject.AddComponent<CoroutineRunner>());
-        scaler = canvas.GetComponent<CanvasScaler>();
+        BigText.AddTo(canvas.transform);
 
         board = new GameObject("Board").AddComponent<Board>();
         board.Setup(cam, Art.Items, Art.Powers, Art.Dot);
@@ -88,6 +89,7 @@ public class GameController : MonoBehaviour
         win = new WinPopup(NextLevel, () => LeaveTo(false));
         lose = new LosePopup(TryContinue, RetryAfterFail, HomeAfterFail);
         options = new OptionsPopup();
+        confirm = new ConfirmPopup();
         SettingsController.MoreRequested += options.P.Show;
         hud.ToolBar.OnPressed = HandleToolPressed;
         Ui.Relocalized += () => { hud.Relocalize(); hud.ToolBar.Refresh(); };
@@ -174,7 +176,8 @@ public class GameController : MonoBehaviour
         startPowers.Clear();
         state = State.Playing;
         SyncBoard();
-        hintBanner.Show(PowerInfo.HintFor(session.Def.number));
+        // the hint of the very first level waits for the first chain, the later ones only stay long enough to read
+        hintBanner.Show(PowerInfo.HintFor(session.Def.number), session.Def.number == 1 ? 0f : HintSeconds);
 
         // the first ever level starts with the "how to play" screen
         if (session.Def.number == 1 && SaveSystem.Data.tutorialDone == 0)
@@ -541,18 +544,33 @@ public class GameController : MonoBehaviour
     /// <summary>Leaving a level that was already played costs a life; leaving before the first move is free.</summary>
     void GiveUp() { if (session.MovesUsed > 0) CountFail(true); }
 
+    /// <summary>Runs the action at once when leaving is free, otherwise asks first and says what it costs.</summary>
+    void AskBeforeLeaving(string title, string leave, System.Action action)
+    {
+        bool life = !LevelRequest.IsFree(session.Def.number), streak = SaveSystem.Data.winStreak > 1;
+        if (session.MovesUsed == 0 || !(life || streak)) { action(); return; }
+        string cost = life && streak ? "You lose 1 life and your win streak." : life ? "You lose 1 life." : "You lose your win streak.";
+        confirm.Show(title, Loc.T(cost), "KEEP PLAYING", Resume, leave, action);
+    }
+
     public void Restart()
     {
         if (state != State.Paused) return;
-        pausePanel.Close();
-        GiveUp();
-        PlayAgain();
+        AskBeforeLeaving("RESTART LEVEL?", "RESTART", () =>
+        {
+            pausePanel.Close();
+            GiveUp();
+            PlayAgain();
+        });
     }
 
     public void GoToMenu()
     {
-        GiveUp();
-        LeaveTo(false);
+        AskBeforeLeaving("LEAVE LEVEL?", "LEAVE", () =>
+        {
+            GiveUp();
+            LeaveTo(false);
+        });
     }
 
     public void OpenGuide() => Open(guidePanel.gameObject);
@@ -574,7 +592,6 @@ public class GameController : MonoBehaviour
         hud.Tick();
         win.Tick();
         options.Tick();
-        if (scaler.referenceResolution != GameSettings.UiReference) scaler.referenceResolution = GameSettings.UiReference;
         SyncBoard();
 
         if (state == State.Playing && !over)
@@ -602,7 +619,8 @@ public class GameController : MonoBehaviour
     /// <summary>ESC (back button on a phone) closes the topmost thing, or pauses the level.</summary>
     void OnBack()
     {
-        if (options.P.IsOpen) options.Back();
+        if (confirm.P.IsOpen) confirm.P.Hide();
+        else if (options.P.IsOpen) options.Back();
         else if (settingsPanel.gameObject.activeSelf) settingsPanel.Close();
         else if (guidePanel.IsOpen) guidePanel.GetComponent<PanelPop>().Close();
         else if (tipPanel.IsOpen) tipPanel.GetComponent<PanelPop>().Close();

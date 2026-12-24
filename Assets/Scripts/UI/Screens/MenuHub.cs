@@ -59,9 +59,9 @@ namespace ScrollMatching
         LuckySlotPopup lucky;
         RewardPopup reward;
         OptionsPopup options;
+        ConfirmPopup confirm;
 
         Sprite homeBackground;
-        CanvasScaler scaler;
         float nextSlowTick;
         bool ready;
 
@@ -72,7 +72,7 @@ namespace ScrollMatching
             var fx = Fx.Create(transform, cam, canvas, Art.Sparkle, Art.Dot, font);
             Ui.Init(canvas, fx, gameObject.AddComponent<CoroutineRunner>());
             fx.Flash(new Color(0.14f, 0.06f, 0.32f, 1f), 0.35f);     // soft fade between scenes
-            scaler = canvas.GetComponent<CanvasScaler>();
+            BigText.AddTo(canvas.transform);
             homeBackground = background.sprite;
 
             BuildPages();
@@ -85,6 +85,7 @@ namespace ScrollMatching
             Season.Changed += RefreshBadges;
             Achievements.Changed += RefreshBadges;
             nav.Changed += OnTab;
+            nav.Reselected += OnTabAgain;
             SettingsController.MoreRequested += options.P.Show;
 
             settingsPanel.gameObject.SetActive(false);
@@ -97,6 +98,7 @@ namespace ScrollMatching
         void OnDestroy()
         {
             nav.Changed -= OnTab;
+            nav.Reselected -= OnTabAgain;
             if (options != null) SettingsController.MoreRequested -= options.P.Show;
             MetaSystems.ClearViewListeners();
             if (SaveSystem.Data != null) SaveSystem.Flush(true);
@@ -118,11 +120,12 @@ namespace ScrollMatching
         void BuildCards()
         {
             options = new OptionsPopup();
+            confirm = new ConfirmPopup();
             outOfLives = new OutOfLivesPopup(topBar.Refresh);
             daily = new DailyPopup(topBar);
             lucky = new LuckySlotPopup();
             reward = new RewardPopup();
-            levelStart = new LevelStartPopup(PlayLevel, () => outOfLives.Show());
+            levelStart = new LevelStartPopup(PlayLevel, () => outOfLives.Show(), confirm);
         }
 
         // ---------- what the menu shows first ----------
@@ -180,8 +183,13 @@ namespace ScrollMatching
         public void OpenLucky() { if (ready) lucky.Show(); }
         public void OpenSettings() { settingsPanel.gameObject.SetActive(true); settingsPanel.transform.SetAsLastSibling(); }
 
-        /// <summary>QUIT in the settings panel of the home screen: saves and closes the game.</summary>
+        /// <summary>QUIT in the settings panel of the home screen (and back on the home page): asks first.</summary>
         public void QuitGame()
+        {
+            if (ready) confirm.Show("QUIT GAME?", Loc.T("Your progress is saved."), "STAY", null, "QUIT", CloseGame);
+        }
+
+        static void CloseGame()
         {
             SaveSystem.Flush(true);
 #if UNITY_EDITOR
@@ -218,6 +226,9 @@ namespace ScrollMatching
             RefreshBadges();
         }
 
+        /// <summary>HOME tapped while it is open: the map scrolls back to the current level.</summary>
+        void OnTabAgain(int tab) { if (tab == HomeTab) map.CenterOn(SaveSystem.Data.level); }
+
         void RefreshBadges()
         {
             int e = events.Badge, a = Achievements.ClaimableCount;
@@ -244,7 +255,6 @@ namespace ScrollMatching
             daily.Tick();
             options.Tick();
             if (outOfLives.P.IsOpen) outOfLives.Tick();
-            if (scaler.referenceResolution != GameSettings.UiReference) scaler.referenceResolution = GameSettings.UiReference;
 
             Wiggle(dailyButton, dailyDot, DailyGift.Available, 7f, 0f);
             Wiggle(luckyButton, luckyDot, LuckySlot.Available, 6f, 1f);
@@ -267,10 +277,13 @@ namespace ScrollMatching
 
         void OnBack()
         {
+            if (confirm.P.IsOpen) { confirm.P.Hide(); return; }
             if (options.P.IsOpen) { options.Back(); return; }
             foreach (var p in new[] { reward.P, daily.P, lucky.P, outOfLives.P, levelStart.P })
                 if (p.IsOpen) { if (p != reward.P) p.Hide(); return; }     // a gift has to be claimed
             if (settingsPanel.gameObject.activeSelf) settingsPanel.Close();
+            else if (nav.Current != HomeTab) nav.Select(HomeTab, true);
+            else QuitGame();
         }
 
         void OnApplicationPause(bool paused) { if (paused && SaveSystem.Data != null) SaveSystem.Flush(true); }

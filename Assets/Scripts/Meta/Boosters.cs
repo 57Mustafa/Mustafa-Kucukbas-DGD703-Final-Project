@@ -11,6 +11,8 @@ namespace ScrollMatching
         static int[] prices { get { return EconomyConfig.BoosterPrice; } }
         static readonly string[] nameKeys = { "+5 Moves", "Rocket", "Bomb", "Light Ball" };
 
+        static readonly string[] helpKeys = { "5 more moves in the level", "The level starts with a rocket", "The level starts with a bomb", "The level starts with a light ball" };
+
         public static int Owned(BoosterType t) { return SaveSystem.Data.boosters[(int)t]; }
 
         public static void Add(BoosterType t, int n)
@@ -28,6 +30,7 @@ namespace ScrollMatching
 
         public static int Price(BoosterType t) { return prices[(int)t]; }
         public static int PackPrice(BoosterType t) { return EconomyConfig.PackPrice(prices[(int)t]); }
+        public static string HelpKey(BoosterType t) { return helpKeys[(int)t]; }
         public static string NameKey(BoosterType t) { return nameKeys[(int)t]; }
 
         /// <summary>Power-up kind (1 rocket, 2 bomb, 4 light ball) a booster spawns at the start, or 0.</summary>

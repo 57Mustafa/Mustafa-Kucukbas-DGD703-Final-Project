@@ -28,6 +28,8 @@ public class BottomNav : MonoBehaviour
     int current = -1;
 
     public event Action<int> Changed;
+    /// <summary>The tab that is already open was tapped again.</summary>
+    public event Action<int> Reselected;
     public int Current => current;
 
     void Awake()
@@ -43,7 +45,7 @@ public class BottomNav : MonoBehaviour
 
     public void Select(int index, bool animate)
     {
-        if (index == current && animate) return;
+        if (index == current && animate) { Reselected?.Invoke(index); return; }
         int prev = current;
         current = index;
         float width = ((RectTransform)pages[0].parent).rect.width;
